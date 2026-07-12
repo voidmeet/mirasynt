@@ -1,0 +1,83 @@
+import {
+  Briefcase,
+  Code2,
+  Server,
+  Layers,
+  Cloud,
+  Palette,
+  Image as ImageIcon,
+  Globe2,
+  Smartphone,
+  ShieldCheck,
+  BrainCircuit,
+  MessageSquareText,
+  PenTool,
+  Search,
+  Megaphone,
+  ClipboardList,
+  Target,
+  Users,
+  Bot,
+  Lock,
+  Database,
+  FileCode2,
+  Braces,
+  Cpu,
+  Link2,
+  type LucideIcon,
+} from "lucide-react";
+
+export interface Role {
+  title: string;
+  icon: LucideIcon;
+  featured?: boolean;
+  note?: string;
+}
+
+/** Business Development Executive is the anchor hire — listed first and
+ *  visually distinct in the grid (see HiringSection). */
+export const roles: Role[] = [
+  {
+    title: "Business Development Executive",
+    icon: Briefcase,
+    featured: true,
+    note: "Upwork, Fiverr, LinkedIn & email outreach expertise required",
+  },
+  { title: "Frontend Developer", icon: Code2 },
+  { title: "Backend Developer", icon: Server },
+  { title: "Full Stack Developer", icon: Layers },
+  { title: "MERN Stack Developer", icon: Braces },
+  { title: "MEAN Stack Developer", icon: Braces },
+  { title: "Next.js Developer", icon: Code2 },
+  { title: "React Developer", icon: Code2 },
+  { title: "Node.js Developer", icon: Server },
+  { title: "Python Developer", icon: FileCode2 },
+  { title: "DevOps Engineer", icon: Cloud },
+  { title: "Cloud Engineer", icon: Cloud },
+  { title: "UI/UX Designer", icon: Palette },
+  { title: "Graphic Designer", icon: ImageIcon },
+  { title: "WordPress Developer", icon: Globe2 },
+  { title: "Mobile Developer", icon: Smartphone },
+  { title: "Flutter Developer", icon: Smartphone },
+  { title: "React Native Developer", icon: Smartphone },
+  { title: "QA Engineer", icon: ShieldCheck },
+  { title: "AI/ML Engineer", icon: BrainCircuit },
+  { title: "Prompt Engineer", icon: MessageSquareText },
+  { title: "Tech Content Writer", icon: PenTool },
+  { title: "SEO Specialist", icon: Search },
+  { title: "Digital Marketing Executive", icon: Megaphone },
+  { title: "Project Manager", icon: ClipboardList },
+  { title: "Sales Executive", icon: Target },
+  { title: "Lead Generation Expert", icon: Users },
+  { title: "Automation Expert", icon: Bot },
+  { title: "Cyber Security Engineer", icon: Lock },
+  { title: "Data Engineer", icon: Database },
+  { title: "DBA", icon: Database },
+  { title: "PHP Developer", icon: FileCode2 },
+  { title: "Laravel Developer", icon: FileCode2 },
+  { title: ".NET Developer", icon: Cpu },
+  { title: "Java Developer", icon: Cpu },
+  { title: "Go Developer", icon: Cpu },
+  { title: "Rust Developer", icon: Cpu },
+  { title: "Blockchain Developer", icon: Link2 },
+];
