@@ -1,28 +1,34 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
-import { RevealObserver } from "@/components/ui/reveal-observer";
+import { MotionProvider } from "@/components/providers/motion";
+import { Cursor } from "@/components/providers/cursor";
 import { JsonLd } from "@/components/ui/json-ld";
 import { site } from "@/data/site";
 
-const serif = localFont({
+const michroma = localFont({
+  src: [{ path: "./fonts/Michroma-Regular.woff2", weight: "400", style: "normal" }],
+  variable: "--font-michroma",
+  display: "swap",
+});
+
+const schibsted = localFont({
   src: [
-    { path: "./fonts/InstrumentSerif-Regular.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/InstrumentSerif-Italic.woff2", weight: "400", style: "italic" },
+    { path: "./fonts/SchibstedGrotesk-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/SchibstedGrotesk-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/SchibstedGrotesk-700.woff2", weight: "700", style: "normal" },
   ],
-  variable: "--font-serif",
+  variable: "--font-schibsted",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — Software studio. ${site.tagline}`,
-    template: `%s — ${site.name}`,
+    default: `${site.name}: ${site.tagline} Software studio for web, mobile, cloud and AI`,
+    template: `%s · ${site.name}`,
   },
   description: site.description,
   applicationName: site.name,
@@ -40,22 +46,19 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: site.name,
-    title: `${site.name} — ${site.tagline}`,
+    title: `${site.name}: ${site.tagline}`,
     description: site.description,
     url: site.url,
     locale: "en_US",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: `${site.name} — ${site.tagline}`,
-    description: site.description,
-  },
+  twitter: { card: "summary_large_image", title: `${site.name}: ${site.tagline}`, description: site.description },
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
+  manifest: "/site.webmanifest",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F4F2ED",
+  themeColor: "#070B24",
   width: "device-width",
   initialScale: 1,
 };
@@ -82,17 +85,18 @@ const organizationLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${serif.variable}`}>
+    <html lang="en" className={`${michroma.variable} ${schibsted.variable}`}>
       <head>
-        {/* Marks JS as available before paint so reveal styles never hide content for no-JS users. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <JsonLd data={organizationLd} />
       </head>
-      <body className="overflow-x-hidden">
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
-        <RevealObserver />
+      <body className="overflow-x-clip">
+        <MotionProvider>
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
+        </MotionProvider>
+        <Cursor />
       </body>
     </html>
   );

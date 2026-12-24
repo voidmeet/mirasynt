@@ -1,108 +1,102 @@
 import Link from "next/link";
-import { Mark } from "@/components/brand/logo";
-import { practices, servicesByPractice } from "@/data/services";
+import { Wordmark } from "@/components/brand/logo";
+import { servicesByPractice } from "@/data/services";
 import { nav, site } from "@/data/site";
 
 export function Footer() {
   const socials = site.socials.filter((s) => s.href);
+  const build = servicesByPractice("product").slice(0, 4);
+  const scale = [...servicesByPractice("platform"), ...servicesByPractice("intelligence")];
   return (
-    <footer className="relative overflow-hidden bg-ink text-paper">
-      <div className="shell pt-20 lg:pt-28">
+    <footer className="grain relative overflow-hidden bg-midnight-deep text-star">
+      <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-star-glow opacity-30 blur-3xl" />
+      <div className="shell relative pt-20 lg:pt-28">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Mark className="h-10 w-10 text-paper/10" />
-            <p className="mt-6 max-w-xs text-paper/60">{site.description}</p>
-            <p className="label mt-6 text-paper/40">{site.location}</p>
+            <p className="font-display text-d-4">{site.tagline}</p>
+            <p className="mt-5 max-w-xs text-star-muted">{site.description}</p>
+            <p className="mt-6 text-sm text-star-faint">{site.location}</p>
           </div>
-
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-4 lg:col-span-8">
-            <FooterCol title="Company">
+            <Col title="Company">
               {nav.map((n) => (
-                <FooterLink key={n.href} href={n.href}>
+                <FLink key={n.href} href={n.href}>
                   {n.label}
-                </FooterLink>
+                </FLink>
               ))}
-              <FooterLink href="/contact">Contact</FooterLink>
-            </FooterCol>
-            <FooterCol title="Build">
-              {servicesByPractice("product")
-                .slice(0, 4)
-                .map((s) => (
-                  <FooterLink key={s.slug} href={`/services/${s.slug}`}>
-                    {s.title}
-                  </FooterLink>
-                ))}
-            </FooterCol>
-            <FooterCol title="Scale">
-              {[...servicesByPractice("platform"), ...servicesByPractice("intelligence")].map((s) => (
-                <FooterLink key={s.slug} href={`/services/${s.slug}`}>
+              <FLink href="/contact">Contact</FLink>
+            </Col>
+            <Col title="Build">
+              {build.map((s) => (
+                <FLink key={s.slug} href={`/services/${s.slug}`}>
                   {s.title}
-                </FooterLink>
+                </FLink>
               ))}
-            </FooterCol>
-            <FooterCol title="Contact">
+            </Col>
+            <Col title="Scale">
+              {scale.map((s) => (
+                <FLink key={s.slug} href={`/services/${s.slug}`}>
+                  {s.title}
+                </FLink>
+              ))}
+            </Col>
+            <Col title="Talk to us">
               <li>
-                <a href={`mailto:${site.email}`} className="link-underline break-all text-paper/80 hover:text-paper">
+                <a href={`mailto:${site.email}`} className="link-line break-all text-star/85 hover:text-star">
                   {site.email}
                 </a>
               </li>
               {site.phones.map((p) => (
                 <li key={p.tel}>
-                  <a href={`tel:${p.tel}`} className="link-underline text-paper/80 hover:text-paper">
+                  <a href={`tel:${p.tel}`} className="link-line text-star/85 hover:text-star">
                     {p.display}
                   </a>
                 </li>
               ))}
               {socials.map((s) => (
-                <FooterLink key={s.label} href={s.href}>
+                <FLink key={s.label} href={s.href}>
                   {s.label}
-                </FooterLink>
+                </FLink>
               ))}
-            </FooterCol>
+            </Col>
           </div>
         </div>
 
-        {/* Oversized wordmark */}
-        <div aria-hidden="true" className="mt-20 select-none lg:mt-28">
-          <p className="translate-y-[12%] whitespace-nowrap text-center text-[22vw] font-semibold leading-[0.8] tracking-[-0.07em] text-paper/[0.07] xl:text-[19rem]">
-            mirasynt
-          </p>
+        <div className="mt-20 lg:mt-28" aria-hidden="true">
+          <Wordmark className="h-auto w-full text-star/[0.08]" animated={false} title="" />
         </div>
       </div>
-
-      <div className="relative z-10 border-t border-line-dark bg-ink">
-        <div className="shell flex flex-col gap-3 py-6 text-sm text-paper/50 sm:flex-row sm:items-center sm:justify-between">
+      <div className="relative border-t border-star/10">
+        <div className="shell flex flex-col gap-2 py-6 text-sm text-star-faint sm:flex-row sm:justify-between">
           <p>
-            © {site.year} {site.legalName}. {site.tagline}
+            © {site.year} {site.legalName}. All rights reserved.
           </p>
-          <p className="label text-paper/40">
-            {practices.length} practices · {practices.reduce((n, p) => n + servicesByPractice(p.id).length, 0)} services · one team
-          </p>
+          <p>Designed and built by Mirasynt.</p>
         </div>
       </div>
     </footer>
   );
 }
 
-function FooterCol({ title, children }: { title: string; children: React.ReactNode }) {
+function Col({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <p className="label mb-5 text-paper/40">{title}</p>
+      <p className="mb-5 text-sm font-medium text-star-faint">{title}</p>
       <ul className="space-y-3 text-[15px]">{children}</ul>
     </div>
   );
 }
 
-function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
-  const external = href.startsWith("http");
+function FLink({ href, children }: { href: string; children: React.ReactNode }) {
+  const ext = href.startsWith("http");
   return (
     <li>
-      {external ? (
-        <a href={href} target="_blank" rel="noreferrer" className="link-underline text-paper/80 hover:text-paper">
+      {ext ? (
+        <a href={href} target="_blank" rel="noreferrer" className="link-line text-star/85 hover:text-star">
           {children}
         </a>
       ) : (
-        <Link href={href} className="link-underline text-paper/80 hover:text-paper">
+        <Link href={href} className="link-line text-star/85 hover:text-star">
           {children}
         </Link>
       )}

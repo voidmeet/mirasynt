@@ -3,30 +3,44 @@
 @tailwind utilities;
 
 @layer base {
-  * {
-    @apply border-line;
-  }
-
   html {
-    color-scheme: light;
+    color-scheme: dark;
     -webkit-text-size-adjust: 100%;
-    text-rendering: optimizeLegibility;
+    background: #070b24;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
   }
 
   body {
-    @apply bg-paper font-sans text-ink antialiased;
-    font-feature-settings: "ss01", "cv11";
+    @apply bg-midnight font-sans text-star antialiased;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-normal;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
 
   :focus-visible {
-    outline: 2px solid theme("colors.accent.DEFAULT");
+    outline: 2px solid #ffb547;
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 6px;
   }
 
   ::selection {
-    background: theme("colors.accent.DEFAULT");
-    color: theme("colors.paper.DEFAULT");
+    background: #ff4d2e;
+    color: #fff;
   }
 
   [id] {
@@ -39,46 +53,27 @@
     @apply mx-auto w-full max-w-shell px-5 sm:px-8 lg:px-12;
   }
 
-  /* Small system label — mono face, used for eyebrows, indices and meta. */
-  .label {
-    @apply font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-ink-muted;
+  /* Light "day" sections for corporate detail */
+  .day {
+    @apply bg-ice text-night;
+  }
+  .day ::selection {
+    background: #070b24;
+    color: #fff;
   }
 
-  .serif-accent {
-    @apply font-serif font-normal italic tracking-[-0.02em];
-  }
-
-  .rule {
-    @apply border-t border-line;
-  }
-
-  /* Visible engineering grid used behind the hero and dark sections. */
-  .grid-paper {
-    background-image:
-      linear-gradient(to right, rgba(12, 12, 14, 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(12, 12, 14, 0.05) 1px, transparent 1px);
-    background-size: 64px 64px;
-  }
-  .grid-ink {
-    background-image:
-      linear-gradient(to right, rgba(244, 242, 237, 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(244, 242, 237, 0.05) 1px, transparent 1px);
-    background-size: 64px 64px;
-  }
-
-  .link-underline {
+  .link-line {
     background-image: linear-gradient(currentColor, currentColor);
     background-size: 0% 1px;
     background-position: 0 100%;
     background-repeat: no-repeat;
-    transition: background-size 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+    transition: background-size 0.4s cubic-bezier(0.65, 0, 0.35, 1);
   }
-  .link-underline:hover,
-  .link-underline:focus-visible {
+  .link-line:hover,
+  .link-line:focus-visible {
     background-size: 100% 1px;
   }
 
-  /* FAQ disclosure marker */
   .faq summary::-webkit-details-marker {
     display: none;
   }
@@ -87,72 +82,63 @@
   }
 }
 
-/* ------------------------------------------------------------------ */
-/* Scroll reveal. Only hides content once JS has confirmed it can run, */
-/* so nothing is ever invisible without JavaScript.                    */
-/* ------------------------------------------------------------------ */
-.js [data-reveal] {
-  opacity: 0;
-  transform: translate3d(0, 24px, 0);
-  transition:
-    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: var(--reveal-delay, 0ms);
+/* The pulse: the logo's star-dot. Used by the wordmark, cursor and status chips. */
+.pulse-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse 2.4s ease-in-out infinite;
 }
-.js [data-reveal].is-in {
-  opacity: 1;
-  transform: none;
+.pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ring 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
 }
 
-/* Hero headline: line-by-line rise on load (CSS only). */
-.rise > span {
-  display: block;
-  overflow: hidden;
+/* Grain over dark sections: keeps the midnight from looking flat on big screens. */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
 }
-.rise > span > span {
-  display: inline-block;
-  animation: rise 1s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: calc(var(--i, 0) * 90ms + 100ms);
+
+/* Starfield used behind inner-page heroes (no WebGL needed). */
+.starfield {
+  background-image:
+    radial-gradient(1px 1px at 12% 22%, rgba(244, 245, 255, 0.7) 50%, transparent 51%),
+    radial-gradient(1px 1px at 38% 68%, rgba(244, 245, 255, 0.5) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 64% 18%, rgba(255, 181, 71, 0.8) 50%, transparent 51%),
+    radial-gradient(1px 1px at 82% 54%, rgba(244, 245, 255, 0.6) 50%, transparent 51%),
+    radial-gradient(1px 1px at 91% 12%, rgba(244, 245, 255, 0.45) 50%, transparent 51%),
+    radial-gradient(1px 1px at 24% 88%, rgba(244, 245, 255, 0.4) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 54% 42%, rgba(244, 245, 255, 0.35) 50%, transparent 51%);
+  background-size: 420px 420px;
 }
-@keyframes rise {
-  from {
-    transform: translate3d(0, 105%, 0);
+
+/* Custom cursor only for fine pointers; native cursor stays for everyone else. */
+@media (hover: hover) and (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor a,
+  html.has-cursor button,
+  html.has-cursor summary,
+  html.has-cursor label {
+    cursor: none;
   }
-  to {
-    transform: none;
+  html.has-cursor input,
+  html.has-cursor textarea {
+    cursor: text;
   }
 }
 
-.fade-in {
-  animation: fadeIn 1s ease-out both;
-  animation-delay: var(--d, 0ms);
+/* Content stays visible without JS; motion hides things only once JS is running. */
+.js [data-split] {
+  visibility: hidden;
 }
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-/* Convergence visual: strands draw in, then pulses travel along them. */
-.strand {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: draw 1.8s cubic-bezier(0.65, 0, 0.35, 1) forwards;
-  animation-delay: calc(var(--i, 0) * 70ms + 300ms);
-}
-@keyframes draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-.marquee-track {
-  animation: marquee 45s linear infinite;
-}
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
+.js [data-split].is-split {
+  visibility: visible;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -160,19 +146,11 @@
   *::before,
   *::after {
     animation-duration: 0.001ms !important;
-    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-  .js [data-reveal] {
-    opacity: 1;
-    transform: none;
-  }
-  .pulse {
-    display: none;
-  }
-  .marquee-track {
-    animation: none;
+  .js [data-split] {
+    visibility: visible;
   }
 }

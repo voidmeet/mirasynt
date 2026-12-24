@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Button } from "@/components/ui/button";
-import { SectionHeading } from "@/components/ui/section-heading";
-import { Convergence } from "@/components/sections/convergence";
-import { CtaBand, Lines, PageHero, PrinciplesSection } from "@/components/sections/blocks";
+import { Wordmark } from "@/components/brand/logo";
+import { PrinciplesReveal } from "@/components/home/scenes";
+import { CtaFinale, PageHero } from "@/components/sections/shared";
 import { practices, services } from "@/data/services";
 import { roles } from "@/data/roles";
 import { site } from "@/data/site";
@@ -10,127 +10,111 @@ import { site } from "@/data/site";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Mirasynt is a software studio built on one idea: products work best when every discipline works as one team. Learn who we are and what we stand for.",
+    "Mirasynt is a software studio built on one idea: products work best when every discipline works as one team. Who we are, what the name means and what we stand for.",
   alternates: { canonical: "/about" },
 };
 
 const facts = [
-  { value: String(practices.length), label: "Practices" },
-  { value: String(services.length), label: "Services" },
-  { value: String(roles.length), label: "Open roles" },
-  { value: "1", label: "Team" },
+  { value: String(practices.length), label: "practices" },
+  { value: String(services.length), label: "services" },
+  { value: String(roles.length), label: "open roles" },
+  { value: "1", label: "team" },
 ];
 
 export default function AboutPage() {
   return (
     <>
       <PageHero
-        label="About Mirasynt"
-        title={
-          <Lines
-            lines={[
-              "We exist because",
-              "great software is",
-              <span key="a" className="serif-accent text-accent">
-                a team sport.
-              </span>,
-            ]}
-          />
-        }
-        intro="Mirasynt is a software studio for companies that want one accountable partner — not a chain of vendors — for designing, building and running their products."
+        title="Great software is a team sport"
+        intro="Mirasynt is a software studio for companies that want one accountable partner, not a chain of vendors, to design, build and run their products."
       />
 
-      <section className="py-24 lg:py-36" aria-labelledby="story-title">
+      <section className="day py-24 lg:py-36" aria-labelledby="story-title">
         <div className="shell grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <p className="label" data-reveal>
-              Our story
+          <h2 id="story-title" className="text-d-2 lg:col-span-5">
+            Good ideas die in the gaps between teams
+          </h2>
+          <div className="grid gap-8 text-lg leading-relaxed text-night-muted md:grid-cols-2 lg:col-span-7">
+            <p>
+              Designers hand off to developers who&apos;ve never met the users. Developers hand off to an operations team
+              that&apos;s never seen the code. Agencies hand off to clients who inherit something nobody can maintain.
+            </p>
+            <p>
+              We started Mirasynt to remove those seams. Strategy, design, engineering, cloud and AI sit in one team, share one
+              plan and own one outcome: <span className="text-night">your product working, in production, for real users.</span>
             </p>
           </div>
-          <div className="space-y-8 lg:col-span-8">
-            <h2 id="story-title" className="text-display-sm font-semibold" data-reveal>
-              Too many good ideas die in the gaps between teams.
+        </div>
+      </section>
+
+      {/* The name */}
+      <section className="grain relative overflow-hidden bg-midnight py-24 lg:py-36" aria-labelledby="name-title">
+        <div className="pointer-events-none absolute right-[-10rem] top-1/2 h-[40rem] w-[40rem] -translate-y-1/2 animate-pulse rounded-full bg-star-glow opacity-70 blur-2xl" aria-hidden="true" />
+        <div className="shell relative grid gap-14 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-6">
+            <h2 id="name-title" className="text-d-2">
+              What&apos;s in the name
             </h2>
-            <div className="grid gap-8 text-lg leading-relaxed text-ink-muted md:grid-cols-2" data-reveal>
-              <p>
-                Designers hand off to developers who&apos;ve never met the users. Developers hand off to
-                an ops team that&apos;s never seen the code. Agencies hand off to clients who
-                inherit something nobody can maintain.
-              </p>
-              <p>
-                We started Mirasynt to remove those seams. Strategy, design, engineering, cloud and AI
-                sit in one team, share one plan and own one outcome:{" "}
-                <span className="text-ink">your product working, in production, for real users.</span>
-              </p>
-            </div>
+            <dl className="mt-10 space-y-8">
+              <div>
+                <dt className="font-display text-d-4 text-flare">Mira</dt>
+                <dd className="mt-2 max-w-md text-lg text-star-muted">
+                  Latin for &ldquo;wonderful&rdquo;, and the name of a red giant star that pulses, brightening and dimming over
+                  the year. It&apos;s the star-dot on our i.
+                </dd>
+              </div>
+              <div>
+                <dt className="font-display text-d-4 text-flare">synt</dt>
+                <dd className="mt-2 max-w-md text-lg text-star-muted">From synthesis: separate parts combined into one whole. It&apos;s how we work.</dd>
+              </div>
+            </dl>
+          </div>
+          <div className="lg:col-span-6">
+            <Wordmark className="h-auto w-full text-star" />
           </div>
         </div>
       </section>
 
-      <section className="border-y border-line bg-paper-raised py-20 lg:py-28" aria-labelledby="name-title">
+      <section className="day py-20 lg:py-28" aria-label="Mirasynt at a glance">
         <div className="shell">
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-5">
-              <p className="label" data-reveal>
-                The name
-              </p>
-              <h2 id="name-title" className="mt-6 text-display-md font-semibold" data-reveal>
-                Mira <span className="text-ink-faint">+</span> synt
-              </h2>
-              <p className="mt-6 text-lg leading-relaxed text-ink-muted" data-reveal>
-                <span className="text-ink">Mira</span> — to look closely, with wonder.{" "}
-                <span className="text-ink">Synt</span> — from synthesis, many parts becoming one. Our name
-                is our method: look closely at the problem, then bring every discipline together to solve
-                it.
-              </p>
-            </div>
-            <div className="lg:col-span-7" data-reveal>
-              <Convergence />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-20 lg:py-28" aria-label="Mirasynt at a glance">
-        <div className="shell">
-          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line lg:grid-cols-4">
+          <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             {facts.map((f) => (
-              <div key={f.label} className="bg-paper p-8 lg:p-10" data-reveal>
-                <dt className="label">{f.label}</dt>
-                <dd className="mt-6 text-display-md font-semibold">{f.value}</dd>
+              <div key={f.label} className="flex flex-col-reverse rounded-[24px] bg-white/70 p-8">
+                <dt className="mt-3 text-night-muted">{f.label}</dt>
+                <dd className="font-display text-d-2">{f.value}</dd>
               </div>
             ))}
           </dl>
         </div>
       </section>
 
-      <PrinciplesSection label="What we stand for" />
+      <PrinciplesReveal />
 
-      <section className="py-24 lg:py-36" aria-labelledby="where-title">
-        <div className="shell">
-          <SectionHeading
-            id="where-title"
-            label="Where we work"
-            title={
-              <>
-                Based in India. <span className="serif-accent">Working worldwide.</span>
-              </>
-            }
-            intro="Remote-first by design, with hours of overlap for teams in Europe, the Middle East, Asia-Pacific and the Americas."
-          />
-          <div className="mt-12 flex flex-wrap gap-3 lg:ml-[25%]" data-reveal>
-            <Button href="/contact">Work with us</Button>
-            <Button href="/careers" variant="secondary">
+      <section className="day py-24 lg:py-32" aria-labelledby="where-title">
+        <div className="shell grid gap-10 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <h2 id="where-title" className="text-d-2">
+              Based in India, working worldwide
+            </h2>
+            <p className="mt-6 max-w-xl text-lead text-night-muted">
+              Remote-first by design, with hours of overlap for teams in Europe, the Middle East, Asia-Pacific and the Americas.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
+            <Button href="/contact" variant="night">
+              Work with us
+            </Button>
+            <Button href="/careers" variant="ghost-night">
               Join the team
             </Button>
-            <Button href={`mailto:${site.email}`} variant="secondary" arrow={false}>
+            <Button href={`mailto:${site.email}`} variant="ghost-night" arrow={false}>
               {site.email}
             </Button>
           </div>
         </div>
       </section>
 
-      <CtaBand />
+      <CtaFinale />
     </>
   );
 }

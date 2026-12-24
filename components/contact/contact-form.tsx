@@ -60,7 +60,7 @@ export function ContactForm() {
       </div>
 
       <fieldset>
-        <legend className="label mb-4">What do you need? (optional)</legend>
+        <legend className="mb-3 block text-sm font-medium text-night-muted">What do you need? (optional)</legend>
         <div className="flex flex-wrap gap-2">
           {services.map((s) => {
             const on = selected.includes(s.slug);
@@ -72,7 +72,7 @@ export function ContactForm() {
                 onClick={() => toggle(s.slug)}
                 className={cn(
                   "rounded-full border px-4 py-2 text-sm transition-colors",
-                  on ? "border-ink bg-ink text-paper" : "border-line-strong hover:border-ink",
+                  on ? "border-midnight bg-midnight text-white" : "border-night/20 hover:border-midnight",
                 )}
               >
                 {s.title}
@@ -83,14 +83,14 @@ export function ContactForm() {
       </fieldset>
 
       <fieldset>
-        <legend className="label mb-4">Timeline</legend>
+        <legend className="mb-3 block text-sm font-medium text-night-muted">Timeline</legend>
         <div className="flex flex-wrap gap-2">
           {timelines.map((t) => (
             <label
               key={t}
               className={cn(
-                "cursor-pointer rounded-full border px-4 py-2 text-sm transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent",
-                timeline === t ? "border-ink bg-ink text-paper" : "border-line-strong hover:border-ink",
+                "cursor-pointer rounded-full border px-4 py-2 text-sm transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-mira",
+                timeline === t ? "border-midnight bg-midnight text-white" : "border-night/20 hover:border-midnight",
               )}
             >
               <input
@@ -108,7 +108,7 @@ export function ContactForm() {
       </fieldset>
 
       <div>
-        <label htmlFor="message" className="label mb-3 block">
+        <label htmlFor="message" className="mb-3 block text-sm font-medium text-night-muted">
           Tell us about the project
         </label>
         <textarea
@@ -117,19 +117,19 @@ export function ContactForm() {
           required
           rows={5}
           placeholder="What are you building, who is it for, and what does success look like?"
-          className="w-full resize-y rounded-2xl border border-line-strong bg-paper-raised px-5 py-4 text-lg placeholder:text-ink-faint focus:border-ink focus:outline-none"
+          className="w-full resize-y rounded-2xl border border-night/20 bg-white px-5 py-4 text-lg placeholder:text-night/40 focus:border-midnight focus:outline-none"
         />
       </div>
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <button
           type="submit"
-          className="group inline-flex h-14 items-center justify-center gap-2 rounded-full bg-ink px-8 text-base font-medium text-paper transition-colors hover:bg-accent"
+          className="group inline-flex h-14 items-center justify-center gap-2 rounded-full bg-mira px-8 text-base font-medium text-white transition-colors hover:bg-midnight"
         >
           Send enquiry
           <ArrowUpRight className="h-5 w-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
         </button>
-        <p className="text-sm text-ink-muted" aria-live="polite">
+        <p className="text-sm text-night-muted" aria-live="polite">
           {sent
             ? `Your email app should open with the brief filled in. If it didn't, write to ${site.email}.`
             : "Opens your email app with the brief pre-filled."}
@@ -156,7 +156,7 @@ function Field({
 }) {
   return (
     <div className={className}>
-      <label htmlFor={name} className="label mb-3 block">
+      <label htmlFor={name} className="mb-3 block text-sm font-medium text-night-muted">
         {label}
       </label>
       <input
@@ -165,7 +165,7 @@ function Field({
         type={type}
         required={required}
         autoComplete={autoComplete}
-        className="h-14 w-full rounded-2xl border border-line-strong bg-paper-raised px-5 text-lg placeholder:text-ink-faint focus:border-ink focus:outline-none"
+        className="h-14 w-full rounded-2xl border border-night/20 bg-white px-5 text-lg placeholder:text-night/40 focus:border-midnight focus:outline-none"
       />
     </div>
   );

@@ -1,80 +1,55 @@
 import type { Config } from "tailwindcss";
 
-// Mirasynt v2 design tokens.
-// Editorial, type-led system: warm paper + deep ink, one electric accent
-// (ultramarine — a nod to the v1 brand blue) and a vermilion "signal" used
-// sparingly for status and priority. Dark "ink" sections give rhythm.
+// Mirasynt v3 "Pulse" tokens.
+// Night and day: midnight space leads; ice is the daylight surface for corporate detail.
+// Mira (red giant) and flare (its glow) are the star — used for the pulse, emphasis and light, never as flat fill everywhere.
 const config: Config = {
-  content: [
-    "./app/**/*.{ts,tsx}",
-    "./components/**/*.{ts,tsx}",
-    "./data/**/*.{ts,tsx}",
-  ],
+  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./data/**/*.{ts,tsx}"],
   theme: {
-    container: { center: true },
     extend: {
       colors: {
-        paper: {
-          DEFAULT: "#F4F2ED",
-          raised: "#FBFAF7",
-          sunk: "#EAE7E0",
-        },
-        ink: {
-          DEFAULT: "#0C0C0E",
-          soft: "#1A1A1F",
-          muted: "#5E5C58",
-          faint: "#8F8C86",
-        },
-        line: {
-          DEFAULT: "rgba(12,12,14,0.12)",
-          strong: "rgba(12,12,14,0.24)",
-          dark: "rgba(244,242,237,0.14)",
-        },
-        accent: {
-          DEFAULT: "#2E3BFF",
-          soft: "#DADDFF",
-          bright: "#7C86FF",
-        },
-        signal: "#FF5A1F",
+        midnight: { DEFAULT: "#070B24", deep: "#04071A" },
+        space: { DEFAULT: "#121A4A", soft: "#1B2560" },
+        mira: { DEFAULT: "#FF4D2E", soft: "#FF7A5C" },
+        flare: "#FFB547",
+        ice: { DEFAULT: "#E9ECFF", deep: "#D5DBFA" },
+        // text on dark
+        star: { DEFAULT: "#F4F5FF", muted: "#A9B0D6", faint: "#6B74A8" },
+        // text on ice
+        night: { DEFAULT: "#070B24", muted: "#4A5280" },
       },
       fontFamily: {
-        sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
-        serif: ["var(--font-serif)", "Georgia", "serif"],
-        mono: ["var(--font-geist-mono)", "ui-monospace", "monospace"],
+        display: ["var(--font-michroma)", "ui-sans-serif", "system-ui", "sans-serif"],
+        sans: ["var(--font-schibsted)", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       fontSize: {
-        "display-xl": ["clamp(3.25rem, 9vw, 9.5rem)", { lineHeight: "0.92", letterSpacing: "-0.045em" }],
-        "display-lg": ["clamp(2.5rem, 6vw, 6rem)", { lineHeight: "0.95", letterSpacing: "-0.04em" }],
-        "display-md": ["clamp(2rem, 4.2vw, 4rem)", { lineHeight: "1", letterSpacing: "-0.035em" }],
-        "display-sm": ["clamp(1.5rem, 2.6vw, 2.5rem)", { lineHeight: "1.08", letterSpacing: "-0.025em" }],
+        // Michroma is very wide: display sizes are smaller than a condensed face would need.
+        "d-1": ["clamp(2.4rem, 6.2vw, 6.4rem)", { lineHeight: "1.02", letterSpacing: "-0.02em" }],
+        "d-2": ["clamp(1.9rem, 4.2vw, 4.2rem)", { lineHeight: "1.06", letterSpacing: "-0.015em" }],
+        "d-3": ["clamp(1.45rem, 2.6vw, 2.6rem)", { lineHeight: "1.12", letterSpacing: "-0.01em" }],
+        "d-4": ["clamp(1.15rem, 1.6vw, 1.5rem)", { lineHeight: "1.25" }],
+        lead: ["clamp(1.1rem, 1.5vw, 1.35rem)", { lineHeight: "1.55" }],
       },
-      maxWidth: {
-        shell: "88rem",
+      maxWidth: { shell: "86rem" },
+      backgroundImage: {
+        "star-glow":
+          "radial-gradient(circle at center, rgba(255,181,71,0.9) 0%, rgba(255,77,46,0.85) 18%, rgba(255,77,46,0.25) 40%, rgba(7,11,36,0) 68%)",
       },
       keyframes: {
-        marquee: {
-          "0%": { transform: "translateX(0)" },
-          "100%": { transform: "translateX(-50%)" },
+        pulse: {
+          "0%, 100%": { transform: "scale(1)" },
+          "50%": { transform: "scale(1.18)" },
         },
-        draw: {
-          "0%": { strokeDashoffset: "1" },
-          "100%": { strokeDashoffset: "0" },
+        ring: {
+          "0%": { transform: "scale(0.85)", opacity: "0.9" },
+          "80%, 100%": { transform: "scale(1.6)", opacity: "0" },
         },
-        pulseDot: {
-          "0%, 100%": { boxShadow: "0 0 0 0 rgba(255,90,31,0.55)" },
-          "70%": { boxShadow: "0 0 0 8px rgba(255,90,31,0)" },
-        },
-        travel: {
-          "0%": { offsetDistance: "0%", opacity: "0" },
-          "10%": { opacity: "1" },
-          "90%": { opacity: "1" },
-          "100%": { offsetDistance: "100%", opacity: "0" },
-        },
+        marquee: { "0%": { transform: "translateX(0)" }, "100%": { transform: "translateX(-50%)" } },
       },
       animation: {
-        marquee: "marquee 40s linear infinite",
-        draw: "draw 1.8s cubic-bezier(0.65,0,0.35,1) forwards",
-        "pulse-dot": "pulseDot 2.2s ease-out infinite",
+        pulse: "pulse 2.4s ease-in-out infinite",
+        ring: "ring 2.4s cubic-bezier(0.2,0.6,0.3,1) infinite",
+        marquee: "marquee 38s linear infinite",
       },
     },
   },
