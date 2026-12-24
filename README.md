@@ -1,96 +1,57 @@
-# Mirasynt — Coming Soon
+# Mirasynt — company website (v2)
 
-Production-ready "coming soon" + hiring page for **Mirasynt**
-("Built to work as one"). Next.js 15 App Router, TypeScript, Tailwind,
-Framer Motion, Lenis smooth scroll.
-
-## 1. Create the project (if starting fresh)
+Multi-page marketing site for **Mirasynt** — *Built to work as one.*
+Next.js 15 (App Router, fully static), TypeScript, Tailwind CSS.
 
 ```bash
-npx create-next-app@latest mirasynt --typescript --tailwind --app --no-src-dir --import-alias "@/*"
-cd mirasynt
+npm install
+npm run dev      # http://localhost:3000
+npm run build && npm run start
 ```
 
-If you're dropping these files into that scaffold, overwrite the generated
-`app/`, remove the generated `app/page.tsx` sample content, and copy in
-every file from this project as-is.
+Deploys as-is to Vercel (or any Node host). Every page is pre-rendered.
 
-## 2. Install dependencies
+## Pages
 
-```bash
-npm install framer-motion lenis lucide-react clsx tailwind-merge class-variance-authority @radix-ui/react-slot
-npm install -D tailwindcss-animate
-```
+| Route | Purpose |
+| --- | --- |
+| `/` | Hero, services index, principles, process, engagement models, honest "we're new" note, careers teaser, FAQ, CTA |
+| `/services` | All 12 services grouped into 4 practices |
+| `/services/[slug]` | One page per service: deliverables, fit, typical tools, process, related services |
+| `/approach` | Delivery process, communication cadence, engineering standards |
+| `/about` | Story, the name, principles, where we work |
+| `/careers` | Priority BDE role, 38 roles across 7 teams, perks, hiring process |
+| `/contact` | Short project-brief form + direct email/phone |
+| `/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/opengraph-image` | SEO, AI-assistant summary, social card |
 
-(`shadcn/ui` primitives used here — Button pattern, card surfaces — are
-hand-rolled directly with Tailwind + `class-variance-authority` in
-`components/ui/`, matching shadcn's own conventions, so there's no CLI
-lock-in. To pull in additional shadcn components later: `npx shadcn@latest add <component>`.)
+## Editing content
 
-## 3. Run it
+All copy lives in `data/` — no component changes needed for most edits:
 
-```bash
-npm run dev
-```
+- `data/site.ts` — company facts: email, phones, location, **social links** (empty links are hidden)
+- `data/services.ts` — practices, services, deliverables, tools, tech marquee
+- `data/content.ts` — process, engagement models, principles, quality standards, FAQs
+- `data/roles.ts` — open roles, featured role, perks, hiring steps
 
-Visit `http://localhost:3000`.
+## Design system
 
-## 4. Build for production / deploy to Vercel
+- **Palette:** warm paper `#F4F2ED`, ink `#0C0C0E`, ultramarine accent `#2E3BFF`
+  (carried over from the v1 brand blue), vermilion `#FF5A1F` used only for
+  status and priority.
+- **Type:** Geist Sans (display + body), Instrument Serif italic for accent
+  words, Geist Mono for labels. All fonts are self-hosted (no Google Fonts
+  request at build or runtime).
+- **Signature:** the "convergence" figure — eight discipline strands merging
+  into one product line — and the matching logo mark. Pure SVG/CSS.
+- **Motion:** CSS only (headline rise, stroke draw-in, scroll reveals via a
+  single IntersectionObserver). Respects `prefers-reduced-motion`; content is
+  never hidden when JavaScript is off.
 
-```bash
-npm run build
-npm run start
-# or simply
-vercel deploy
-```
+## Notes
 
-## Project structure
-
-```
-app/
-  layout.tsx          Fonts (Space Grotesk / Inter / JetBrains Mono), metadata
-  page.tsx             Orchestrates the intro → sections
-  globals.css          Tokens, glass utilities, focus states, reduced-motion
-components/
-  sections/
-    reveal.tsx         Load-sequence: converging lines → wordmark → header handoff
-    hero.tsx
-    services.tsx
-    hiring.tsx         Featured BDE card + dual marquee of all other roles
-    why-join.tsx       Bento grid of perks
-    contact.tsx        Contact cards + footer
-  layout/
-    header.tsx         Sticky nav, receives the wordmark via shared layoutId
-  background/
-    ambient-background.tsx   Grid + drifting glow blobs + pointer-following light
-  ui/
-    magnetic-button.tsx
-    glow-card.tsx       Glass card w/ pointer-tracked glow + 3D tilt
-    copy-button.tsx
-  providers/
-    smooth-scroll-provider.tsx   Lenis, skipped under prefers-reduced-motion
-data/
-  services.ts, roles.ts, perks.ts
-lib/
-  utils.ts             cn() class merge helper
-```
-
-## Design notes
-
-- **Palette:** near-black base (`#05060A`) with two glass surface tones, a
-  blue → violet "convergence" accent pair, cyan as a tertiary highlight, and
-  a warm amber reserved *only* for the hiring section's priority role so
-  that card reads as a distinct call-to-action, not just another tile.
-- **Type system:** Space Grotesk (display) + Inter (body) + JetBrains Mono
-  (eyebrows/labels) — the mono face is a deliberate nod to the engineering
-  identity, used only for small system-y labels, never body copy.
-- **Signature moment:** the reveal doesn't just fade in a logo — two lines
-  converge from opposite edges and the wordmark assembles at the meeting
-  point, then morphs (shared `layoutId`) into the header logo. It's the
-  tagline, animated: *built to work as one*.
-- **Accessibility:** visible focus rings on every interactive element,
-  `prefers-reduced-motion` respected (Lenis disabled, all animation
-  durations collapsed), semantic headings, `aria-label`s on icon-only
-  buttons, marquee content is duplicated for the loop but decorative —
-  role names are also legible/static in the featured card and via the
-  "send your profile anyway" link for anyone who needs the plain list.
+- **Contact form** has no backend yet: submitting opens the visitor's email
+  app with a pre-filled brief. To collect submissions directly, replace
+  `handleSubmit` in `components/contact/contact-form.tsx` with a POST to a
+  form service or an API route.
+- **Structured data:** Organization, WebSite, FAQPage, Service and
+  BreadcrumbList JSON-LD are emitted on the relevant pages.

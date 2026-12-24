@@ -1,85 +1,84 @@
 import type { Config } from "tailwindcss";
 
-// Mirasynt design tokens.
-// Palette: deep near-black base, two glass surface tones, a blue/violet
-// "convergence" accent pair (the two lines that meet to form the wordmark
-// in the reveal sequence), and a warm signal amber reserved ONLY for the
-// hiring section so it reads as a distinct, purposeful call-to-action zone.
+// Mirasynt v2 design tokens.
+// Editorial, type-led system: warm paper + deep ink, one electric accent
+// (ultramarine — a nod to the v1 brand blue) and a vermilion "signal" used
+// sparingly for status and priority. Dark "ink" sections give rhythm.
 const config: Config = {
-  darkMode: ["class"],
   content: [
     "./app/**/*.{ts,tsx}",
     "./components/**/*.{ts,tsx}",
     "./data/**/*.{ts,tsx}",
   ],
   theme: {
+    container: { center: true },
     extend: {
       colors: {
-        base: {
-          DEFAULT: "#05060A", // primary background
-          raised: "#0A0C16", // section panels
-          overlay: "#10131F", // cards / glass base
+        paper: {
+          DEFAULT: "#F4F2ED",
+          raised: "#FBFAF7",
+          sunk: "#EAE7E0",
         },
         ink: {
-          DEFAULT: "#F3F5FA", // primary text
-          muted: "#8992AC", // secondary text
-          faint: "#4B5169", // tertiary / disabled
+          DEFAULT: "#0C0C0E",
+          soft: "#1A1A1F",
+          muted: "#5E5C58",
+          faint: "#8F8C86",
         },
-        line: "rgba(255,255,255,0.08)",
-        "line-strong": "rgba(255,255,255,0.16)",
+        line: {
+          DEFAULT: "rgba(12,12,14,0.12)",
+          strong: "rgba(12,12,14,0.24)",
+          dark: "rgba(244,242,237,0.14)",
+        },
         accent: {
-          blue: "#4C7CFF",
-          violet: "#9B6BFF",
-          cyan: "#5FE3D3",
+          DEFAULT: "#2E3BFF",
+          soft: "#DADDFF",
+          bright: "#7C86FF",
         },
-        signal: {
-          amber: "#FFB25B",
-        },
+        signal: "#FF5A1F",
       },
       fontFamily: {
-        display: ["var(--font-space-grotesk)", "system-ui", "sans-serif"],
-        body: ["var(--font-inter)", "system-ui", "sans-serif"],
-        mono: ["var(--font-jetbrains-mono)", "ui-monospace", "monospace"],
+        sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
+        serif: ["var(--font-serif)", "Georgia", "serif"],
+        mono: ["var(--font-geist-mono)", "ui-monospace", "monospace"],
       },
-      backgroundImage: {
-        "grad-converge":
-          "linear-gradient(90deg, #4C7CFF 0%, #9B6BFF 100%)",
-        "grad-radial-blue":
-          "radial-gradient(circle at center, rgba(76,124,255,0.35), transparent 70%)",
-        "grad-radial-violet":
-          "radial-gradient(circle at center, rgba(155,107,255,0.30), transparent 70%)",
+      fontSize: {
+        "display-xl": ["clamp(3.25rem, 9vw, 9.5rem)", { lineHeight: "0.92", letterSpacing: "-0.045em" }],
+        "display-lg": ["clamp(2.5rem, 6vw, 6rem)", { lineHeight: "0.95", letterSpacing: "-0.04em" }],
+        "display-md": ["clamp(2rem, 4.2vw, 4rem)", { lineHeight: "1", letterSpacing: "-0.035em" }],
+        "display-sm": ["clamp(1.5rem, 2.6vw, 2.5rem)", { lineHeight: "1.08", letterSpacing: "-0.025em" }],
+      },
+      maxWidth: {
+        shell: "88rem",
       },
       keyframes: {
-        "pulse-glow": {
-          "0%, 100%": { opacity: "0.55" },
-          "50%": { opacity: "1" },
-        },
-        "float-slow": {
-          "0%, 100%": { transform: "translate3d(0,0,0)" },
-          "50%": { transform: "translate3d(2%, -3%, 0)" },
-        },
-        "float-slower": {
-          "0%, 100%": { transform: "translate3d(0,0,0)" },
-          "50%": { transform: "translate3d(-3%, 2%, 0)" },
-        },
         marquee: {
           "0%": { transform: "translateX(0)" },
           "100%": { transform: "translateX(-50%)" },
         },
-        "border-spin": {
-          "100%": { transform: "rotate(360deg)" },
+        draw: {
+          "0%": { strokeDashoffset: "1" },
+          "100%": { strokeDashoffset: "0" },
+        },
+        pulseDot: {
+          "0%, 100%": { boxShadow: "0 0 0 0 rgba(255,90,31,0.55)" },
+          "70%": { boxShadow: "0 0 0 8px rgba(255,90,31,0)" },
+        },
+        travel: {
+          "0%": { offsetDistance: "0%", opacity: "0" },
+          "10%": { opacity: "1" },
+          "90%": { opacity: "1" },
+          "100%": { offsetDistance: "100%", opacity: "0" },
         },
       },
       animation: {
-        "pulse-glow": "pulse-glow 3.5s ease-in-out infinite",
-        "float-slow": "float-slow 14s ease-in-out infinite",
-        "float-slower": "float-slower 18s ease-in-out infinite",
-        marquee: "marquee 32s linear infinite",
-        "border-spin": "border-spin 6s linear infinite",
+        marquee: "marquee 40s linear infinite",
+        draw: "draw 1.8s cubic-bezier(0.65,0,0.35,1) forwards",
+        "pulse-dot": "pulseDot 2.2s ease-out infinite",
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [],
 };
 
 export default config;
