@@ -74,7 +74,7 @@ const organizationLd = {
     telephone: p.tel,
     contactType: "sales",
     email: site.email,
-    availableLanguage: ["English", "Hindi"],
+    availableLanguage: ["English"],
   })),
   areaServed: "Worldwide",
   address: { "@type": "PostalAddress", addressCountry: "IN" },
