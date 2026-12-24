@@ -2,12 +2,9 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import Lenis from "lenis";
-import { gsap } from "gsap";
+import type Lenis from "lenis";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+import { initSmoothScroll } from "@/lib/motion/scenes";
 
 /**
  * Smooth scrolling (Lenis) driven by GSAP's ticker so ScrollTrigger and Lenis share one clock.
@@ -17,17 +14,11 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
   useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
-    const lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, smoothWheel: true });
-    lenis.on("scroll", ScrollTrigger.update);
-    const tick = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
+    const { lenis, cleanup } = initSmoothScroll();
+    if (!lenis) return;
     (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
     return () => {
-      gsap.ticker.remove(tick);
-      lenis.destroy();
+      cleanup();
       delete (window as unknown as { __lenis?: Lenis }).__lenis;
     };
   }, []);
@@ -45,4 +36,3 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }
 
-export { gsap, ScrollTrigger, useGSAP };

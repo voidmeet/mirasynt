@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { gsap } from "gsap";
+import { initMagnetic } from "@/lib/motion/scenes";
 import { cn } from "@/lib/utils";
 
 type Variant = "star" | "ghost" | "night" | "ghost-night";
@@ -28,23 +28,11 @@ interface ButtonProps {
 
 /** Link button. Magnetic: drifts toward the pointer a little, then springs back. */
 export function Button({ href, children, variant = "star", className, arrow = true, magnetic = true }: ButtonProps) {
-  const ref = useRef<HTMLSpanElement>(null);
-
-  const onMove = (e: React.PointerEvent) => {
-    if (!magnetic || e.pointerType !== "mouse" || !ref.current) return;
-    const r = ref.current.getBoundingClientRect();
-    gsap.to(ref.current, {
-      x: (e.clientX - (r.left + r.width / 2)) * 0.25,
-      y: (e.clientY - (r.top + r.height / 2)) * 0.35,
-      duration: 0.4,
-      ease: "power3",
-    });
-  };
-  const onLeave = () => ref.current && gsap.to(ref.current, { x: 0, y: 0, duration: 0.6, ease: "elastic.out(1, 0.45)" });
+  const wrap = useRef<HTMLAnchorElement>(null);
+  useEffect(() => (magnetic && wrap.current ? initMagnetic(wrap.current) : undefined), [magnetic]);
 
   const inner = (
     <span
-      ref={ref}
       className={cn(
         "group inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-medium transition-colors duration-300 sm:h-14 sm:px-7 sm:text-base",
         variants[variant],
@@ -59,7 +47,7 @@ export function Button({ href, children, variant = "star", className, arrow = tr
   );
 
   const external = /^(https?:|mailto:|tel:)/.test(href);
-  const common = { onPointerMove: onMove, onPointerLeave: onLeave, className: "inline-block rounded-full" };
+  const common = { ref: wrap, className: "inline-block rounded-full", "data-magnetic": magnetic ? "" : undefined };
   return external ? (
     <a href={href} {...common}>
       {inner}

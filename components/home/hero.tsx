@@ -1,14 +1,10 @@
 "use client";
 
-import { useRef } from "react";
-import { gsap } from "gsap";
-import { SplitText } from "gsap/SplitText";
-import { useGSAP } from "@gsap/react";
+import { useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
+import { initHeroIntro } from "@/lib/motion/scenes";
 import { Button } from "@/components/ui/button";
 import { PulseDot } from "@/components/brand/logo";
-
-gsap.registerPlugin(SplitText, useGSAP);
 
 // Three.js loads after the text, so the headline paints first.
 const StarCanvas = dynamic(() => import("@/components/home/star-canvas").then((m) => m.StarCanvas), { ssr: false });
@@ -16,29 +12,13 @@ const StarCanvas = dynamic(() => import("@/components/home/star-canvas").then((m
 export function Hero() {
   const root = useRef<HTMLElement>(null);
 
-  useGSAP(
-    () => {
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const h1 = root.current!.querySelector<HTMLElement>("[data-split]")!;
-      if (reduce) {
-        h1.classList.add("is-split");
-        return;
-      }
-      const split = SplitText.create(h1, { type: "lines", mask: "lines", linesClass: "line" });
-      h1.classList.add("is-split");
-      const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-      tl.from(".hero-star", { scale: 0.4, autoAlpha: 0, duration: 2.2 }, 0)
-        .from(split.lines, { yPercent: 110, duration: 1.4, stagger: 0.12 }, 0.35)
-        .from(".hero-fade", { y: 24, autoAlpha: 0, duration: 1.1, stagger: 0.1 }, 0.9);
-      return () => split.revert();
-    },
-    { scope: root },
-  );
+  useEffect(() => (root.current ? initHeroIntro(root.current) : undefined), []);
+
 
   return (
-    <section id="hero" ref={root} className="grain relative flex min-h-[100svh] items-end overflow-hidden pb-14 pt-28 lg:pb-20" aria-labelledby="hero-title">
+    <section id="hero" ref={root} data-scene="hero" className="grain relative flex min-h-[100svh] items-end overflow-hidden pb-14 pt-28 lg:pb-20" aria-labelledby="hero-title">
       {/* the star */}
-      <div className="hero-star pointer-events-none absolute inset-0 lg:left-[38%]" aria-hidden="true">
+      <div className="hero-star pointer-events-none absolute inset-0 lg:left-[38%]" aria-hidden="true" data-star="#hero">
         <StarCanvas className="absolute inset-0" scrollTrigger="#hero" />
       </div>
       {/* legibility veil on small screens */}

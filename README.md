@@ -1,7 +1,7 @@
-# Mirasynt — company website (v2)
+# Mirasynt: company website (v3, "Pulse")
 
-Multi-page marketing site for **Mirasynt** — *Built to work as one.*
-Next.js 15 (App Router, fully static), TypeScript, Tailwind CSS.
+Marketing site for **Mirasynt**, *Built to work as one.* Next.js 15 (App Router, fully static), TypeScript,
+Tailwind CSS, GSAP (ScrollTrigger, SplitText), Lenis and Three.js.
 
 ```bash
 npm install
@@ -9,49 +9,50 @@ npm run dev      # http://localhost:3000
 npm run build && npm run start
 ```
 
-Deploys as-is to Vercel (or any Node host). Every page is pre-rendered.
+Every page is pre-rendered; deploys as-is to Vercel or any Node host.
+
+## Brand
+
+The identity is **Pulse**: a wide Michroma wordmark whose i-dot is a pulsing red star, after Mira (Latin for
+"wonderful"), a red giant that brightens and dims, and *synt* from synthesis.
+
+- `brand/kit/`: the logo kit, with SVG and PNG masters, web icons, guidelines page (`guidelines.html`) and the
+  generator sources (`source/`).
+- `brand/concepts/`: the five round-1 logo concepts, kept for reference.
+- `components/brand/logo-data.ts`: wordmark and monogram geometry generated from the kit masters.
+
+Palette: midnight `#070B24`, space `#121A4A`, Mira `#FF4D2E`, flare `#FFB547`, ice `#E9ECFF`.
+Type: Michroma (display), Schibsted Grotesk (text), both self-hosted under `app/fonts/`.
 
 ## Pages
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Hero, services index, principles, process, engagement models, honest "we're new" note, careers teaser, FAQ, CTA |
-| `/services` | All 12 services grouped into 4 practices |
-| `/services/[slug]` | One page per service: deliverables, fit, typical tools, process, related services |
-| `/approach` | Delivery process, communication cadence, engineering standards |
-| `/about` | Story, the name, principles, where we work |
-| `/careers` | Priority BDE role, 38 roles across 7 teams, perks, hiring process |
-| `/contact` | Short project-brief form + direct email/phone |
-| `/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/opengraph-image` | SEO, AI-assistant summary, social card |
+| `/` | WebGL star hero, synthesis scene, services rail, process track, engagement picker, principles, FAQ |
+| `/services`, `/services/[slug]` | 12 services in 4 practices; one page per service |
+| `/approach` | Process, communication cadence, engineering standards |
+| `/about` | Story, the name, principles |
+| `/careers` | Priority role, 38 roles in 7 teams, perks, hiring steps |
+| `/contact` | Project-brief form (opens the visitor's email app) and direct contact |
+
+Plus `sitemap.xml`, `robots.txt`, `llms.txt`, an OG image and JSON-LD.
+
+## Motion
+
+All motion lives in framework-free modules so it can run with or without React:
+
+- `lib/motion/star.ts`: the Three.js red-giant star (shader surface, corona, particle inflow).
+- `lib/motion/scenes.ts`: scroll scenes, smooth scroll, cursor and magnetic buttons.
+
+React components call these from `useEffect`. Everything respects `prefers-reduced-motion`, the star falls
+back to a CSS glow without WebGL, and content stays visible without JavaScript.
+
+## Static preview
+
+`preview/entry.ts` runs the same motion code on a static export without the Next.js runtime, which is how
+the site is previewed as plain files. Build the bundle with `npm run preview:bundle <outfile>`.
 
 ## Editing content
 
-All copy lives in `data/` — no component changes needed for most edits:
-
-- `data/site.ts` — company facts: email, phones, location, **social links** (empty links are hidden)
-- `data/services.ts` — practices, services, deliverables, tools, tech marquee
-- `data/content.ts` — process, engagement models, principles, quality standards, FAQs
-- `data/roles.ts` — open roles, featured role, perks, hiring steps
-
-## Design system
-
-- **Palette:** warm paper `#F4F2ED`, ink `#0C0C0E`, ultramarine accent `#2E3BFF`
-  (carried over from the v1 brand blue), vermilion `#FF5A1F` used only for
-  status and priority.
-- **Type:** Geist Sans (display + body), Instrument Serif italic for accent
-  words, Geist Mono for labels. All fonts are self-hosted (no Google Fonts
-  request at build or runtime).
-- **Signature:** the "convergence" figure — eight discipline strands merging
-  into one product line — and the matching logo mark. Pure SVG/CSS.
-- **Motion:** CSS only (headline rise, stroke draw-in, scroll reveals via a
-  single IntersectionObserver). Respects `prefers-reduced-motion`; content is
-  never hidden when JavaScript is off.
-
-## Notes
-
-- **Contact form** has no backend yet: submitting opens the visitor's email
-  app with a pre-filled brief. To collect submissions directly, replace
-  `handleSubmit` in `components/contact/contact-form.tsx` with a POST to a
-  form service or an API route.
-- **Structured data:** Organization, WebSite, FAQPage, Service and
-  BreadcrumbList JSON-LD are emitted on the relevant pages.
+Copy lives in `data/`: `site.ts` (contact details and social links; empty links are hidden),
+`services.ts`, `content.ts` (process, models, principles, FAQs) and `roles.ts`.

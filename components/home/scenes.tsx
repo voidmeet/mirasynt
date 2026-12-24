@@ -1,20 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SplitText } from "gsap/SplitText";
-import { useGSAP } from "@gsap/react";
+import { initPrinciples, initProcess, initRail, initSynthesis, prefersReduced } from "@/lib/motion/scenes";
 import { practices, servicesByPractice } from "@/data/services";
 import { engagementModels, principles, processSteps } from "@/data/content";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
+const reduced = prefersReduced;
 
-const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/** Runs a framework-free scene initialiser against a section ref, with cleanup. */
+function useScene(init: (el: HTMLElement) => () => void) {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => (ref.current ? init(ref.current) : undefined), [init]);
+  return ref;
+}
 
 /* ------------------------------------------------------------------ */
 /* Synthesis: eight disciplines fly into one pulse (pinned, scrubbed)  */
@@ -31,50 +34,10 @@ const disciplines = [
 ];
 
 export function Synthesis() {
-  const root = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      if (reduced()) {
-        gsap.set(".syn-word", { autoAlpha: 0 });
-        return;
-      }
-      const words = gsap.utils.toArray<HTMLElement>(".syn-word");
-      const center = root.current!.querySelector<HTMLElement>(".syn-core")!;
-      const tl = gsap.timeline({
-        scrollTrigger: { trigger: root.current, start: "top top", end: "+=160%", scrub: 0.8, pin: true },
-      });
-      words.forEach((w, i) => {
-        tl.to(
-          w,
-          {
-            x: () => {
-              const a = w.getBoundingClientRect();
-              const b = center.getBoundingClientRect();
-              return b.left + b.width / 2 - (a.left + a.width / 2) - (gsap.getProperty(w, "x") as number) * 0;
-            },
-            y: () => {
-              const a = w.getBoundingClientRect();
-              const b = center.getBoundingClientRect();
-              return b.top + b.height / 2 - (a.top + a.height / 2);
-            },
-            scale: 0.2,
-            autoAlpha: 0,
-            ease: "power2.in",
-            duration: 0.8,
-          },
-          i * 0.05,
-        );
-      });
-      tl.fromTo(".syn-core", { scale: 0.6 }, { scale: 1.6, ease: "power2.out", duration: 0.6 }, 0.6)
-        .fromTo(".syn-copy", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.45 }, 1.2)
-        .to({}, { duration: 0.35 });
-    },
-    { scope: root },
-  );
+  const root = useScene(initSynthesis);
 
   return (
-    <section ref={root} className="grain relative flex h-[100svh] items-center overflow-hidden bg-midnight" aria-labelledby="syn-title">
+    <section ref={root} data-scene="synthesis" className="grain relative flex h-[100svh] items-center overflow-hidden bg-midnight" aria-labelledby="syn-title">
       <div className="starfield absolute inset-0 opacity-60" aria-hidden="true" />
       <div className="absolute inset-0" aria-hidden="true">
         {disciplines.map((d) => (
@@ -141,40 +104,12 @@ const practiceArt: Record<string, React.ReactNode> = {
 };
 
 export function PracticesRail() {
-  const root = useRef<HTMLElement>(null);
-  const track = useRef<HTMLDivElement>(null);
+  const root = useScene(initRail);
 
-  useGSAP(
-    () => {
-      if (reduced()) return;
-      const mm = gsap.matchMedia();
-      mm.add("(min-width: 1024px)", () => {
-        const el = track.current!;
-        const distance = () => el.scrollWidth - window.innerWidth;
-        const tween = gsap.to(el, {
-          x: () => -distance(),
-          ease: "none",
-          scrollTrigger: {
-            trigger: root.current,
-            start: "top top",
-            end: () => `+=${distance()}`,
-            scrub: 0.6,
-            pin: true,
-            invalidateOnRefresh: true,
-          },
-        });
-        gsap.utils.toArray<HTMLElement>(".rail-art").forEach((art) => {
-          gsap.fromTo(art, { rotate: -12, scale: 0.85 }, { rotate: 0, scale: 1, ease: "none", scrollTrigger: { trigger: art, containerAnimation: tween, start: "left right", end: "center center", scrub: true } });
-        });
-      });
-      return () => mm.revert();
-    },
-    { scope: root },
-  );
 
   return (
-    <section ref={root} className="day relative overflow-hidden" aria-labelledby="practices-title">
-      <div ref={track} className="flex flex-col lg:h-[100svh] lg:w-max lg:flex-row lg:items-stretch">
+    <section ref={root} data-scene="rail" className="day relative overflow-hidden" aria-labelledby="practices-title">
+      <div data-rail-track className="flex flex-col lg:h-[100svh] lg:w-max lg:flex-row lg:items-stretch">
         <div className="flex flex-col justify-center px-5 py-20 sm:px-8 lg:w-[38vw] lg:px-12 lg:py-0">
           <h2 id="practices-title" className="text-d-2">What we build</h2>
           <p className="mt-6 max-w-md text-lead text-night-muted">
@@ -224,26 +159,10 @@ export function PracticesRail() {
 /* Process: the line draws itself and the pulse travels down it         */
 /* ------------------------------------------------------------------ */
 export function ProcessTrack() {
-  const root = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      if (reduced()) {
-        gsap.set(".proc-step", { opacity: 1 });
-        return;
-      }
-      const list = root.current!.querySelector<HTMLElement>(".proc-list")!;
-      gsap.fromTo(".proc-fill", { scaleY: 0 }, { scaleY: 1, ease: "none", scrollTrigger: { trigger: list, start: "top 60%", end: "bottom 60%", scrub: true } });
-      gsap.fromTo(".proc-pulse", { y: 0 }, { y: () => list.offsetHeight, ease: "none", scrollTrigger: { trigger: list, start: "top 60%", end: "bottom 60%", scrub: true, invalidateOnRefresh: true } });
-      gsap.utils.toArray<HTMLElement>(".proc-step").forEach((step) => {
-        ScrollTrigger.create({ trigger: step, start: "top 62%", end: "bottom 62%", toggleClass: { targets: step, className: "is-on" } });
-      });
-    },
-    { scope: root },
-  );
+  const root = useScene(initProcess);
 
   return (
-    <section ref={root} className="grain relative overflow-hidden bg-midnight py-24 lg:py-36" aria-labelledby="process-title">
+    <section ref={root} data-scene="process" className="grain relative overflow-hidden bg-midnight py-24 lg:py-36" aria-labelledby="process-title">
       <div className="shell grid gap-16 lg:grid-cols-12">
         <div className="lg:sticky lg:top-32 lg:col-span-5 lg:self-start">
           <h2 id="process-title" className="text-d-2">From first call to production</h2>
@@ -303,7 +222,7 @@ export function EngagementPicker() {
   };
 
   return (
-    <section className="day py-24 lg:py-36" aria-labelledby="engage-title">
+    <section data-scene="picker" data-models={JSON.stringify(engagementModels)} className="day py-24 lg:py-36" aria-labelledby="engage-title">
       <div className="shell grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <h2 id="engage-title" className="text-d-2">Where are you starting from?</h2>
@@ -316,6 +235,7 @@ export function EngagementPicker() {
               <button
                 key={s.id}
                 type="button"
+                data-model={s.model}
                 role="radio"
                 aria-checked={pick === s.id}
                 onClick={() => choose(s.id)}
@@ -336,17 +256,19 @@ export function EngagementPicker() {
           <div ref={panel} aria-live="polite" className="relative overflow-hidden rounded-[28px] bg-midnight p-8 text-star sm:p-12">
             <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-star-glow opacity-60 blur-2xl" aria-hidden="true" />
             <p className="relative text-sm text-flare">We&apos;d suggest</p>
-            <h3 className="relative mt-3 text-d-2">{model.title}</h3>
-            <p className="relative mt-2 text-star-muted">{model.duration}</p>
-            <p className="relative mt-8 max-w-md text-lg leading-relaxed text-star/90">{model.body}</p>
-            <p className="relative mt-6 text-star-muted">{model.best}</p>
+            <h3 data-field="title" className="relative mt-3 text-d-2">{model.title}</h3>
+            <p data-field="duration" className="relative mt-2 text-star-muted">{model.duration}</p>
+            <p data-field="body" className="relative mt-8 max-w-md text-lg leading-relaxed text-star/90">{model.body}</p>
+            <p data-field="best" className="relative mt-6 text-star-muted">{model.best}</p>
             <div className="relative mt-10">
-              <Button href={`/contact`}>Talk about a {model.title.toLowerCase()}</Button>
+              <Button href={`/contact`}>
+                <span data-field="cta">Talk about a {model.title.toLowerCase()}</span>
+              </Button>
             </div>
           </div>
           <ul className="mt-6 grid gap-3 sm:grid-cols-3">
             {engagementModels.map((m, i) => (
-              <li key={m.title} className={cn("rounded-2xl px-4 py-3 text-sm", i === current.model ? "bg-midnight/90 text-white" : "bg-white/60 text-night-muted")}>
+              <li key={m.title} data-model-chip={i} className={cn("rounded-2xl px-4 py-3 text-sm", i === current.model ? "bg-midnight/90 text-white" : "bg-white/60 text-night-muted")}>
                 <span className="block font-medium">{m.title}</span>
                 {m.duration}
               </li>
@@ -362,25 +284,11 @@ export function EngagementPicker() {
 /* Principles: statements light up word by word as you read            */
 /* ------------------------------------------------------------------ */
 export function PrinciplesReveal() {
-  const root = useRef<HTMLElement>(null);
+  const root = useScene(initPrinciples);
 
-  useGSAP(
-    () => {
-      const el = root.current!.querySelector<HTMLElement>("[data-split]")!;
-      if (reduced()) {
-        el.classList.add("is-split");
-        return;
-      }
-      const split = SplitText.create(el, { type: "words" });
-      el.classList.add("is-split");
-      gsap.fromTo(split.words, { opacity: 0.14 }, { opacity: 1, stagger: 0.05, ease: "none", scrollTrigger: { trigger: el, start: "top 75%", end: "bottom 45%", scrub: true } });
-      return () => split.revert();
-    },
-    { scope: root },
-  );
 
   return (
-    <section ref={root} className="grain relative overflow-hidden bg-midnight py-24 lg:py-40" aria-labelledby="principles-title">
+    <section ref={root} data-scene="principles" className="grain relative overflow-hidden bg-midnight py-24 lg:py-40" aria-labelledby="principles-title">
       <div className="pointer-events-none absolute -left-40 top-1/3 h-[30rem] w-[30rem] rounded-full bg-star-glow opacity-25 blur-3xl" aria-hidden="true" />
       <div className="shell relative">
         <h2 id="principles-title" className="sr-only">
