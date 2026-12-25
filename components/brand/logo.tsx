@@ -1,6 +1,14 @@
-import { PATHS, PICTURES, PIECE_IDS, PIECES } from "@/lib/blocks/pieces";
-import { fillOf, type Tone } from "@/components/blocks/picture";
+import { COLORS, PATHS, PICTURES, PIECE_IDS, PIECES, type PieceId } from "@/lib/blocks/pieces";
 import { WORDMARK_LETTERS, WORDMARK_M, WORDMARK_VIEWBOX } from "./logo-data";
+
+type Tone = "dark" | "light" | "mono";
+
+/** Fill for a piece. On light backgrounds the white ball turns plum so it can be seen. */
+function fillOf(id: PieceId, tone: Tone) {
+  if (tone === "mono") return "currentColor";
+  if (tone === "light" && id === "ball") return COLORS.plum;
+  return PIECES[id].color;
+}
 
 /** The Mirasynt wordmark. Letters take the text colour; the m keeps its eight colours unless mono. */
 export function Wordmark({ tone = "dark", className, title = "Mirasynt" }: { tone?: Tone; className?: string; title?: string }) {

@@ -5,9 +5,9 @@
 export const site = {
   name: "Mirasynt",
   legalName: "Mirasynt",
-  tagline: "Eight pieces, one team.",
+  tagline: "Eight disciplines, one accountable team.",
   description:
-    "Mirasynt is a software studio in India. One senior team designs, builds and runs web, mobile, cloud and AI products for companies worldwide.",
+    "Mirasynt is a software company in India. One senior team designs, builds and runs web, mobile, cloud and AI systems for businesses worldwide.",
   url: "https://mirasynt.com",
   email: "mirasynt@gmail.com",
   phones: [

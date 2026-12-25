@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { TableTop } from "@/components/blocks/table-top";
-import { Closing, Engagement, Faq, Principles, Process } from "@/components/sections/shared";
+import { Deliverables } from "@/components/sections/deliverables";
+import { PageTop } from "@/components/sections/page-top";
+import { Closing, Engagement, Faq, Process } from "@/components/sections/shared";
 import { Button } from "@/components/ui/button";
 import { qualityStandards } from "@/data/content";
 
@@ -20,22 +21,22 @@ const rhythm = [
 export default function ApproachPage() {
   return (
     <>
-      <TableTop
+      <PageTop
         title="You always know where it stands"
-        intro="A fixed rhythm, progress you can open in a browser, and standards that hold when deadlines get close."
-        picture="clock"
+        intro="A fixed rhythm of updates, working software you can open at any time, and standards that hold when deadlines get close."
+        shot="approach"
       >
-        <Button href="/contact">Start a project</Button>
-      </TableTop>
+        <Button href="/contact">Discuss your project</Button>
+      </PageTop>
 
       <Process />
 
       <section className="on-light bg-white py-20 lg:py-32" aria-labelledby="rhythm-title">
         <div className="shell">
-          <h2 id="rhythm-title" className="max-w-[18ch] text-d-2">You will never need to ask how it is going</h2>
+          <h2 id="rhythm-title" className="max-w-[18ch] text-d-2">How we keep you informed</h2>
           <dl className="mt-12 lg:mt-16">
             {rhythm.map((r) => (
-              <div key={r.when} className="grid gap-2 border-t-2 border-plum py-7 last:border-b-2 md:grid-cols-12 lg:py-9">
+              <div key={r.when} className="grid gap-2 border-t border-plum/35 py-6 last:border-b md:grid-cols-12">
                 <dt className="text-d-3 font-bold md:col-span-5">{r.when}</dt>
                 <dd className="max-w-xl text-lg md:col-span-7 lg:text-xl">{r.what}</dd>
               </div>
@@ -44,25 +45,25 @@ export default function ApproachPage() {
         </div>
       </section>
 
-      <section className="surface-forest surface py-20 text-white lg:py-32" aria-labelledby="quality-title">
+      <section className="bg-indigo py-20 text-white lg:py-32" aria-labelledby="quality-title">
         <div className="shell grid gap-x-10 gap-y-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <h2 id="quality-title" className="text-d-2">On every project</h2>
-            <p className="mt-5 max-w-sm text-lead">Whatever the size, and however close the deadline.</p>
+            <h2 id="quality-title" className="text-d-2">Quality standards</h2>
+            <p className="mt-5 max-w-sm text-lead">The same on every project, whatever its size and however close the deadline.</p>
           </div>
           <dl className="grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:col-span-8">
             {qualityStandards.map((q) => (
-              <div key={q.title}>
-                <dt className="text-2xl font-bold tracking-tight text-pista">{q.title}</dt>
-                <dd className="mt-1.5 max-w-sm text-lg">{q.body}</dd>
+              <div key={q.title} className="border-t border-white/35 pt-5">
+                <dt className="text-xl font-bold tracking-tight">{q.title}</dt>
+                <dd className="mt-1.5 max-w-sm text-lg text-lilac">{q.body}</dd>
               </div>
             ))}
           </dl>
         </div>
       </section>
 
+      <Deliverables />
       <Engagement />
-      <Principles />
       <Faq />
       <Closing />
     </>

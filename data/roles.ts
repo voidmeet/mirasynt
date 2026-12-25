@@ -1,5 +1,3 @@
-import type { PictureId, PieceId } from "@/lib/blocks/pieces";
-
 export interface Role {
   title: string;
   team: TeamId;
@@ -8,15 +6,14 @@ export interface Role {
 
 export type TeamId = "growth" | "engineering" | "mobile" | "platform" | "ai" | "design" | "delivery";
 
-/** Each team is a picture with one piece missing. */
-export const teams: { id: TeamId; title: string; picture: PictureId; missing: PieceId }[] = [
-  { id: "growth", title: "Growth & Sales", picture: "chart", missing: "dome2" },
-  { id: "engineering", title: "Engineering", picture: "key", missing: "tall" },
-  { id: "mobile", title: "Mobile", picture: "phone", missing: "sq1" },
-  { id: "platform", title: "Cloud, Data & Security", picture: "cloud", missing: "ball" },
-  { id: "ai", title: "AI & Automation", picture: "robot", missing: "dome1" },
-  { id: "design", title: "Design & Content", picture: "eye", missing: "ball" },
-  { id: "delivery", title: "Delivery & Quality", picture: "rocket", missing: "dome1" },
+export const teams: { id: TeamId; title: string }[] = [
+  { id: "growth", title: "Growth & Sales" },
+  { id: "engineering", title: "Engineering" },
+  { id: "mobile", title: "Mobile" },
+  { id: "platform", title: "Cloud, Data & Security" },
+  { id: "ai", title: "AI & Automation" },
+  { id: "design", title: "Design & Content" },
+  { id: "delivery", title: "Delivery & Quality" },
 ];
 
 /** Business Development Executive is the anchor hire. */

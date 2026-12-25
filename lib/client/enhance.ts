@@ -5,8 +5,7 @@
  */
 import { mountBrief } from "./brief";
 import { $, $$, type Cleanup } from "./dom";
-import { mountPageTable } from "./page-table";
-import { mountStage } from "./stage";
+import { mountHero } from "./hero";
 
 function mountMenu(header: HTMLElement): Cleanup {
   const off = new AbortController();
@@ -32,12 +31,12 @@ function mountMenu(header: HTMLElement): Cleanup {
   }, { signal });
   window.matchMedia("(min-width: 768px)").addEventListener("change", () => set(false), { signal });
 
-  // Clear over a resting table, solid as soon as anything scrolls under the bar.
-  const stage = $("[data-stage]");
+  // Clear over the picture at the top, solid once anything scrolls under the bar.
+  const hero = $("[data-hero]");
   const always = !!$("[data-brief]");
   const paint = () => {
-    const pinned = stage && document.documentElement.classList.contains("live");
-    header.classList.toggle("is-solid", always || (pinned ? stage.getBoundingClientRect().bottom < window.innerHeight - 8 : window.scrollY > 8));
+    const pinned = hero && document.documentElement.classList.contains("live");
+    header.classList.toggle("is-solid", always || (pinned ? hero.getBoundingClientRect().bottom < window.innerHeight - 8 : window.scrollY > 8));
   };
   paint();
   window.addEventListener("scroll", paint, { signal, passive: true });
@@ -63,13 +62,62 @@ function mountCopy(btn: HTMLButtonElement): Cleanup {
   return () => off.abort();
 }
 
+/** Example documents: one at a time, with arrow keys between the tabs. */
+function mountTabs(root: HTMLElement): Cleanup {
+  const off = new AbortController();
+  const { signal } = off;
+  const list = $("[data-tablist]", root)!;
+  const tabs = $$<HTMLButtonElement>("[data-tab]", root);
+  const panels = $$("[data-panel]", root);
+  const show = (i: number, focus = false) => {
+    tabs.forEach((t, n) => {
+      t.setAttribute("aria-selected", String(n === i));
+      t.tabIndex = n === i ? 0 : -1;
+      panels[n].hidden = n !== i;
+    });
+    if (focus) tabs[i].focus();
+  };
+  root.classList.add("is-tabbed");
+  list.setAttribute("role", "tablist");
+  list.setAttribute("aria-label", "Project stages");
+  tabs.forEach((t, i) => {
+    t.setAttribute("role", "tab");
+    t.setAttribute("aria-controls", panels[i].id);
+    panels[i].setAttribute("role", "tabpanel");
+    panels[i].setAttribute("aria-labelledby", t.id);
+    panels[i].tabIndex = 0;
+    t.addEventListener("click", () => show(i), { signal });
+    t.addEventListener("keydown", (e) => {
+      const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      show((i + step + tabs.length) % tabs.length, true);
+    }, { signal });
+  });
+  show(0);
+  return () => off.abort();
+}
+
+/** Service list: the picture follows the link you point at or tab to. */
+function mountIndex(root: HTMLElement): Cleanup {
+  const off = new AbortController();
+  const views = $$("[data-view]", root);
+  $$("[data-shows]", root).forEach((a) => {
+    const show = () => views.forEach((v) => v.classList.toggle("is-on", v.dataset.view === a.dataset.shows));
+    a.addEventListener("pointerenter", show, { signal: off.signal });
+    a.addEventListener("focus", show, { signal: off.signal });
+  });
+  return () => off.abort();
+}
+
 export function enhance(doc: ParentNode = document): Cleanup {
   const undo: Cleanup[] = [];
   const header = $("[data-header]", doc);
   if (header) undo.push(mountMenu(header));
-  $$("[data-stage]", doc).forEach((e) => undo.push(mountStage(e)));
-  $$("[data-table]", doc).forEach((e) => undo.push(mountPageTable(e)));
-  $$("[data-brief]", doc).forEach((e) => undo.push(mountBrief(e)));
+  $$("[data-hero]", doc).forEach((e) => undo.push(mountHero(e)));
+  $$("[data-index]", doc).forEach((e) => undo.push(mountIndex(e)));
+  $$("[data-tabs]", doc).forEach((e) => undo.push(mountTabs(e)));
+  $$<HTMLFormElement>("[data-brief]", doc).forEach((e) => undo.push(mountBrief(e)));
   $$<HTMLButtonElement>("[data-copy]", doc).forEach((e) => undo.push(mountCopy(e)));
   return () => undo.forEach((f) => f());
 }

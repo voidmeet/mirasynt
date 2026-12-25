@@ -29,63 +29,122 @@
 @layer components {
   .shell { @apply mx-auto w-full max-w-shell px-5 sm:px-8 lg:px-12; }
 
-  /* Buttons are blocks: a top, a side, and they go down when pressed. */
-  .block-btn {
-    @apply inline-flex min-h-12 items-center justify-center px-6 pb-3 pt-2.5 text-[1.0625rem] font-bold leading-tight;
-    transition: transform 0.12s, box-shadow 0.12s, background-color 0.2s;
-    box-shadow: 0 6px 0 var(--edge);
-  }
-  .block-btn:hover { transform: translateY(2px); box-shadow: 0 4px 0 var(--edge); }
-  .block-btn:active { transform: translateY(6px); box-shadow: 0 0 0 var(--edge); }
-  .btn-pista { @apply bg-pista text-plum; --edge: #94ab35; }
-  .btn-plum { @apply bg-plum text-white; --edge: #9b6aa1; }
-  .btn-white { @apply bg-white text-plum; --edge: #cdb6d1; }
+  .btn { @apply inline-flex min-h-[3.25rem] items-center justify-center px-7 py-3 text-[1.0625rem] font-bold leading-tight; transition: background-color 0.18s, color 0.18s; }
+  .btn-pista { @apply bg-pista text-plum hover:bg-white; }
+  .btn-plum { @apply bg-plum text-white hover:bg-wine; }
+  .btn-line { @apply border-2 border-current hover:bg-white hover:text-plum; }
 
   .text-link { @apply font-bold underline decoration-2 underline-offset-[5px]; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: text-decoration-color 0.2s; }
   .text-link:hover { text-decoration-color: currentColor; }
 }
 
-/* ---------- Tables ---------- */
+/* ---------- Loading screen ---------- */
 
-.surface { background-color: var(--top); background-image: radial-gradient(120% 90% at 18% 0%, color-mix(in srgb, var(--top) 80%, #fff 9%), transparent 62%), radial-gradient(90% 80% at 100% 100%, color-mix(in srgb, var(--top) 62%, #000), transparent 70%); }
-.surface-plum { --top: #430f49; }
-.surface-indigo { --top: #220c42; }
-.surface-forest { --top: #0f5c47; }
+#loader { display: none; position: fixed; inset: 0; z-index: 100; background: #14031a; align-items: center; justify-content: center; }
+#loader svg { width: min(15rem, 48vw); height: auto; overflow: visible; }
+#loader [data-fill] { opacity: 0; transition: opacity 0.35s; }
+#loader [data-fill].on { opacity: 1; }
+html.is-loading, html.is-loading body { overflow: hidden; }
+html.is-loading #loader, html.is-opening #loader { display: flex; }
+html.is-opening #loader { clip-path: inset(0 0 100% 0); transition: clip-path 0.75s cubic-bezier(0.7, 0, 0.2, 1); }
+html.is-opening #loader svg { opacity: 0; transition: opacity 0.25s; }
 
-.table-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; animation: arrive 0.25s both; }
-@keyframes arrive { from { opacity: 0; } }
-.above-table { position: relative; z-index: 2; }
-.can-grab, .can-grab * { cursor: grab; }
-html.is-holding, html.is-holding * { cursor: grabbing !important; user-select: none; -webkit-user-select: none; }
+/* ---------- Studio renders ---------- */
 
-/* With a 3D table running, its flat stand-in steps aside. */
-.has-table .flat, html.live [data-stage] .flat { visibility: hidden; }
-[data-picture] [data-piece] { transition: transform 0.7s cubic-bezier(0.6, 0, 0.2, 1), opacity 0.25s; }
+.tint-plum { --dark: #14031a; }
+.tint-indigo { --dark: #0b0720; }
+.tint-forest { --dark: #03150f; }
+.tint-wine { --dark: #1a0510; }
+[class*="tint-"] { background-color: var(--dark); }
+.page-shot { position: absolute; inset: 0 0 auto 0; width: 100%; height: 84vw; -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
+@media (min-width: 1024px) {
+  .page-shot { inset: 0 0 0 auto; width: 66%; height: 100%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 48%); mask-image: linear-gradient(90deg, transparent, #000 48%); }
+}
+.tile-shot { transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.group:hover .tile-shot { transform: scale(1.035); }
+.index-view { position: absolute; inset: 0; opacity: 0; transition: opacity 0.35s; }
+.index-view.is-on { opacity: 1; }
 
-/* ---------- Home: three scenes on one table ---------- */
+/* ---------- Home: the opening ---------- */
 
-.stage { position: relative; }
-.stage-inner { position: relative; }
-.chapter { position: relative; min-height: 100svh; color: #fff; }
-.stage-text { position: relative; z-index: 2; }
-/* Short phones: keep the answer to a tap on screen. */
-@media (max-width: 1023px) and (max-height: 720px) { html.live .stage-hint { display: none; } }
-.sound { position: absolute; z-index: 3; }
+.hero { position: relative; background: #14031a; color: #fff; }
+.hero-pin { position: relative; }
+.hero-scene { position: relative; min-height: 100svh; overflow: hidden; }
+.hero-still, .hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-scene::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, #14031a 4%, rgb(20 3 26 / 0.82) 30%, transparent 58%), linear-gradient(transparent 72%, rgb(20 3 26 / 0.85)); }
+.hero-words { position: relative; z-index: 2; display: flex; align-items: center; min-height: 100svh; padding-top: 5rem; padding-bottom: 2rem; }
+.hero-tags { display: none; }
+/* Squarer wide screens: fit the whole m across, and fade the top and bottom of the picture. */
+@media (min-width: 1024px) and (max-aspect-ratio: 31/20) {
+  .hero-still, .hero-canvas { inset: 50% 0 auto 0; height: auto; aspect-ratio: 16 / 9; transform: translateY(-50%); -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 84%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 84%, transparent); }
+}
+@media (max-width: 1023px) {
+  .hero { --pic: min(100vw, 58svh); }
+  .hero-still, .hero-canvas { inset: 3rem 0 auto 0; height: var(--pic); }
+  .hero-scene::before { top: 3rem; bottom: auto; height: var(--pic); background: linear-gradient(#14031a, transparent 16%, transparent 58%, #14031a); }
+  .hero-words { align-items: flex-end; padding-top: calc(var(--pic) - 0.5rem); padding-bottom: 1.75rem; }
+}
+@media (max-width: 599px) { .hero { --pic: min(100vw, 45svh); } }
+/* Phones on their side: words left, picture right. */
+@media (max-width: 1023px) and (min-aspect-ratio: 13/10) {
+  .hero-still, .hero-canvas { inset: 0 0 0 auto; width: 52%; height: 100%; }
+  .hero-scene::before { inset: 0; height: auto; background: linear-gradient(90deg, #14031a 48%, transparent 62%); }
+  .hero-words { align-items: center; padding-top: 5.5rem; }
+  .hero-words > div { width: 47%; }
+}
 
-html.live .stage { height: calc(100svh + 170vh); }
-html.live .stage-inner { position: sticky; top: 0; height: 100svh; overflow: hidden; isolation: isolate; }
-html.live .stage-inner::before, html.live .stage-inner::after { content: ""; position: absolute; inset: 0; z-index: -1; transition: opacity 0.6s; }
-html.live .stage-inner::before { --top: #430f49; }
-html.live .stage-inner::after { --top: #220c42; opacity: 0; }
-html.live .stage-inner[data-scene="2"]::after { opacity: 1; }
-html.live .stage-inner::before, html.live .stage-inner::after { background-color: var(--top); background-image: radial-gradient(120% 90% at 18% 0%, color-mix(in srgb, var(--top) 80%, #fff 9%), transparent 62%), radial-gradient(90% 80% at 100% 100%, color-mix(in srgb, var(--top) 62%, #000), transparent 70%); }
-html.live .chapter { position: absolute; inset: 0; min-height: 0; background: none; opacity: 0; pointer-events: none; transition: opacity 0.18s; }
-html.live .chapter.is-on { opacity: 1; pointer-events: auto; transition: opacity 0.3s 0.22s; }
+html.live .hero { height: 320svh; }
+html.live .hero-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+html.live .hero-scene { position: absolute; inset: 0; min-height: 0; }
+html.live [data-scene="b"] { opacity: 0; visibility: hidden; }
+html.live [data-scene="b"] .hero-still { display: none; }
+.hero.is-running [data-scene] .hero-still { display: none; }
+.hero.is-running .hero-canvas { z-index: 0; }
+@media (min-width: 1024px) {
+  html.live .hero-list { display: none; }
+  html.live .hero-tags { display: block; }
+  .hero-tags li { position: absolute; left: 0; top: 0; z-index: 2; font-weight: 700; font-size: 1.125rem; line-height: 1; white-space: nowrap; }
+}
+
+/* ---------- Example documents ---------- */
+
+.tab { display: none; }
+.is-tabbed .tab { display: block; width: 100%; text-align: left; padding: 1.1rem 0 1.15rem 1.25rem; border-left: 4px solid rgb(53 9 58 / 0.18); }
+.tab-name { display: inline-block; font-weight: 700; font-size: 1.5rem; line-height: 1.1; letter-spacing: -0.02em; }
+.tab-time { margin-left: 0.6rem; color: #6a4a6e; }
+.tab-line { display: block; margin-top: 0.35rem; max-width: 22rem; }
+.tab:hover { border-color: rgb(53 9 58 / 0.5); }
+
+.doc { background: #fff; padding: clamp(1.4rem, 4vw, 3rem); font-size: 1rem; }
+.doc-title { font-size: 1.75rem; line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; margin-top: 1.25rem; }
+.is-tabbed .doc { margin-top: 0; min-height: 38rem; }
+.is-tabbed .doc[hidden] { display: none; }
+.is-tabbed .doc-stage { display: none; }
+.is-tabbed .doc-title { margin-top: 0; }
+@media (max-width: 1023px) {
+  .is-tabbed .tablist { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .is-tabbed .tab { padding: 0.7rem 0.2rem; border-left: 0; border-bottom: 4px solid rgb(53 9 58 / 0.18); text-align: center; }
+  .is-tabbed .tab-time, .is-tabbed .tab-line { display: none; }
+  .is-tabbed .tab-name { font-size: 1.0625rem; letter-spacing: 0; }
+  .is-tabbed .doc-stage { display: block; color: #6a4a6e; }
+  .is-tabbed .doc-title { margin-top: 1rem; }
+  .is-tabbed .doc { min-height: 0; }
+}
+
+.is-tabbed .tab[aria-selected="true"] { border-color: #8c1f4b; }
+
+/* ---------- Comparison table (phones get three lists instead) ---------- */
+
+.compare th, .compare td { vertical-align: top; }
+.compare tbody th { width: 13%; padding: 1.25rem 1.5rem 1.25rem 0; border-top: 1px solid rgb(53 9 58 / 0.3); }
+.compare tbody td { padding: 1.25rem 2.5rem 1.25rem 0; border-top: 1px solid rgb(53 9 58 / 0.3); }
+.compare thead th { width: 29%; padding: 0 2.5rem 2rem 0; }
+.compare tbody tr:last-child > * { border-bottom: 1px solid rgb(53 9 58 / 0.3); }
 
 /* ---------- Header ---------- */
 
 .site-header { color: #fff; }
-.site-header::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #35093a; opacity: 0; transition: opacity 0.2s; }
+.site-header::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #14031a; opacity: 0; transition: opacity 0.2s; }
 .site-header.is-solid::before, .site-header.is-open::before { opacity: 1; }
 html.menu-open { overflow: hidden; }
 
