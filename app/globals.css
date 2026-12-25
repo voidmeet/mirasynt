@@ -74,6 +74,7 @@ html.is-opening #loader svg { opacity: 0; transition: opacity 0.25s; }
 .hero-scene::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, #14031a 4%, rgb(20 3 26 / 0.82) 30%, transparent 58%), linear-gradient(transparent 72%, rgb(20 3 26 / 0.85)); }
 .hero-words { position: relative; z-index: 2; display: flex; align-items: center; min-height: 100svh; padding-top: 5rem; padding-bottom: 2rem; }
 .hero-tags { display: none; }
+@media (min-width: 1024px) { .hero-still { object-position: 100% 50%; } }
 /* Squarer wide screens: fit the whole m across, and fade the top and bottom of the picture. */
 @media (min-width: 1024px) and (max-aspect-ratio: 31/20) {
   .hero-still, .hero-canvas { inset: 50% 0 auto 0; height: auto; aspect-ratio: 16 / 9; transform: translateY(-50%); -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 84%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 84%, transparent); }

@@ -75,7 +75,8 @@ export function mountHero(el: HTMLElement): Cleanup {
       const k = Math.max(canvas.width / img.naturalWidth, canvas.height / img.naturalHeight);
       const iw = img.naturalWidth * k;
       const ih = img.naturalHeight * k;
-      ctx.drawImage(img, (canvas.width - iw) / 2, (canvas.height - ih) / 2, iw, ih);
+      // Wide screens keep the right edge, so no piece is ever cut off.
+      ctx.drawImage(img, wide.matches ? canvas.width - iw : (canvas.width - iw) / 2, (canvas.height - ih) / 2, iw, ih);
       el.classList.add("is-running");
     }
 
@@ -84,12 +85,12 @@ export function mountHero(el: HTMLElement): Cleanup {
     show(a, first, (1 - first) * -36);
     show(b, second, (1 - second) * 36);
     if (wide.matches) {
-      // The same "cover" fit as the picture, so every caption stays under its piece. Both are centred in the scene.
+      // The same "cover" fit as the picture, so every caption stays under its piece. It keeps the right edge and is centred from top to bottom.
       const middle = pin.clientHeight / 2;
       const k = Math.max(W / 1600, H / 900);
       const named = clamp((p - 0.72) / 0.12);
       tags.forEach((t) => {
-        const x = W / 2 + (Number(t.dataset.x) - 0.5) * 1600 * k;
+        const x = W - (1 - Number(t.dataset.x)) * 1600 * k;
         const y = middle + (Number(t.dataset.y) - 0.5) * 900 * k;
         t.style.transform = `translate(${x}px, ${y}px) translateX(-50%)`;
         t.style.opacity = String(named);
