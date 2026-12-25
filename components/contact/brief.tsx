@@ -49,7 +49,7 @@ export function Brief() {
 
           <div className="mt-9">
             <label htmlFor="message" className="text-d-3 font-bold">In your own words</label>
-            <textarea id="message" name="message" required rows={5} placeholder="What are you building, and who is it for?" className={`${field} mt-4 resize-y`} />
+            <textarea id="message" name="message" required rows={5} placeholder="What is the problem, and who has it?" className={`${field} mt-4 resize-y`} />
           </div>
 
           <fieldset className="mt-10">

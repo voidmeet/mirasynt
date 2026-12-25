@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Piece } from "@/components/blocks/picture";
 import { TableTop } from "@/components/blocks/table-top";
 import { Closing, Process, ServiceTiles } from "@/components/sections/shared";
+import { Rise } from "@/components/ui/scroll";
 import { Button } from "@/components/ui/button";
 import { JsonLd } from "@/components/ui/json-ld";
 import { getService, services } from "@/data/services";
@@ -67,13 +68,20 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
         title={service.title}
         intro={service.intro}
         picture={service.picture}
+        cue="See what you get"
         surface={surface[service.practice]}
         back={<Link href="/services" className="text-link mb-5 inline-block py-1.5">All services</Link>}
       >
         <Button href={`/contact?service=${service.slug}`}>Start a project</Button>
       </TableTop>
 
-      <section className="on-light bg-white py-20 lg:py-32">
+      <section className="risen on-light bg-pista pb-24 pt-16 text-plum lg:pb-48 lg:pt-24" aria-label="When it is solved">
+        <Rise color="#C9E265" />
+        <p className="shell"><span className="block max-w-[24ch] text-d-2 font-bold">Solved when {service.solved}</span></p>
+      </section>
+
+      <section className="risen on-light bg-white pb-28 pt-20 lg:pb-52 lg:pt-32">
+        <Rise color="#fff" />
         <div className="shell grid gap-x-16 gap-y-16 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h2 className="text-d-2">What you get</h2>
@@ -106,14 +114,15 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
 
       <Process />
 
-      <section className="on-light bg-white py-20 lg:py-32" aria-labelledby="related-title">
+      <section className="risen on-light bg-white pb-28 pt-20 lg:pb-52 lg:pt-32" aria-labelledby="related-title">
+        <Rise color="#fff" />
         <div className="shell">
           <h2 id="related-title" className="mb-10 text-d-2 lg:mb-14">Often built together</h2>
           <ServiceTiles list={related} />
         </div>
       </section>
 
-      <Closing title="Tell us what you are building" action={{ label: "Build your brief", href: `/contact?service=${service.slug}` }} />
+      <Closing action={{ label: "Build your brief", href: `/contact?service=${service.slug}` }} />
     </>
   );
 }

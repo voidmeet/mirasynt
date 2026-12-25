@@ -86,8 +86,10 @@ export function mountPageTable(root: HTMLElement): Cleanup {
     fit();
     const before = lastPicture.get();
     const { cx, cy } = middle();
-    root.classList.add("has-table");
     table.arrange(before && before !== picture ? before : "mixed", cx, cy, { instant: true });
+    await table.ready();
+    if (stop) return;
+    root.classList.add("has-table");
     lastPicture.set(picture);
     await opened();
     if (!stop) timer = window.setTimeout(() => table && !stop && settle(), 380);

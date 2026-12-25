@@ -14,7 +14,7 @@ function on(){return h.classList.contains("is-loading")}
 function tableReady(){var e=d.querySelector("[data-stage],[data-table]");
 return !e||!h.classList.contains("motion")||e.classList.contains("has-table")||e.hasAttribute("data-flat")||(e.hasAttribute("data-stage")&&!h.classList.contains("live"))}
 function draw(v){for(var i=0;i<pieces.length;i++)pieces[i].classList.toggle("on",v*8>i+.4);l.setAttribute("aria-valuenow",Math.round(v*100))}
-function open(){h.classList.add("is-opening");h.classList.remove("is-loading","is-covering");w.dispatchEvent(new Event("site:open"));close=setTimeout(function(){h.classList.remove("is-opening")},650)}
+function open(){h.classList.add("is-opening");h.classList.remove("is-loading","is-covering");w.dispatchEvent(new Event("site:open"));close=setTimeout(function(){h.classList.remove("is-opening")},800)}
 function run(goal,least,most){var t0=Date.now(),v=0;clearInterval(timer);timer=setInterval(function(){
 var age=Date.now()-t0,g=age>most?1:Math.min(goal(),age/least);v+=Math.max(0,g-v)*.5;if(g>=1&&v>.95)v=1;draw(v);
 if(v===1){clearInterval(timer);setTimeout(open,300)}},40)}

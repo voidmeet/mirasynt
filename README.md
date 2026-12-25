@@ -1,6 +1,6 @@
 # Mirasynt: company website (v4, "Eight pieces")
 
-Marketing site for **Mirasynt**. *Eight pieces, one team.* Next.js 15 (App Router, fully static), TypeScript,
+Marketing site for **Mirasynt**. *Solutions, not just services.* Next.js 15 (App Router, fully static), TypeScript,
 Tailwind CSS, Three.js for the blocks and Matter.js for how they move.
 
 ```bash
@@ -25,7 +25,7 @@ blocks they place write the brief.
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Build the m, eight skills, 12 services, process, ways to work, principles, careers, questions |
+| `/` | Eight skills, 12 services, problem to solution, process, ways to work, principles, careers, questions |
 | `/services`, `/services/[slug]` | 12 services in 4 practices; one page per service |
 | `/approach` | Process, rhythm of updates, quality standards |
 | `/about` | Story, what the name means, principles |
@@ -39,10 +39,23 @@ Plus `sitemap.xml`, `robots.txt`, `llms.txt`, a share image and JSON-LD.
 - `lib/blocks/pieces.ts`: the eight shapes, their colours and every picture they make.
 - `lib/blocks/table.ts`: the 3D table (drawing, physics, dragging). Loaded only when a page needs it.
 - `lib/client/`: what each page does with the table. No framework code, so it also runs in the static preview.
+- `lib/client/stage.ts`: the home page. Scrolling moves a playhead through six scenes and the blocks fly between them;
+  at rest they can be picked up again.
+- `lib/client/scroll.ts`: the domes between sections, the drift inside pictures and the m that fills as you scroll.
 - `components/blocks/picture.tsx`: the same pictures as flat SVG.
 
 Pages work without 3D, without JavaScript and with reduced motion: the flat pictures show instead. Everything
 a visitor can drag also has a button or checkbox.
+
+## Studio pictures
+
+`public/render/` holds path-traced pictures of the same blocks. To change one, edit `lib/blocks/pieces.ts` and run:
+
+```bash
+node scripts/render/jobs.mjs > jobs.json
+python scripts/render/blocks.py jobs.json png samples=48   # needs `pip install bpy`; add names to render only those
+python scripts/render/pack.py png public/render            # needs `pip install pillow numpy`
+```
 
 ## Loading screen
 
@@ -58,4 +71,4 @@ a visitor can drag also has a button or checkbox.
 ## Editing content
 
 Copy lives in `data/`: `site.ts` (contact details and social links; empty links are hidden),
-`services.ts`, `content.ts` (process, models, principles, FAQs) and `roles.ts`.
+`services.ts` (`solved` finishes the sentence "Solved when"), `content.ts` (problems, process, models, principles, FAQs) and `roles.ts`.

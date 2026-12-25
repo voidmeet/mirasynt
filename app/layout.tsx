@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { Loader } from "@/components/layout/loader";
 import { JsonLd } from "@/components/ui/json-ld";
+import { Progress } from "@/components/ui/scroll";
 import { site } from "@/data/site";
 
 const familjen = localFont({
@@ -18,7 +19,7 @@ const familjen = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name}: software studio for web, mobile, cloud and AI`,
+    default: `${site.name}: IT company for software, cloud, AI and design`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -92,6 +93,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <Progress />
         <Enhancer />
       </body>
     </html>

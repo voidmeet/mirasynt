@@ -116,3 +116,43 @@ export const faqs = [
     a: "Fair question. Start with a small, fixed-scope discovery sprint. You see how we think, communicate and deliver before you commit to anything larger, and you work directly with our founders.",
   },
 ];
+
+/** The home page starts from the problem: what is wrong, which services we put together, and when it counts as solved. */
+export const problems: { q: string; services: string[]; how: string; solved: string }[] = [
+  {
+    q: "We run on spreadsheets and email",
+    services: ["custom-software", "automation", "ui-ux-design"],
+    how: "We watch how the work really moves, then build one system around it and automate the steps in between.",
+    solved: "everyone works in one place and the numbers are right without a second check.",
+  },
+  {
+    q: "Support answers the same questions all day",
+    services: ["ai-solutions", "api-development", "web-development"],
+    how: "An assistant learns from your own documents, connects to your systems and hands over to a person when it should.",
+    solved: "customers get the answer on their own, and your team takes the cases that need a person.",
+  },
+  {
+    q: "The site goes down when we get busy",
+    services: ["cloud-engineering", "devops"],
+    how: "We rebuild the setup so it grows with traffic, and put monitoring on everything that can fail.",
+    solved: "a busy day looks like any other, and you hear about a fault before your customers do.",
+  },
+  {
+    q: "Our old system can't keep up",
+    services: ["digital-transformation", "enterprise-applications", "cloud-engineering"],
+    how: "We replace it in steps, run old and new side by side, and train your team as each part moves over.",
+    solved: "the old system is switched off, your data came with you and work never stopped.",
+  },
+  {
+    q: "We have an idea and no tech team",
+    services: ["consulting", "ui-ux-design", "mobile-development"],
+    how: "We decide what to build first, test it with real users, then design, build and launch it for you.",
+    solved: "it is live, people are using it and you own every line of the code.",
+  },
+  {
+    q: "Every release breaks something",
+    services: ["devops", "consulting"],
+    how: "We review the code and the process, then add the tests, previews and rollbacks that are missing.",
+    solved: "you release any day of the week, and a bad change is undone in minutes.",
+  },
+];

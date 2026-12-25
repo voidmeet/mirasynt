@@ -6,7 +6,7 @@ import { enhance } from "@/lib/client/enhance";
 import { loader } from "@/lib/client/dom";
 
 /** How long the loading screen takes to cover the page before the next one is put in place. Matches globals.css. */
-const COVER = 240;
+const COVER = 300;
 
 /** Switches on the page's behaviour after every navigation, and shows the loading screen between pages. */
 export function Enhancer() {

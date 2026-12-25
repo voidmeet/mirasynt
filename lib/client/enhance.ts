@@ -6,6 +6,7 @@
 import { mountBrief } from "./brief";
 import { $, $$, type Cleanup } from "./dom";
 import { mountPageTable } from "./page-table";
+import { mountScroll } from "./scroll";
 import { mountStage } from "./stage";
 
 function mountMenu(header: HTMLElement): Cleanup {
@@ -71,5 +72,6 @@ export function enhance(doc: ParentNode = document): Cleanup {
   $$("[data-table]", doc).forEach((e) => undo.push(mountPageTable(e)));
   $$("[data-brief]", doc).forEach((e) => undo.push(mountBrief(e)));
   $$<HTMLButtonElement>("[data-copy]", doc).forEach((e) => undo.push(mountCopy(e)));
+  undo.push(mountScroll(doc));
   return () => undo.forEach((f) => f());
 }

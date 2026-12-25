@@ -146,6 +146,8 @@ export function mountBrief(root: HTMLElement): Cleanup {
       } catch {
         return;
       }
+      await table!.ready();
+      if (!table) return;
       panel.classList.add("has-table");
       layout(false);
     })();
