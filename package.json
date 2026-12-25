@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "brand": "node scripts/build-brand.mjs",
+    "brand": "node scripts/build-brand.mjs && node scripts/build-brand-guide.mjs",
     "preview:bundle": "node scripts/build-preview.mjs"
   },
   "dependencies": {

@@ -1,39 +1,19 @@
 // Writes the logo kit and web icons from the same geometry the site uses.
 // Usage: npm run brand
 import { mkdir, writeFile } from "node:fs/promises";
-import { build } from "esbuild";
 import { createRequire } from "node:module";
+import { icon, src, symbol, tones, wordmark } from "./brand-shapes.mjs";
 
-const bundle = await build({
-  stdin: { contents: 'export * from "./lib/blocks/pieces"; export * from "./components/brand/logo-data";', resolveDir: process.cwd(), loader: "ts" },
-  bundle: true, format: "esm", write: false,
-});
-const { COLORS, PATHS, PICTURES, PIECE_IDS, PIECES, WORDMARK_LETTERS, WORDMARK_M, WORDMARK_VIEWBOX } = await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString("base64")}`);
-
-const { width: W, height: H, pieces } = PICTURES.m;
-const tones = {
-  "on-dark": { letters: "#FFFFFF", fill: (id) => PIECES[id].color },
-  "on-light": { letters: COLORS.plum, fill: (id) => (id === "ball" ? COLORS.plum : PIECES[id].color) },
-  plum: { letters: COLORS.plum, fill: () => COLORS.plum },
-  white: { letters: "#FFFFFF", fill: () => "#FFFFFF" },
-  black: { letters: "#000000", fill: () => "#000000" },
-};
-const m = (fill) => PIECE_IDS.map((id) => `<path fill="${fill(id)}" transform="translate(${pieces[id][0]} ${pieces[id][1]}) rotate(${pieces[id][2]})" d="${PATHS[PIECES[id].shape]}"/>`).join("");
-const symbol = (t) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-W / 2} ${-H / 2} ${W} ${H}"><title>Mirasynt</title>${m(t.fill)}</svg>`;
-const word = (t) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${WORDMARK_VIEWBOX}"><title>Mirasynt</title><g transform="translate(${WORDMARK_M.x} ${WORDMARK_M.y}) scale(${WORDMARK_M.scale})">${m(t.fill)}</g><path fill="${t.letters}" fill-rule="evenodd" d="${WORDMARK_LETTERS}"/></svg>`;
-/** Square icon: the m on plum, with room to breathe. */
-const icon = (pad, r = 0) => {
-  const s = W * (1 + pad * 2);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-s / 2} ${-s / 2} ${s} ${s}"><title>Mirasynt</title><rect x="${-s / 2}" y="${-s / 2}" width="${s}" height="${s}" rx="${s * r}" fill="${COLORS.plum}"/>${m(tones["on-dark"].fill)}</svg>`;
-};
+const { PICTURES, WORDMARK_VIEWBOX } = src;
+const { width: W, height: H } = PICTURES.m;
 
 const svg = {};
-for (const [n, t] of Object.entries(tones)) {
-  svg[`mirasynt-wordmark-${n}`] = word(t);
-  svg[`mirasynt-symbol-${n}`] = symbol(t);
+for (const n of Object.keys(tones)) {
+  svg[`mirasynt-wordmark-${n}`] = wordmark(n);
+  svg[`mirasynt-symbol-${n}`] = symbol(n);
 }
 svg["mirasynt-app-icon"] = icon(0.2);
-await Promise.all(["brand/kit/svg", "brand/kit/png"].map((d) => mkdir(d, { recursive: true })));
+await Promise.all(["brand/kit/svg", "brand/kit/png", "brand/kit/pdf"].map((d) => mkdir(d, { recursive: true })));
 for (const [n, s] of Object.entries(svg)) await writeFile(`brand/kit/svg/${n}.svg`, s);
 await writeFile("app/icon.svg", icon(0.09, 0.16));
 await writeFile("public/icon.svg", icon(0.09, 0.16));
@@ -50,6 +30,11 @@ const [, , ww, wh] = WORDMARK_VIEWBOX.split(" ").map(Number);
 for (const n of Object.keys(tones)) {
   await png(svg[`mirasynt-wordmark-${n}`], 1600, Math.round((1600 * wh) / ww), `brand/kit/png/mirasynt-wordmark-${n}.png`);
   await png(svg[`mirasynt-symbol-${n}`], 1024, Math.round((1024 * H) / W), `brand/kit/png/mirasynt-symbol-${n}.png`);
+}
+// Vector PDFs for printers, one logo per page, cut to the logo's edges
+for (const n of Object.keys(tones)) for (const [kind, w, h] of [["wordmark", 1132, 259], ["symbol", 702, 492]]) {
+  await page.setContent(`<style>@page{size:${w}px ${h}px;margin:0}body{margin:0}svg{display:block;width:${w}px;height:${h}px}</style>${svg[`mirasynt-${kind}-${n}`]}`);
+  await page.pdf({ path: `brand/kit/pdf/mirasynt-${kind}-${n}.pdf`, width: `${w}px`, height: `${h}px`, printBackground: true, pageRanges: "1" });
 }
 await png(icon(0.2), 1024, 1024, "brand/kit/png/mirasynt-app-icon-1024.png");
 await png(icon(0.2), 512, 512, "public/icon-512.png");

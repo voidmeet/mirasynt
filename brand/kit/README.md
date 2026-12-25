@@ -4,6 +4,19 @@ Mirasynt has eight letters, and the name means "look at in wonder" (Latin *mirar
 (Greek *syntithenai*). So the m is made of eight simple shapes, and the same eight shapes make every
 picture on the site.
 
+Open `guide.html` in a browser, or `mirasynt-logo-guide.pdf`, for the illustrated version of this page.
+
+## What is here
+
+| Folder or file | What it is for |
+| --- | --- |
+| `svg/` | Logos that stay sharp at any size: websites, Figma, most design tools |
+| `png/` | The same logos with a clear background: Word, PowerPoint, Canva, email signatures |
+| `pdf/` | The same logos as vector PDFs: printers and sign makers |
+| `social/` | Profile picture, LinkedIn, X and Facebook covers, and three posts |
+| `fonts/` | Familjen Grotesk Regular and Bold, with the Open Font License |
+| `colours.css` | Every colour as a CSS variable |
+
 ## Which file to use
 
 | Background | Wordmark | Symbol |
@@ -28,6 +41,9 @@ On light backgrounds the round piece is plum, because a white circle would disap
 | Marigold | `#FFB21A` | Two pieces, section colour |
 | Sky | `#5CC8F2` | One piece, section colour |
 | White | `#FFFFFF` | The round piece on dark, text on dark |
+| Indigo | `#1E0A3A` | Second dark background |
+| Forest | `#0E5A45` | Second dark background |
+| Wine | `#8C1F4B` | Small accents on white |
 
 Text on pista, rose, marigold and sky is always plum, never white.
 
@@ -44,5 +60,5 @@ Familjen Grotesk, bold for headings and regular for text (SIL Open Font License,
 
 ## Rebuild
 
-`npm run brand` writes every file here, and the web icons, from `lib/blocks/pieces.ts` and
-`components/brand/logo-data.ts`.
+`npm run brand` writes everything here except the fonts and this file, and the web icons, from
+`lib/blocks/pieces.ts` and `components/brand/logo-data.ts`. The drawing code is in `scripts/brand-shapes.mjs`.
