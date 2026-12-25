@@ -122,7 +122,8 @@ function studio(renderer: THREE.WebGLRenderer) {
   box(9, 1, 2.2, 1.6, 9, [2.2, 2.3, 3.4]);
   box(0, -9, 2.4, 11, 2, [2.6, 1.7, 2.1]);
   const gen = new THREE.PMREMGenerator(renderer);
-  const target = gen.fromScene(room, 0.012);
+  // No extra blur: the clear coat softens the edges, and preparing the blur would hold up the first opening.
+  const target = gen.fromScene(room, 0, 0.1, 100, { size: 128 });
   gen.dispose();
   room.traverse((o) => {
     if (o instanceof THREE.Mesh) {
@@ -253,6 +254,7 @@ export class Table {
       if (this.visible) this.wake();
     });
     this.io.observe(root);
+    window.addEventListener("site:open", () => this.wake(), { signal: this.abort.signal });
   }
 
   private makeBody(pts: { x: number; y: number }[], k: number) {
@@ -743,7 +745,9 @@ export class Table {
     this.renderer.render(this.scene, this.camera);
 
     this.quiet = moving ? 0 : this.quiet + 1;
-    if (this.quiet < 8 && this.visible) this.raf = requestAnimationFrame(this.frame);
+    // Behind the loading screen one drawing is enough.
+    const enough = document.documentElement.classList.contains("is-loading") ? 1 : 8;
+    if (this.quiet < enough && this.visible) this.raf = requestAnimationFrame(this.frame);
   };
 
   dispose() {
