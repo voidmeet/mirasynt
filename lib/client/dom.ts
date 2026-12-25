@@ -8,6 +8,16 @@ export type Cleanup = () => void;
 /** Set by the inline script in the document head, before first paint. */
 export const motionOk = () => document.documentElement.classList.contains("motion");
 
+/** The loading screen's controls, from the inline script in components/layout/loader.tsx. */
+export const loader = () => (window as unknown as { __loader?: { busy(): boolean; start(now?: boolean): void; arrived(): void } }).__loader;
+
+/** Resolves as the loading screen starts to lift, so that entrances are seen. */
+export const opened = () =>
+  new Promise<void>((done) => {
+    if (loader()?.busy()) window.addEventListener("site:open", () => done(), { once: true });
+    else done();
+  });
+
 /** Flat fallback: slide the pieces of an SVG picture into another picture. */
 export function setPicture(svg: Element | null, picture: PictureId) {
   if (!svg) return;

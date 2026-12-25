@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { TableTop } from "@/components/blocks/table-top";
 import { Closing, Engagement, Faq, Principles, Process } from "@/components/sections/shared";
+import { Rise } from "@/components/ui/scroll";
 import { Button } from "@/components/ui/button";
 import { qualityStandards } from "@/data/content";
 
@@ -30,7 +31,8 @@ export default function ApproachPage() {
 
       <Process />
 
-      <section className="on-light bg-white py-20 lg:py-32" aria-labelledby="rhythm-title">
+      <section className="risen on-light bg-white pb-28 pt-20 lg:pb-52 lg:pt-32" aria-labelledby="rhythm-title">
+        <Rise color="#fff" />
         <div className="shell">
           <h2 id="rhythm-title" className="max-w-[18ch] text-d-2">You will never need to ask how it is going</h2>
           <dl className="mt-12 lg:mt-16">
@@ -44,7 +46,8 @@ export default function ApproachPage() {
         </div>
       </section>
 
-      <section className="surface-forest surface py-20 text-white lg:py-32" aria-labelledby="quality-title">
+      <section className="risen surface-forest surface pb-28 pt-20 text-white lg:pb-52 lg:pt-32" aria-labelledby="quality-title">
+        <Rise color="#126149" />
         <div className="shell grid gap-x-10 gap-y-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h2 id="quality-title" className="text-d-2">On every project</h2>

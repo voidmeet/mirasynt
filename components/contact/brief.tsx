@@ -1,16 +1,16 @@
 import { Outline, Picture, Piece } from "@/components/blocks/picture";
+import { field } from "@/components/ui/field";
 import { engagementModels, skills } from "@/data/content";
 import { services } from "@/data/services";
 import { site } from "@/data/site";
 
 const timings = ["As soon as possible", "In 1 to 3 months", "Later than that", "Just exploring"];
-const field = "mt-2 block w-full border-2 border-plum bg-white px-4 py-3 text-lg text-plum placeholder:text-ink-soft/80 focus:outline focus:outline-[3px] focus:outline-offset-0 focus:outline-wine";
 
 /** The contact form is a table: every block you put on the m writes one line of the brief. */
 export function Brief() {
   const map = Object.fromEntries(services.map((s) => [s.slug, { title: s.title, pieces: s.pieces }]));
   return (
-    <section data-brief data-top className="grid border-t-[4rem] border-plum lg:grid-cols-2 lg:border-t-[5rem]">
+    <section data-brief data-solid data-top className="grid border-t-[4rem] border-plum lg:grid-cols-2 lg:border-t-[5rem]">
       <div data-brief-table className="surface surface-forest relative overflow-hidden text-white lg:sticky lg:top-20 lg:h-[calc(100svh-5rem)]">
         <div className="flex h-full flex-col px-5 pb-6 pt-9 sm:px-8 lg:pb-8 lg:pl-12 lg:pr-10 lg:pt-12 2xl:pl-[max(3rem,calc((100vw-90rem)/2+3rem))]">
           <div className="above-table">
@@ -49,7 +49,7 @@ export function Brief() {
 
           <div className="mt-9">
             <label htmlFor="message" className="text-d-3 font-bold">In your own words</label>
-            <textarea id="message" name="message" required rows={5} placeholder="What are you building, and who is it for?" className={`${field} mt-4 resize-y`} />
+            <textarea id="message" name="message" required rows={5} placeholder="What is the problem, and who has it?" className={`${field} mt-4 resize-y`} />
           </div>
 
           <fieldset className="mt-10">

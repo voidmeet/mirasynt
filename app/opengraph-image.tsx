@@ -28,7 +28,7 @@ export default async function OgImage() {
             </g>
             <path d={WORDMARK_LETTERS} fill="#FFFFFF" fillRule="evenodd" />
           </svg>
-          <div style={{ display: "flex", fontSize: 92, lineHeight: 0.95, letterSpacing: -3 }}>Put it together</div>
+          <div style={{ display: "flex", fontSize: 84, lineHeight: 0.95, letterSpacing: -3 }}>{site.tagline}</div>
         </div>
         <svg width={560} height={(560 * height) / width} viewBox={`${-width / 2} ${-height / 2} ${width} ${height}`}>
           {m.map((p) => <path key={p.id} d={p.d} fill={p.fill} transform={p.transform} />)}

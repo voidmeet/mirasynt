@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Picture } from "@/components/blocks/picture";
+import { Cutout } from "@/components/blocks/render";
+import { Rise } from "@/components/ui/scroll";
 import { Wordmark } from "@/components/brand/logo";
 import { services } from "@/data/services";
 import { nav, site } from "@/data/site";
@@ -7,11 +8,13 @@ import { nav, site } from "@/data/site";
 export function Footer() {
   const socials = site.socials.filter((s) => s.href);
   return (
-    <footer className="overflow-hidden bg-plum-deep pt-20 text-white lg:pt-28">
+    <footer className="risen bg-plum-deep pt-20 text-white lg:pt-28">
+      <Rise color="#1F0423" />
       <div className="shell grid gap-12 md:grid-cols-12">
         <div className="md:col-span-5">
           <Wordmark className="h-12 w-auto lg:h-14" />
-          <p className="mt-6 max-w-sm text-lilac">{site.description}</p>
+          <p className="mt-6 text-d-3 font-bold">{site.tagline}</p>
+          <p className="mt-3 max-w-sm text-lilac">{site.description}</p>
           <ul className="mt-8 space-y-1 text-lg">
             <li><a href={`mailto:${site.email}`} className="text-link inline-block py-1">{site.email}</a></li>
             {site.phones.map((p) => (
@@ -40,7 +43,7 @@ export function Footer() {
       <p className="shell mt-16 text-lilac">© {site.year} {site.legalName}. {site.location}.</p>
       {/* The m, too big for the page. */}
       <div className="shell mt-10 h-[22vw] max-h-[19rem] overflow-hidden" aria-hidden="true">
-        <Picture name="m" className="w-full" />
+        <Cutout name="m" width={1400} height={1052} className="h-auto w-full" />
       </div>
     </footer>
   );

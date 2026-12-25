@@ -79,6 +79,11 @@ export const roles: Role[] = [
   { title: "QA Engineer", team: "delivery" },
 ];
 
+/** Each role has its own application page: /careers/<slug>. */
+export const roleSlug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+/** The page for people whose role is not listed. */
+export const OPEN_APPLICATION = "apply";
+
 export const perks = [
   { title: "Remote-first", body: "Work from wherever you do your best thinking." },
   { title: "Flexible engagement", body: "Full-time, part-time or project-based. Your call." },
@@ -91,7 +96,7 @@ export const perks = [
 ];
 
 export const hiringSteps = [
-  { title: "Send your profile", body: "Email your CV, portfolio or GitHub and the role you want." },
+  { title: "Send your profile", body: "Your CV, portfolio or GitHub, and the role you want." },
   { title: "Intro call", body: "A 30-minute conversation about your work and what you're looking for." },
   { title: "Practical task", body: "A short, relevant exercise, or a walkthrough of work you have already done." },
   { title: "Offer", body: "A clear offer covering scope, pay and how we'll work together." },

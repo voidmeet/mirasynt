@@ -3,9 +3,11 @@
  * React only calls `enhance` after each page change (components/layout/enhancer.tsx),
  * and the static preview calls the very same code (preview/entry.ts).
  */
+import { mountApply } from "./apply";
 import { mountBrief } from "./brief";
 import { $, $$, type Cleanup } from "./dom";
 import { mountPageTable } from "./page-table";
+import { mountScroll } from "./scroll";
 import { mountStage } from "./stage";
 
 function mountMenu(header: HTMLElement): Cleanup {
@@ -34,7 +36,7 @@ function mountMenu(header: HTMLElement): Cleanup {
 
   // Clear over a resting table, solid as soon as anything scrolls under the bar.
   const stage = $("[data-stage]");
-  const always = !!$("[data-brief]");
+  const always = !!$("[data-solid]");
   const paint = () => {
     const pinned = stage && document.documentElement.classList.contains("live");
     header.classList.toggle("is-solid", always || (pinned ? stage.getBoundingClientRect().bottom < window.innerHeight - 8 : window.scrollY > 8));
@@ -70,6 +72,8 @@ export function enhance(doc: ParentNode = document): Cleanup {
   $$("[data-stage]", doc).forEach((e) => undo.push(mountStage(e)));
   $$("[data-table]", doc).forEach((e) => undo.push(mountPageTable(e)));
   $$("[data-brief]", doc).forEach((e) => undo.push(mountBrief(e)));
+  $$("[data-apply]", doc).forEach((e) => undo.push(mountApply(e)));
   $$<HTMLButtonElement>("[data-copy]", doc).forEach((e) => undo.push(mountCopy(e)));
+  undo.push(mountScroll(doc));
   return () => undo.forEach((f) => f());
 }

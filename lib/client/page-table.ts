@@ -2,7 +2,7 @@
 import { PICTURES, type PictureId, type PieceId } from "../blocks/pieces";
 import { click } from "../blocks/sound";
 import type { Table } from "../blocks/table";
-import { $, lastPicture, loadTable, motionOk, rectIn, type Cleanup } from "./dom";
+import { $, lastPicture, loadTable, motionOk, opened, rectIn, type Cleanup } from "./dom";
 
 export function mountPageTable(root: HTMLElement): Cleanup {
   if (!motionOk()) return () => {};
@@ -44,7 +44,11 @@ export function mountPageTable(root: HTMLElement): Cleanup {
 
   void (async () => {
     const mod = await loadTable();
-    if (stop || !mod) return;
+    if (stop) return;
+    if (!mod) {
+      root.dataset.flat = "";
+      return;
+    }
     try {
       table = new mod.Table(root, {
         onPick: (id) => {
@@ -76,15 +80,19 @@ export function mountPageTable(root: HTMLElement): Cleanup {
         },
       });
     } catch {
+      root.dataset.flat = "";
       return;
     }
     fit();
     const before = lastPicture.get();
     const { cx, cy } = middle();
-    root.classList.add("has-table");
     table.arrange(before && before !== picture ? before : "mixed", cx, cy, { instant: true });
-    timer = window.setTimeout(() => table && !stop && settle(), 380);
+    await table.ready();
+    if (stop) return;
+    root.classList.add("has-table");
     lastPicture.set(picture);
+    await opened();
+    if (!stop) timer = window.setTimeout(() => table && !stop && settle(), 380);
   })();
 
   let size = "";

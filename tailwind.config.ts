@@ -20,6 +20,7 @@ const config: Config = {
       },
       fontFamily: { sans: ["var(--font-familjen)", "Arial", "sans-serif"] },
       fontSize: {
+        "d-hero": ["clamp(2.75rem, 6.5vw, 6.75rem)", { lineHeight: "0.94", letterSpacing: "-0.035em" }],
         "d-1": ["clamp(3.1rem, 8.4vw, 8rem)", { lineHeight: "0.92", letterSpacing: "-0.035em" }],
         "d-2": ["clamp(2.35rem, 5.2vw, 4.75rem)", { lineHeight: "0.98", letterSpacing: "-0.03em" }],
         "d-3": ["clamp(1.65rem, 2.7vw, 2.4rem)", { lineHeight: "1.06", letterSpacing: "-0.02em" }],

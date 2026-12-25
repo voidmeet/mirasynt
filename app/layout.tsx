@@ -4,7 +4,9 @@ import "./globals.css";
 import { Enhancer } from "@/components/layout/enhancer";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { Loader } from "@/components/layout/loader";
 import { JsonLd } from "@/components/ui/json-ld";
+import { Progress } from "@/components/ui/scroll";
 import { site } from "@/data/site";
 
 const familjen = localFont({
@@ -17,7 +19,7 @@ const familjen = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name}: software studio for web, mobile, cloud and AI`,
+    default: `${site.name}: IT company for software, cloud, AI and design`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -75,9 +77,9 @@ const organizationLd = {
 
 /**
  * Runs before first paint. "motion": the visitor is fine with movement. "live": the home page can pin
- * its three scenes to the screen, which needs movement and enough height.
+ * its three scenes to the screen, which needs movement and enough height. "is-loading": show the loading screen.
  */
-const boot = `(function(d){var m=function(q){return matchMedia(q).matches};if(m("(prefers-reduced-motion: no-preference)")){d.classList.add("motion");if(m("(min-height: 620px)"))d.classList.add("live")}})(document.documentElement)`;
+const boot = `(function(d){var m=function(q){return matchMedia(q).matches};d.classList.add("is-loading");if(m("(prefers-reduced-motion: no-preference)")){d.classList.add("motion");if(m("(min-height: 620px)"))d.classList.add("live")}})(document.documentElement)`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -87,9 +89,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <JsonLd data={organizationLd} />
       </head>
       <body>
+        <Loader />
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <Progress />
         <Enhancer />
       </body>
     </html>

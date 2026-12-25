@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { roles, roleSlug } from "@/data/roles";
 import { services } from "@/data/services";
 import { site } from "@/data/site";
 
@@ -16,5 +17,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
-  return [...pages, ...servicePages];
+  const rolePages = roles.map((r) => ({
+    url: `${site.url}/careers/${roleSlug(r.title)}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.5,
+  }));
+  return [...pages, ...servicePages, ...rolePages];
 }

@@ -15,6 +15,8 @@ export interface Service {
   title: string;
   /** One line used on cards and in meta descriptions. */
   short: string;
+  /** What is true for the client when the problem is gone. Follows the words "Solved when". */
+  solved: string;
   /** Opening paragraph on the detail page. */
   intro: string;
   /** What the eight blocks turn into for this service. */
@@ -65,6 +67,7 @@ export const services: Service[] = [
     practice: "product",
     title: "Web Development",
     short: "Fast, accessible web products built on modern frameworks.",
+    solved: "customers can find you, sign up and pay without having to call anyone.",
     intro:
       "Marketing sites, SaaS dashboards, portals and online shops that load fast, rank well and stay easy to change.",
     picture: "globe",
@@ -88,6 +91,7 @@ export const services: Service[] = [
     practice: "product",
     title: "Mobile Development",
     short: "iOS and Android apps that feel native, from one codebase.",
+    solved: "your app is in both stores and keeps working with no signal.",
     intro:
       "Cross-platform apps with native performance, offline support and store-ready releases, plus the backend and analytics they depend on.",
     picture: "phone",
@@ -111,6 +115,7 @@ export const services: Service[] = [
     practice: "product",
     title: "Custom Software",
     short: "Purpose-built systems for problems off-the-shelf tools can't fit.",
+    solved: "the spreadsheets are closed and the work still gets done.",
     intro:
       "When spreadsheets and SaaS subscriptions stop scaling, we design software around how your business actually works.",
     picture: "key",
@@ -133,6 +138,7 @@ export const services: Service[] = [
     practice: "product",
     title: "API Development",
     short: "Clean, documented APIs and integrations between every system.",
+    solved: "your systems talk to each other and nobody copies data by hand.",
     intro:
       "REST and GraphQL APIs, third-party integrations and event pipelines, versioned, documented and monitored so partners can rely on them.",
     picture: "bridge",
@@ -156,6 +162,7 @@ export const services: Service[] = [
     practice: "product",
     title: "Enterprise Applications",
     short: "Internal systems built to outlast the team that built them.",
+    solved: "every department works in one system and every change can be traced.",
     intro:
       "ERP extensions, internal tools and line-of-business apps with the security, permissions and audit trails larger organisations require.",
     picture: "elephant",
@@ -178,6 +185,7 @@ export const services: Service[] = [
     practice: "platform",
     title: "Cloud Engineering",
     short: "Servers that hold up on your busiest day.",
+    solved: "your busiest day is an ordinary day for your servers.",
     intro:
       "Cloud architecture, migrations and cost optimisation on AWS, Google Cloud and Azure. All of it is written as code, so every environment can be rebuilt.",
     picture: "cloud",
@@ -201,6 +209,7 @@ export const services: Service[] = [
     practice: "platform",
     title: "DevOps",
     short: "Releases that take minutes, and alerts before customers notice.",
+    solved: "you can release on a Friday afternoon and go home.",
     intro:
       "Pipelines, environments and monitoring that let your team ship several times a day, and know within minutes when something breaks.",
     picture: "rocket",
@@ -223,6 +232,7 @@ export const services: Service[] = [
     practice: "intelligence",
     title: "AI Solutions",
     short: "AI that works in production, tested on your own data.",
+    solved: "the routine questions get the right answer without your team.",
     intro:
       "Assistants, retrieval over your own documents, classification and agent workflows, tested on your real data, with guardrails and cost limits from day one.",
     picture: "robot",
@@ -246,6 +256,7 @@ export const services: Service[] = [
     practice: "intelligence",
     title: "Automation",
     short: "The weekly report that makes itself.",
+    solved: "the weekly report is in your inbox before you ask for it.",
     intro:
       "We map the repetitive work in your operations, such as data entry, reports and hand-offs, and replace it with workflows that run themselves.",
     picture: "clock",
@@ -268,6 +279,7 @@ export const services: Service[] = [
     practice: "strategy",
     title: "UI/UX Design",
     short: "Interfaces designed around how people actually work.",
+    solved: "new users finish the job without asking for help.",
     intro:
       "Research, flows, prototypes and design systems, tested with real users before a line of production code is written.",
     picture: "eye",
@@ -290,6 +302,7 @@ export const services: Service[] = [
     practice: "strategy",
     title: "Digital Transformation",
     short: "A step-by-step way off old systems and paper.",
+    solved: "the paper forms and the old system are both switched off.",
     intro:
       "A practical, phased path off legacy systems and paper processes, ordered by business impact and delivered in steps.",
     picture: "butterfly",
@@ -312,6 +325,7 @@ export const services: Service[] = [
     practice: "strategy",
     title: "Technical Consulting",
     short: "A senior second opinion before you spend.",
+    solved: "you can make the decision, and explain why.",
     intro:
       "Architecture reviews, technology selection, code audits and fractional CTO support, with written recommendations you can act on with or without us.",
     picture: "lighthouse",
