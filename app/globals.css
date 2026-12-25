@@ -74,6 +74,10 @@ html:not(.motion).is-opening #loader { opacity: 0; transition: opacity 0.2s; }
 .surface { position: relative; }
 .table-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; animation: arrive 0.25s both; }
 @keyframes arrive { from { opacity: 0; } }
+.apply-panel { background: #450c4b; }
+.render.apply-picture { background: none; }
+/* The whole picture, melting into the panel on every side. */
+.render.apply-picture img { position: absolute; inset: 0; object-fit: contain; scale: 1; transform: none; -webkit-mask: linear-gradient(transparent, #000 16%, #000 90%, transparent), linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(transparent, #000 16%, #000 90%, transparent) intersect, linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
 .above-table { position: relative; z-index: 2; }
 .can-grab, .can-grab * { cursor: grab; }
 html.is-holding, html.is-holding * { cursor: grabbing !important; user-select: none; -webkit-user-select: none; }

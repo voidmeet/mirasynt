@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Render } from "@/components/blocks/render";
 import { TableTop } from "@/components/blocks/table-top";
 import { Closing } from "@/components/sections/shared";
 import { Rise } from "@/components/ui/scroll";
 import { Button } from "@/components/ui/button";
-import { featuredRole, hiringSteps, perks, roles, teams } from "@/data/roles";
-import { site } from "@/data/site";
-import { mailto } from "@/lib/utils";
+import { featuredRole, hiringSteps, OPEN_APPLICATION, perks, roles, roleSlug, teams } from "@/data/roles";
 
 export const metadata: Metadata = {
   title: "Careers",
@@ -14,10 +13,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/careers" },
 };
 
-const applyBody = (role: string) =>
-  `Hi Mirasynt team,\n\nI'd like to apply for the ${role} role.\n\nLinks (CV, portfolio, GitHub or LinkedIn):\n\nA little about me:\n\n`;
-const apply = (role: string) => mailto(site.email, `Application: ${role}`, applyBody(role));
-const general = mailto(site.email, "General application", applyBody("(tell us which)"));
+const apply = (role: string) => `/careers/${roleSlug(role)}`;
+const general = `/careers/${OPEN_APPLICATION}`;
 
 export default function CareersPage() {
   return (
@@ -60,7 +57,7 @@ export default function CareersPage() {
         <Rise color="#fff" />
         <div className="shell">
           <h2 id="roles-title" className="text-d-2">{roles.length} roles in {teams.length} teams</h2>
-          <p className="mt-5 max-w-xl text-lead text-ink-soft">Full-time, part-time or by project. Choose a role and your email app opens with the application started.</p>
+          <p className="mt-5 max-w-xl text-lead text-ink-soft">Full-time, part-time or by project. Choose a role to apply for it.</p>
           <div className="mt-12 lg:mt-16">
             {teams.map((team) => {
               const list = roles.filter((r) => r.team === team.id);
@@ -73,7 +70,7 @@ export default function CareersPage() {
                   <ul className="grid content-start gap-x-8 sm:grid-cols-2 lg:col-span-8">
                     {list.map((r) => (
                       <li key={r.title}>
-                        <a href={apply(r.title)} className="block py-2.5 text-lg decoration-2 underline-offset-4 hover:underline lg:text-xl">{r.title}</a>
+                        <Link prefetch={false} href={apply(r.title)} className="block py-2.5 text-lg decoration-2 underline-offset-4 hover:underline lg:text-xl">{r.title}</Link>
                       </li>
                     ))}
                   </ul>
@@ -82,7 +79,7 @@ export default function CareersPage() {
             })}
           </div>
           <p className="mt-10 text-lg">
-            Don&apos;t see your role? <a href={general} className="text-link">Send us your profile anyway</a>.
+            Don&apos;t see your role? <Link href={general} className="text-link">Send us your profile anyway</Link>.
           </p>
         </div>
       </section>

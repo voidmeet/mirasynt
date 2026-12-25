@@ -30,6 +30,7 @@ blocks they place write the brief.
 | `/approach` | Process, rhythm of updates, quality standards |
 | `/about` | Story, what the name means, principles |
 | `/careers` | Priority role, open roles by team, perks, hiring steps |
+| `/careers/[role]` | Application form for one role (`/careers/apply` when the role is not listed); the applicant sends it from their own email |
 | `/contact` | Brief builder (opens the visitor's email app) and direct contact |
 
 Plus `sitemap.xml`, `robots.txt`, `llms.txt`, a share image and JSON-LD.
