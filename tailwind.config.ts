@@ -1,85 +1,34 @@
 import type { Config } from "tailwindcss";
 
-// Mirasynt design tokens.
-// Palette: deep near-black base, two glass surface tones, a blue/violet
-// "convergence" accent pair (the two lines that meet to form the wordmark
-// in the reveal sequence), and a warm signal amber reserved ONLY for the
-// hiring section so it reads as a distinct, purposeful call-to-action zone.
+// Mirasynt "Eight pieces" tokens (Jamun). Surfaces are solid colours; the blocks bring the light and shadow.
 const config: Config = {
-  darkMode: ["class"],
-  content: [
-    "./app/**/*.{ts,tsx}",
-    "./components/**/*.{ts,tsx}",
-    "./data/**/*.{ts,tsx}",
-  ],
+  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./data/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        base: {
-          DEFAULT: "#05060A", // primary background
-          raised: "#0A0C16", // section panels
-          overlay: "#10131F", // cards / glass base
-        },
-        ink: {
-          DEFAULT: "#F3F5FA", // primary text
-          muted: "#8992AC", // secondary text
-          faint: "#4B5169", // tertiary / disabled
-        },
-        line: "rgba(255,255,255,0.08)",
-        "line-strong": "rgba(255,255,255,0.16)",
-        accent: {
-          blue: "#4C7CFF",
-          violet: "#9B6BFF",
-          cyan: "#5FE3D3",
-        },
-        signal: {
-          amber: "#FFB25B",
-        },
+        plum: { DEFAULT: "#35093A", deep: "#1F0423", light: "#54195A" },
+        indigo: "#1E0A3A",
+        forest: "#0E5A45",
+        wine: "#8C1F4B",
+        pista: { DEFAULT: "#C9E265", edge: "#94AB35" },
+        rose: { DEFAULT: "#FF7FB0", edge: "#C64B7D" },
+        sky: "#5CC8F2",
+        marigold: { DEFAULT: "#FFB21A", edge: "#C17F00" },
+        /** Quiet text on plum, and on white. */
+        lilac: "#E2CDE6",
+        ink: { DEFAULT: "#35093A", soft: "#6A4A6E" },
       },
-      fontFamily: {
-        display: ["var(--font-space-grotesk)", "system-ui", "sans-serif"],
-        body: ["var(--font-inter)", "system-ui", "sans-serif"],
-        mono: ["var(--font-jetbrains-mono)", "ui-monospace", "monospace"],
+      fontFamily: { sans: ["var(--font-familjen)", "Arial", "sans-serif"] },
+      fontSize: {
+        "d-1": ["clamp(3.1rem, 8.4vw, 8rem)", { lineHeight: "0.92", letterSpacing: "-0.035em" }],
+        "d-2": ["clamp(2.35rem, 5.2vw, 4.75rem)", { lineHeight: "0.98", letterSpacing: "-0.03em" }],
+        "d-3": ["clamp(1.65rem, 2.7vw, 2.4rem)", { lineHeight: "1.06", letterSpacing: "-0.02em" }],
+        lead: ["clamp(1.15rem, 1.5vw, 1.375rem)", { lineHeight: "1.45" }],
       },
-      backgroundImage: {
-        "grad-converge":
-          "linear-gradient(90deg, #4C7CFF 0%, #9B6BFF 100%)",
-        "grad-radial-blue":
-          "radial-gradient(circle at center, rgba(76,124,255,0.35), transparent 70%)",
-        "grad-radial-violet":
-          "radial-gradient(circle at center, rgba(155,107,255,0.30), transparent 70%)",
-      },
-      keyframes: {
-        "pulse-glow": {
-          "0%, 100%": { opacity: "0.55" },
-          "50%": { opacity: "1" },
-        },
-        "float-slow": {
-          "0%, 100%": { transform: "translate3d(0,0,0)" },
-          "50%": { transform: "translate3d(2%, -3%, 0)" },
-        },
-        "float-slower": {
-          "0%, 100%": { transform: "translate3d(0,0,0)" },
-          "50%": { transform: "translate3d(-3%, 2%, 0)" },
-        },
-        marquee: {
-          "0%": { transform: "translateX(0)" },
-          "100%": { transform: "translateX(-50%)" },
-        },
-        "border-spin": {
-          "100%": { transform: "rotate(360deg)" },
-        },
-      },
-      animation: {
-        "pulse-glow": "pulse-glow 3.5s ease-in-out infinite",
-        "float-slow": "float-slow 14s ease-in-out infinite",
-        "float-slower": "float-slower 18s ease-in-out infinite",
-        marquee: "marquee 32s linear infinite",
-        "border-spin": "border-spin 6s linear infinite",
-      },
+      maxWidth: { shell: "90rem" },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [],
 };
 
 export default config;

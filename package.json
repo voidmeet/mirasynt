@@ -1,35 +1,35 @@
 {
-  "name": "mirasynt-coming-soon",
-  "version": "1.0.0",
+  "name": "mirasynt-web",
+  "version": "4.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "brand": "node scripts/build-brand.mjs && node scripts/build-brand-guide.mjs",
+    "preview:bundle": "node scripts/build-preview.mjs"
   },
   "dependencies": {
+    "clsx": "^2.1.1",
+    "matter-js": "^0.20.0",
     "next": "^15.1.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "framer-motion": "^11.15.0",
-    "lenis": "^1.1.18",
-    "lucide-react": "^0.469.0",
-    "clsx": "^2.1.1",
-    "tailwind-merge": "^2.6.0",
-    "class-variance-authority": "^0.7.1",
-    "@radix-ui/react-slot": "^1.1.1"
+    "three": "^0.188.0"
   },
   "devDependencies": {
-    "typescript": "^5.7.2",
+    "@types/matter-js": "^0.20.2",
     "@types/node": "^22.10.2",
     "@types/react": "^19.0.2",
     "@types/react-dom": "^19.0.2",
-    "tailwindcss": "^3.4.17",
-    "postcss": "^8.4.49",
+    "@types/three": "^0.188.0",
     "autoprefixer": "^10.4.20",
-    "tailwindcss-animate": "^1.0.7",
+    "esbuild": "^0.28.2",
     "eslint": "^9.17.0",
-    "eslint-config-next": "^15.1.0"
+    "eslint-config-next": "^15.1.0",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2"
   }
 }

@@ -1,54 +1,96 @@
-import type { Metadata } from "next";
-import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
-import { SmoothScrollProvider } from "@/components/providers/smooth-scroll-provider";
+import { Enhancer } from "@/components/layout/enhancer";
+import { Footer } from "@/components/layout/footer";
+import { Header } from "@/components/layout/header";
+import { JsonLd } from "@/components/ui/json-ld";
+import { site } from "@/data/site";
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space-grotesk",
-  weight: ["500", "600", "700"],
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
-  weight: ["400", "500"],
+const familjen = localFont({
+  src: "./fonts/FamiljenGrotesk-Variable.woff2",
+  weight: "400 700",
+  variable: "--font-familjen",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Mirasynt — Built to work as one",
-  description:
-    "Mirasynt is a service-based IT company launching soon. Web, mobile, cloud, DevOps, AI and design — engineered as one team. Join our journey.",
-  openGraph: {
-    title: "Mirasynt — Built to work as one",
-    description:
-      "We're building something extraordinary. Join Mirasynt from day one.",
-    type: "website",
+  metadataBase: new URL(site.url),
+  title: {
+    default: `${site.name}: software studio for web, mobile, cloud and AI`,
+    template: `%s | ${site.name}`,
   },
-  metadataBase: new URL("https://mirasynt.com"),
+  description: site.description,
+  applicationName: site.name,
+  keywords: [
+    "software development company",
+    "web development",
+    "mobile app development",
+    "cloud engineering",
+    "DevOps",
+    "AI solutions",
+    "automation",
+    "UI/UX design",
+    "IT services India",
+  ],
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    title: `${site.name}: ${site.tagline}`,
+    description: site.description,
+    url: site.url,
+    locale: "en_US",
+  },
+  twitter: { card: "summary_large_image", title: `${site.name}: ${site.tagline}`, description: site.description },
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
+  manifest: "/site.webmanifest",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export const viewport: Viewport = {
+  themeColor: "#35093A",
+  width: "device-width",
+  initialScale: 1,
+};
+
+const organizationLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: site.name,
+  url: site.url,
+  logo: `${site.url}/icon.svg`,
+  slogan: site.tagline,
+  description: site.description,
+  email: site.email,
+  contactPoint: site.phones.map((p) => ({
+    "@type": "ContactPoint",
+    telephone: p.tel,
+    contactType: "sales",
+    email: site.email,
+    availableLanguage: ["English"],
+  })),
+  areaServed: "Worldwide",
+  address: { "@type": "PostalAddress", addressCountry: "IN" },
+};
+
+/**
+ * Runs before first paint. "motion": the visitor is fine with movement. "live": the home page can pin
+ * its three scenes to the screen, which needs movement and enough height.
+ */
+const boot = `(function(d){var m=function(q){return matchMedia(q).matches};if(m("(prefers-reduced-motion: no-preference)")){d.classList.add("motion");if(m("(min-height: 620px)"))d.classList.add("live")}})(document.documentElement)`;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
-    >
-      <body className="noise-overlay overflow-x-hidden">
-        <SmoothScrollProvider>{children}</SmoothScrollProvider>
+    <html lang="en" className={familjen.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: boot }} />
+        <JsonLd data={organizationLd} />
+      </head>
+      <body>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
+        <Enhancer />
       </body>
     </html>
   );

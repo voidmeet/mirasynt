@@ -1,96 +1,55 @@
-# Mirasynt — Coming Soon
+# Mirasynt: company website (v4, "Eight pieces")
 
-Production-ready "coming soon" + hiring page for **Mirasynt**
-("Built to work as one"). Next.js 15 App Router, TypeScript, Tailwind,
-Framer Motion, Lenis smooth scroll.
-
-## 1. Create the project (if starting fresh)
+Marketing site for **Mirasynt**. *Eight pieces, one team.* Next.js 15 (App Router, fully static), TypeScript,
+Tailwind CSS, Three.js for the blocks and Matter.js for how they move.
 
 ```bash
-npx create-next-app@latest mirasynt --typescript --tailwind --app --no-src-dir --import-alias "@/*"
-cd mirasynt
+npm install
+npm run dev      # http://localhost:3000
+npm run build && npm run start
 ```
 
-If you're dropping these files into that scaffold, overwrite the generated
-`app/`, remove the generated `app/page.tsx` sample content, and copy in
-every file from this project as-is.
+Every page is pre-rendered; deploys as-is to Vercel or any Node host.
 
-## 2. Install dependencies
+## The idea
 
-```bash
-npm install framer-motion lenis lucide-react clsx tailwind-merge class-variance-authority @radix-ui/react-slot
-npm install -D tailwindcss-animate
-```
+Mirasynt has eight letters and means "look at in wonder" and "put together". The m in the logo is made of eight
+shapes. On the site those shapes are blocks on a table: visitors put the m together, take a skill out to see what
+breaks, and watch the same eight pieces become a picture for each of the 12 services. On the contact page, the
+blocks they place write the brief.
 
-(`shadcn/ui` primitives used here — Button pattern, card surfaces — are
-hand-rolled directly with Tailwind + `class-variance-authority` in
-`components/ui/`, matching shadcn's own conventions, so there's no CLI
-lock-in. To pull in additional shadcn components later: `npx shadcn@latest add <component>`.)
+- `brand/kit/`: logo files (SVG and PNG) and how to use them. `npm run brand` rebuilds them and the web icons.
+- `brand/concepts/`: earlier logo concepts, kept for reference.
 
-## 3. Run it
+## Pages
 
-```bash
-npm run dev
-```
+| Route | Purpose |
+| --- | --- |
+| `/` | Build the m, eight skills, 12 services, process, ways to work, principles, careers, questions |
+| `/services`, `/services/[slug]` | 12 services in 4 practices; one page per service |
+| `/approach` | Process, rhythm of updates, quality standards |
+| `/about` | Story, what the name means, principles |
+| `/careers` | Priority role, open roles by team, perks, hiring steps |
+| `/contact` | Brief builder (opens the visitor's email app) and direct contact |
 
-Visit `http://localhost:3000`.
+Plus `sitemap.xml`, `robots.txt`, `llms.txt`, a share image and JSON-LD.
 
-## 4. Build for production / deploy to Vercel
+## How the blocks work
 
-```bash
-npm run build
-npm run start
-# or simply
-vercel deploy
-```
+- `lib/blocks/pieces.ts`: the eight shapes, their colours and every picture they make.
+- `lib/blocks/table.ts`: the 3D table (drawing, physics, dragging). Loaded only when a page needs it.
+- `lib/client/`: what each page does with the table. No framework code, so it also runs in the static preview.
+- `components/blocks/picture.tsx`: the same pictures as flat SVG.
 
-## Project structure
+Pages work without 3D, without JavaScript and with reduced motion: the flat pictures show instead. Everything
+a visitor can drag also has a button or checkbox.
 
-```
-app/
-  layout.tsx          Fonts (Space Grotesk / Inter / JetBrains Mono), metadata
-  page.tsx             Orchestrates the intro → sections
-  globals.css          Tokens, glass utilities, focus states, reduced-motion
-components/
-  sections/
-    reveal.tsx         Load-sequence: converging lines → wordmark → header handoff
-    hero.tsx
-    services.tsx
-    hiring.tsx         Featured BDE card + dual marquee of all other roles
-    why-join.tsx       Bento grid of perks
-    contact.tsx        Contact cards + footer
-  layout/
-    header.tsx         Sticky nav, receives the wordmark via shared layoutId
-  background/
-    ambient-background.tsx   Grid + drifting glow blobs + pointer-following light
-  ui/
-    magnetic-button.tsx
-    glow-card.tsx       Glass card w/ pointer-tracked glow + 3D tilt
-    copy-button.tsx
-  providers/
-    smooth-scroll-provider.tsx   Lenis, skipped under prefers-reduced-motion
-data/
-  services.ts, roles.ts, perks.ts
-lib/
-  utils.ts             cn() class merge helper
-```
+## Static preview
 
-## Design notes
+`preview/entry.ts` runs `lib/client` on a static export without the Next.js runtime. Build it with
+`npm run preview:bundle <outfile>`.
 
-- **Palette:** near-black base (`#05060A`) with two glass surface tones, a
-  blue → violet "convergence" accent pair, cyan as a tertiary highlight, and
-  a warm amber reserved *only* for the hiring section's priority role so
-  that card reads as a distinct call-to-action, not just another tile.
-- **Type system:** Space Grotesk (display) + Inter (body) + JetBrains Mono
-  (eyebrows/labels) — the mono face is a deliberate nod to the engineering
-  identity, used only for small system-y labels, never body copy.
-- **Signature moment:** the reveal doesn't just fade in a logo — two lines
-  converge from opposite edges and the wordmark assembles at the meeting
-  point, then morphs (shared `layoutId`) into the header logo. It's the
-  tagline, animated: *built to work as one*.
-- **Accessibility:** visible focus rings on every interactive element,
-  `prefers-reduced-motion` respected (Lenis disabled, all animation
-  durations collapsed), semantic headings, `aria-label`s on icon-only
-  buttons, marquee content is duplicated for the loop but decorative —
-  role names are also legible/static in the featured card and via the
-  "send your profile anyway" link for anyone who needs the plain list.
+## Editing content
+
+Copy lives in `data/`: `site.ts` (contact details and social links; empty links are hidden),
+`services.ts`, `content.ts` (process, models, principles, FAQs) and `roles.ts`.
