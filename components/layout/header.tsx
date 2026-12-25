@@ -20,13 +20,13 @@ export function Header() {
               {n.label}
             </NavLink>
           ))}
-          <Button href="/contact" className="ml-2 !min-h-11 !px-5 !py-2">Discuss your project</Button>
+          <Button href="/contact" className="ml-2 -translate-y-0.5">Start a project</Button>
         </nav>
         <button type="button" data-menu-button aria-expanded="false" aria-controls="menu" className="-mr-2 min-h-11 px-2 text-lg font-bold md:hidden">
           <span data-menu-label>Menu</span>
         </button>
       </div>
-      <div id="menu" data-menu hidden className="h-[calc(100svh-4rem)] overflow-y-auto bg-[#14031a] md:hidden">
+      <div id="menu" data-menu hidden className="h-[calc(100svh-4rem)] overflow-y-auto bg-plum md:hidden">
         <nav aria-label="Menu" className="shell flex min-h-full flex-col pb-8 pt-4">
           {[...nav, { label: "Contact", href: "/contact" }].map((n) => (
             <NavLink key={n.href} href={n.href} className="py-3 text-4xl font-bold tracking-tight aria-[current=page]:text-pista">

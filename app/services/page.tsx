@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageTop } from "@/components/sections/page-top";
+import { TableTop } from "@/components/blocks/table-top";
 import { Closing, Engagement, ServiceTiles } from "@/components/sections/shared";
 import { Button } from "@/components/ui/button";
 import { practices, services, servicesByPractice } from "@/data/services";
@@ -13,14 +13,14 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
-      <PageTop
-        title="Services"
-        intro={`${services.length} services in four practices, delivered by one team. Take one, or combine several under a single plan and contract.`}
-        shot="services"
-        tint="indigo"
+      <TableTop
+        title="Twelve things we make from eight pieces"
+        intro={`${services.length} services, one team. Pick one or combine several: the people, the rhythm and the standards stay the same.`}
+        picture="m"
+        surface="surface-indigo"
       >
-        <Button href="/contact">Discuss your project</Button>
-      </PageTop>
+        <Button href="/contact">Start a project</Button>
+      </TableTop>
       <div className="on-light bg-white">
         {practices.map((p) => (
           <section key={p.id} id={p.id} className="shell border-plum py-16 lg:py-24 [&:not(:first-child)]:border-t-2" aria-labelledby={`${p.id}-title`}>

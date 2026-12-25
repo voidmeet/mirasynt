@@ -18,7 +18,7 @@ const familjen = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name}: software company for web, mobile, cloud and AI`,
+    default: `${site.name}: software studio for web, mobile, cloud and AI`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#14031A",
+  themeColor: "#35093A",
   width: "device-width",
   initialScale: 1,
 };
@@ -75,10 +75,10 @@ const organizationLd = {
 };
 
 /**
- * Runs before first paint. "motion": the visitor is fine with movement. "live": the home page can pin its opening
- * scene, which needs movement and enough height. "is-loading": show the loading screen.
+ * Runs before first paint. "motion": the visitor is fine with movement. "live": the home page can pin
+ * its three scenes to the screen, which needs movement and enough height. "is-loading": show the loading screen.
  */
-const boot = `(function(d){var m=function(q){return matchMedia(q).matches};d.classList.add("is-loading");if(m("(prefers-reduced-motion: no-preference)")){d.classList.add("motion");if(m("(min-height: 560px)"))d.classList.add("live")}})(document.documentElement)`;
+const boot = `(function(d){var m=function(q){return matchMedia(q).matches};d.classList.add("is-loading");if(m("(prefers-reduced-motion: no-preference)")){d.classList.add("motion");if(m("(min-height: 620px)"))d.classList.add("live")}})(document.documentElement)`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

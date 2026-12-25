@@ -41,14 +41,14 @@ export const practices: Practice[] = [
     index: "02",
     title: "Cloud & Platform",
     summary:
-      "Infrastructure, release pipelines and monitoring that make releases routine and outages rare.",
+      "Servers, pipelines and monitoring that make releases routine and outages rare.",
   },
   {
     id: "intelligence",
     index: "03",
     title: "AI & Automation",
     summary:
-      "AI and automation that take over manual work, measured in hours saved and errors avoided.",
+      "AI and automation that take over manual work. We measure it in hours saved.",
   },
   {
     id: "strategy",
@@ -132,7 +132,7 @@ export const services: Service[] = [
     slug: "api-development",
     practice: "product",
     title: "API Development",
-    short: "Documented APIs and integrations that connect your systems.",
+    short: "Clean, documented APIs and integrations between every system.",
     intro:
       "REST and GraphQL APIs, third-party integrations and event pipelines, versioned, documented and monitored so partners can rely on them.",
     picture: "bridge",
@@ -155,9 +155,9 @@ export const services: Service[] = [
     slug: "enterprise-applications",
     practice: "product",
     title: "Enterprise Applications",
-    short: "Internal systems with the security, permissions and audit trails you need.",
+    short: "Internal systems built to outlast the team that built them.",
     intro:
-      "ERP extensions, internal tools and line-of-business applications, documented so that they outlast the team that built them.",
+      "ERP extensions, internal tools and line-of-business apps with the security, permissions and audit trails larger organisations require.",
     picture: "elephant",
     pieces: ["dome1", "tall", "wedge", "sq2"],
     deliverables: [
@@ -177,7 +177,7 @@ export const services: Service[] = [
     slug: "cloud-engineering",
     practice: "platform",
     title: "Cloud Engineering",
-    short: "Infrastructure that holds up on your busiest day.",
+    short: "Servers that hold up on your busiest day.",
     intro:
       "Cloud architecture, migrations and cost optimisation on AWS, Google Cloud and Azure. All of it is written as code, so every environment can be rebuilt.",
     picture: "cloud",
@@ -212,7 +212,7 @@ export const services: Service[] = [
       "Incident runbooks and on-call setup",
     ],
     fits: [
-      "Releases that take a whole day and often go wrong",
+      "Releases that need a whole day and a prayer",
       "No visibility into errors until customers report them",
       "Teams growing past manual deployments",
     ],
@@ -245,7 +245,7 @@ export const services: Service[] = [
     slug: "automation",
     practice: "intelligence",
     title: "Automation",
-    short: "Routine work that runs without people.",
+    short: "The weekly report that makes itself.",
     intro:
       "We map the repetitive work in your operations, such as data entry, reports and hand-offs, and replace it with workflows that run themselves.",
     picture: "clock",

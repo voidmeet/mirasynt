@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { PageTop } from "@/components/sections/page-top";
+import { Picture } from "@/components/blocks/picture";
+import { TableTop } from "@/components/blocks/table-top";
 import { Closing } from "@/components/sections/shared";
 import { Button } from "@/components/ui/button";
 import { featuredRole, hiringSteps, perks, roles, teams } from "@/data/roles";
@@ -20,19 +21,23 @@ const general = mailto(site.email, "General application", applyBody("(tell us wh
 export default function CareersPage() {
   return (
     <>
-      <PageTop
-        title="Join while we are still small"
-        intro="We are hiring Mirasynt's founding team. The work is remote and flexible, and you deal directly with the people who use what you build."
-        shot="careers"
-        tint="wine"
+      <TableTop
+        title="There is a gap here shaped like you"
+        intro="We are putting together Mirasynt's founding team. The work is remote, flexible, and close to the people who use what you build."
+        picture="m"
+        gap="ball"
+        surface="surface-indigo"
       >
-        <Button href="#roles">See open roles</Button>
-      </PageTop>
+        <Button href="#roles">See {roles.length} open roles</Button>
+        <p data-gap-say hidden role="status" className="mt-7 text-xl font-bold text-pista">
+          That fits. Now find your role below.
+        </p>
+      </TableTop>
 
-      <section className="on-light bg-[#EBDDEE] py-20 text-plum lg:py-28" aria-labelledby="featured-title">
+      <section className="on-light bg-rose py-20 text-plum lg:py-28" aria-labelledby="featured-title">
         <div className="shell grid gap-x-10 gap-y-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p className="text-lg font-bold">Priority role</p>
+            <p className="text-lg font-bold">The role we need first</p>
             <h2 id="featured-title" className="mt-2 text-d-2">{featuredRole.title}</h2>
             <p className="mt-5 max-w-xl text-lead">{featuredRole.summary}</p>
             <div className="mt-8"><Button href={apply(featuredRole.title)} look="plum">Apply for this role</Button></div>
@@ -41,7 +46,7 @@ export default function CareersPage() {
             <h3 className="text-d-3">What you bring</h3>
             <ul className="mt-5">
               {featuredRole.requirements.map((r) => (
-                <li key={r} className="border-t border-plum/35 py-4 text-lg last:border-b">{r}</li>
+                <li key={r} className="border-t-2 border-plum py-4 text-lg last:border-b-2">{r}</li>
               ))}
             </ul>
           </div>
@@ -50,14 +55,19 @@ export default function CareersPage() {
 
       <section id="roles" className="on-light bg-white py-20 lg:py-32" aria-labelledby="roles-title">
         <div className="shell">
-          <h2 id="roles-title" className="text-d-2">Open roles by team</h2>
+          <h2 id="roles-title" className="text-d-2">{roles.length} roles in {teams.length} teams</h2>
           <p className="mt-5 max-w-xl text-lead text-ink-soft">Full-time, part-time or by project. Choose a role and your email app opens with the application started.</p>
           <div className="mt-12 lg:mt-16">
             {teams.map((team) => {
               const list = roles.filter((r) => r.team === team.id);
               return (
-                <div key={team.id} id={team.id} className="grid gap-x-10 gap-y-6 border-t border-plum/35 py-8 last:border-b lg:grid-cols-12">
-                  <h3 className="text-d-3 lg:col-span-4">{team.title}</h3>
+                <div key={team.id} id={team.id} className="grid gap-x-10 gap-y-6 border-t-2 border-plum py-10 last:border-b-2 lg:grid-cols-12">
+                  <div className="flex items-center gap-5 lg:col-span-4 lg:items-start">
+                    <span className="flex h-24 w-24 shrink-0 items-center justify-center bg-plum p-4 text-white lg:h-28 lg:w-28">
+                      <Picture name={team.picture} missing={team.missing} className="h-full w-full" />
+                    </span>
+                    <h3 className="text-d-3 lg:pt-1">{team.title}</h3>
+                  </div>
                   <ul className="grid content-start gap-x-8 sm:grid-cols-2 lg:col-span-8">
                     {list.map((r) => (
                       <li key={r.title}>
@@ -80,8 +90,8 @@ export default function CareersPage() {
           <h2 id="perks-title" className="max-w-[16ch] text-d-2">What you get by joining early</h2>
           <dl className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
             {perks.map((p) => (
-              <div key={p.title} className="border-t border-white/35 pt-5">
-                <dt className="text-xl font-bold tracking-tight">{p.title}</dt>
+              <div key={p.title}>
+                <dt className="text-2xl font-bold tracking-tight text-pista">{p.title}</dt>
                 <dd className="mt-1.5 text-lg text-lilac">{p.body}</dd>
               </div>
             ))}
@@ -89,9 +99,9 @@ export default function CareersPage() {
         </div>
       </section>
 
-      <section className="on-light bg-white py-20 lg:py-32" aria-labelledby="hiring-title">
+      <section className="on-light bg-pista py-20 text-plum lg:py-32" aria-labelledby="hiring-title">
         <div className="shell">
-          <h2 id="hiring-title" className="text-d-2">How we hire</h2>
+          <h2 id="hiring-title" className="text-d-2">Four steps to an offer</h2>
           <ol className="mt-12 grid gap-x-8 gap-y-9 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
             {hiringSteps.map((s, i) => (
               <li key={s.title} className="border-t-2 border-plum pt-5">
@@ -104,7 +114,7 @@ export default function CareersPage() {
       </section>
 
       <Closing
-        title="Send us your profile"
+        title="Drop yourself in"
         body="Send your CV, portfolio or GitHub and the role you are interested in. Every application gets a reply."
         action={{ label: "Send your profile", href: general }}
       />
