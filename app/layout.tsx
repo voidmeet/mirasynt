@@ -1,34 +1,24 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import { Header } from "@/components/layout/header";
+import { Enhancer } from "@/components/layout/enhancer";
 import { Footer } from "@/components/layout/footer";
-import { MotionProvider } from "@/components/providers/motion";
-import { Cursor } from "@/components/providers/cursor";
+import { Header } from "@/components/layout/header";
 import { JsonLd } from "@/components/ui/json-ld";
 import { site } from "@/data/site";
 
-const michroma = localFont({
-  src: [{ path: "./fonts/Michroma-Regular.woff2", weight: "400", style: "normal" }],
-  variable: "--font-michroma",
-  display: "swap",
-});
-
-const schibsted = localFont({
-  src: [
-    { path: "./fonts/SchibstedGrotesk-400.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/SchibstedGrotesk-500.woff2", weight: "500", style: "normal" },
-    { path: "./fonts/SchibstedGrotesk-700.woff2", weight: "700", style: "normal" },
-  ],
-  variable: "--font-schibsted",
+const familjen = localFont({
+  src: "./fonts/FamiljenGrotesk-Variable.woff2",
+  weight: "400 700",
+  variable: "--font-familjen",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name}: ${site.tagline} Software studio for web, mobile, cloud and AI`,
-    template: `%s · ${site.name}`,
+    default: `${site.name}: software studio for web, mobile, cloud and AI`,
+    template: `%s | ${site.name}`,
   },
   description: site.description,
   applicationName: site.name,
@@ -58,7 +48,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#070B24",
+  themeColor: "#35093A",
   width: "device-width",
   initialScale: 1,
 };
@@ -83,20 +73,24 @@ const organizationLd = {
   address: { "@type": "PostalAddress", addressCountry: "IN" },
 };
 
+/**
+ * Runs before first paint. "motion": the visitor is fine with movement. "live": the home page can pin
+ * its three scenes to the screen, which needs movement and enough height.
+ */
+const boot = `(function(d){var m=function(q){return matchMedia(q).matches};if(m("(prefers-reduced-motion: no-preference)")){d.classList.add("motion");if(m("(min-height: 620px)"))d.classList.add("live")}})(document.documentElement)`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${michroma.variable} ${schibsted.variable}`}>
+    <html lang="en" className={familjen.variable} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script dangerouslySetInnerHTML={{ __html: boot }} />
         <JsonLd data={organizationLd} />
       </head>
-      <body className="overflow-x-clip">
-        <MotionProvider>
-          <Header />
-          <main id="main">{children}</main>
-          <Footer />
-        </MotionProvider>
-        <Cursor />
+      <body>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
+        <Enhancer />
       </body>
     </html>
   );

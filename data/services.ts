@@ -1,18 +1,4 @@
-import {
-  Globe,
-  Smartphone,
-  Cloud,
-  Workflow,
-  BrainCircuit,
-  PenTool,
-  Bot,
-  Building2,
-  Code2,
-  Plug,
-  Sparkles,
-  Compass,
-  type LucideIcon,
-} from "lucide-react";
+import type { PictureId, PieceId } from "@/lib/blocks/pieces";
 
 export type PracticeId = "product" | "platform" | "intelligence" | "strategy";
 
@@ -31,7 +17,10 @@ export interface Service {
   short: string;
   /** Opening paragraph on the detail page. */
   intro: string;
-  icon: LucideIcon;
+  /** What the eight blocks turn into for this service. */
+  picture: PictureId;
+  /** Which blocks this service puts into a brief. */
+  pieces: PieceId[];
   /** What a client walks away with. */
   deliverables: string[];
   /** Typical situations where this service is the right call. */
@@ -45,21 +34,21 @@ export const practices: Practice[] = [
     index: "01",
     title: "Product Engineering",
     summary:
-      "Web, mobile and custom software — designed for real users and engineered to keep shipping after launch.",
+      "Web, mobile and custom software, designed with real users and built so you can keep changing it after launch.",
   },
   {
     id: "platform",
     index: "02",
     title: "Cloud & Platform",
     summary:
-      "Infrastructure, pipelines and observability that make releases boring and outages rare.",
+      "Servers, pipelines and monitoring that make releases routine and outages rare.",
   },
   {
     id: "intelligence",
     index: "03",
     title: "AI & Automation",
     summary:
-      "Applied AI and workflow automation that removes manual work — measured in hours saved, not demos.",
+      "AI and automation that take over manual work. We measure it in hours saved.",
   },
   {
     id: "strategy",
@@ -77,8 +66,9 @@ export const services: Service[] = [
     title: "Web Development",
     short: "Fast, accessible web products built on modern frameworks.",
     intro:
-      "Marketing sites, SaaS dashboards, portals and e-commerce — built with server-first frameworks so pages load fast, rank well and stay easy to change.",
-    icon: Globe,
+      "Marketing sites, SaaS dashboards, portals and online shops that load fast, rank well and stay easy to change.",
+    picture: "globe",
+    pieces: ["dome2", "tall", "sq2"],
     deliverables: [
       "Production web app or site, deployed to your cloud account",
       "Design system and component library",
@@ -99,8 +89,9 @@ export const services: Service[] = [
     title: "Mobile Development",
     short: "iOS and Android apps that feel native, from one codebase.",
     intro:
-      "Cross-platform apps with native performance, offline support and store-ready releases — plus the backend and analytics they depend on.",
-    icon: Smartphone,
+      "Cross-platform apps with native performance, offline support and store-ready releases, plus the backend and analytics they depend on.",
+    picture: "phone",
+    pieces: ["dome2", "ball", "sq2"],
     deliverables: [
       "iOS and Android apps published to the App Store and Google Play",
       "Shared backend and API",
@@ -121,8 +112,9 @@ export const services: Service[] = [
     title: "Custom Software",
     short: "Purpose-built systems for problems off-the-shelf tools can't fit.",
     intro:
-      "When spreadsheets and SaaS subscriptions stop scaling, we design software around how your business actually works — and nothing it doesn't.",
-    icon: Code2,
+      "When spreadsheets and SaaS subscriptions stop scaling, we design software around how your business actually works.",
+    picture: "key",
+    pieces: ["dome1", "tall", "sq2"],
     deliverables: [
       "Requirements and domain model written with your team",
       "Working software delivered in two-week increments",
@@ -142,8 +134,9 @@ export const services: Service[] = [
     title: "API Development",
     short: "Clean, documented APIs and integrations between every system.",
     intro:
-      "REST and GraphQL APIs, third-party integrations and event pipelines — versioned, documented and monitored so partners can build on them with confidence.",
-    icon: Plug,
+      "REST and GraphQL APIs, third-party integrations and event pipelines, versioned, documented and monitored so partners can rely on them.",
+    picture: "bridge",
+    pieces: ["tall", "corner", "sq2"],
     deliverables: [
       "API design (OpenAPI / GraphQL schema) reviewed before build",
       "Authentication, rate limiting and versioning",
@@ -165,7 +158,8 @@ export const services: Service[] = [
     short: "Internal systems built to outlast the team that built them.",
     intro:
       "ERP extensions, internal tools and line-of-business apps with the security, permissions and audit trails larger organisations require.",
-    icon: Building2,
+    picture: "elephant",
+    pieces: ["dome1", "tall", "wedge", "sq2"],
     deliverables: [
       "Single sign-on and granular permissions",
       "Integration with existing identity, ERP and data systems",
@@ -183,10 +177,11 @@ export const services: Service[] = [
     slug: "cloud-engineering",
     practice: "platform",
     title: "Cloud Engineering",
-    short: "Infrastructure that scales quietly, under real load.",
+    short: "Servers that hold up on your busiest day.",
     intro:
-      "Cloud architecture, migrations and cost optimisation on AWS, Google Cloud and Azure — defined as code, so every environment is reproducible.",
-    icon: Cloud,
+      "Cloud architecture, migrations and cost optimisation on AWS, Google Cloud and Azure. All of it is written as code, so every environment can be rebuilt.",
+    picture: "cloud",
+    pieces: ["wedge", "corner"],
     deliverables: [
       "Cloud architecture and landing zone",
       "Infrastructure as code for every environment",
@@ -205,10 +200,11 @@ export const services: Service[] = [
     slug: "devops",
     practice: "platform",
     title: "DevOps",
-    short: "CI/CD, observability and zero-drama deployments.",
+    short: "Releases that take minutes, and alerts before customers notice.",
     intro:
-      "Pipelines, environments and monitoring that let your team ship several times a day — and know within minutes when something breaks.",
-    icon: Workflow,
+      "Pipelines, environments and monitoring that let your team ship several times a day, and know within minutes when something breaks.",
+    picture: "rocket",
+    pieces: ["corner", "sq2"],
     deliverables: [
       "CI/CD pipelines with automated tests and previews",
       "Containerised services and environment parity",
@@ -226,10 +222,11 @@ export const services: Service[] = [
     slug: "ai-solutions",
     practice: "intelligence",
     title: "AI Solutions",
-    short: "Applied AI that ships to production, not just demos.",
+    short: "AI that works in production, tested on your own data.",
     intro:
-      "Assistants, retrieval over your own documents, classification and agent workflows — evaluated against real data, with guardrails and cost controls from day one.",
-    icon: BrainCircuit,
+      "Assistants, retrieval over your own documents, classification and agent workflows, tested on your real data, with guardrails and cost limits from day one.",
+    picture: "robot",
+    pieces: ["dome1", "sq1"],
     deliverables: [
       "Use-case assessment with expected value and risk",
       "Retrieval (RAG) over your documents and data",
@@ -248,10 +245,11 @@ export const services: Service[] = [
     slug: "automation",
     practice: "intelligence",
     title: "Automation",
-    short: "Removing the manual steps between idea and outcome.",
+    short: "The weekly report that makes itself.",
     intro:
-      "We map the repetitive work in your operations — data entry, reports, hand-offs — and replace it with reliable automated workflows.",
-    icon: Bot,
+      "We map the repetitive work in your operations, such as data entry, reports and hand-offs, and replace it with workflows that run themselves.",
+    picture: "clock",
+    pieces: ["sq1"],
     deliverables: [
       "Process audit with hours-saved estimate per workflow",
       "Automated workflows across your existing tools",
@@ -271,8 +269,9 @@ export const services: Service[] = [
     title: "UI/UX Design",
     short: "Interfaces designed around how people actually work.",
     intro:
-      "Research, flows, prototypes and production-ready design systems — tested with real users before a line of production code is written.",
-    icon: PenTool,
+      "Research, flows, prototypes and design systems, tested with real users before a line of production code is written.",
+    picture: "eye",
+    pieces: ["dome1", "dome2"],
     deliverables: [
       "User research and journey maps",
       "Clickable prototypes tested with users",
@@ -290,10 +289,11 @@ export const services: Service[] = [
     slug: "digital-transformation",
     practice: "strategy",
     title: "Digital Transformation",
-    short: "Moving legacy operations onto systems built for today.",
+    short: "A step-by-step way off old systems and paper.",
     intro:
-      "A practical, phased path off legacy systems and paper processes — prioritised by business impact, delivered in steps that each pay for themselves.",
-    icon: Sparkles,
+      "A practical, phased path off legacy systems and paper processes, ordered by business impact and delivered in steps.",
+    picture: "butterfly",
+    pieces: ["dome1", "wedge", "sq1"],
     deliverables: [
       "Current-state assessment of systems and processes",
       "Phased roadmap with costs and expected returns",
@@ -311,10 +311,11 @@ export const services: Service[] = [
     slug: "consulting",
     practice: "strategy",
     title: "Technical Consulting",
-    short: "Senior judgment on architecture, before code is written.",
+    short: "A senior second opinion before you spend.",
     intro:
-      "Architecture reviews, technology selection, code audits and fractional CTO support — clear written recommendations you can act on with or without us.",
-    icon: Compass,
+      "Architecture reviews, technology selection, code audits and fractional CTO support, with written recommendations you can act on with or without us.",
+    picture: "lighthouse",
+    pieces: ["dome1"],
     deliverables: [
       "Architecture or code audit with a prioritised findings report",
       "Technology and vendor selection",
@@ -337,26 +338,3 @@ export function getService(slug: string) {
 export function servicesByPractice(id: PracticeId) {
   return services.filter((s) => s.practice === id);
 }
-
-export const stackMarquee = [
-  "Next.js",
-  "React",
-  "TypeScript",
-  "Node.js",
-  "Python",
-  "Go",
-  "Flutter",
-  "React Native",
-  "PostgreSQL",
-  "AWS",
-  "Google Cloud",
-  "Azure",
-  "Kubernetes",
-  "Terraform",
-  "Docker",
-  "Figma",
-  "Claude",
-  "OpenAI",
-  "n8n",
-  "Stripe",
-];

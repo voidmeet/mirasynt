@@ -1,120 +1,81 @@
 import type { Metadata } from "next";
-import { Button } from "@/components/ui/button";
+import { Piece } from "@/components/blocks/picture";
+import { TableTop } from "@/components/blocks/table-top";
 import { Wordmark } from "@/components/brand/logo";
-import { PrinciplesReveal } from "@/components/home/scenes";
-import { CtaFinale, PageHero } from "@/components/sections/shared";
-import { practices, services } from "@/data/services";
-import { roles } from "@/data/roles";
-import { site } from "@/data/site";
+import { Closing, Principles } from "@/components/sections/shared";
+import { Button } from "@/components/ui/button";
+import { PIECE_IDS } from "@/lib/blocks/pieces";
 
 export const metadata: Metadata = {
   title: "About",
-  description:
-    "Mirasynt is a software studio built on one idea: products work best when every discipline works as one team. Who we are, what the name means and what we stand for.",
+  description: "Mirasynt is a software studio in India where strategy, design, engineering, cloud and AI work as one team. Who we are and what the name means.",
   alternates: { canonical: "/about" },
 };
 
-const facts = [
-  { value: String(practices.length), label: "practices" },
-  { value: String(services.length), label: "services" },
-  { value: String(roles.length), label: "open roles" },
-  { value: "1", label: "team" },
-];
+const letters = "mirasynt".split("");
 
 export default function AboutPage() {
   return (
     <>
-      <PageHero
-        title="Great software is a team sport"
-        intro="Mirasynt is a software studio for companies that want one accountable partner, not a chain of vendors, to design, build and run their products."
+      <TableTop
+        title="One team, start to finish"
+        intro="Mirasynt is a software studio for companies that want one accountable partner to design, build and run their product, instead of a chain of vendors."
+        picture="elephant"
+        surface="surface-forest"
       />
 
-      <section className="day py-24 lg:py-36" aria-labelledby="story-title">
-        <div className="shell grid gap-12 lg:grid-cols-12">
-          <h2 id="story-title" className="text-d-2 lg:col-span-5">
-            Good ideas die in the gaps between teams
-          </h2>
-          <div className="grid gap-8 text-lg leading-relaxed text-night-muted md:grid-cols-2 lg:col-span-7">
-            <p>
-              Designers hand off to developers who&apos;ve never met the users. Developers hand off to an operations team
-              that&apos;s never seen the code. Agencies hand off to clients who inherit something nobody can maintain.
-            </p>
-            <p>
-              We started Mirasynt to remove those seams. Strategy, design, engineering, cloud and AI sit in one team, share one
-              plan and own one outcome: <span className="text-night">your product working, in production, for real users.</span>
-            </p>
+      <section className="on-light bg-white py-20 lg:py-32" aria-labelledby="story-title">
+        <div className="shell grid gap-x-10 gap-y-8 lg:grid-cols-12">
+          <h2 id="story-title" className="text-d-2 lg:col-span-6">Good ideas get lost between teams</h2>
+          <div className="max-w-2xl space-y-5 text-lead lg:col-span-6">
+            <p>Designers hand over to developers who have never met the users. Developers hand over to an operations team that has never seen the code. The client inherits something nobody can look after.</p>
+            <p>We started Mirasynt to close those gaps. Strategy, design, engineering, cloud and AI sit in one team, share one plan and answer for one result: your product working, for real users.</p>
           </div>
         </div>
       </section>
 
-      {/* The name */}
-      <section className="grain relative overflow-hidden bg-midnight py-24 lg:py-36" aria-labelledby="name-title">
-        <div className="pointer-events-none absolute right-[-10rem] top-1/2 h-[40rem] w-[40rem] -translate-y-1/2 animate-pulse rounded-full bg-star-glow opacity-70 blur-2xl" aria-hidden="true" />
-        <div className="shell relative grid gap-14 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-6">
-            <h2 id="name-title" className="text-d-2">
-              What&apos;s in the name
-            </h2>
-            <dl className="mt-10 space-y-8">
-              <div>
-                <dt className="font-display text-d-4 text-flare">Mira</dt>
-                <dd className="mt-2 max-w-md text-lg text-star-muted">
-                  Latin for &ldquo;wonderful&rdquo;, and the name of a red giant star that pulses, brightening and dimming over
-                  the year. It&apos;s the star-dot on our i.
-                </dd>
-              </div>
-              <div>
-                <dt className="font-display text-d-4 text-flare">synt</dt>
-                <dd className="mt-2 max-w-md text-lg text-star-muted">From synthesis: separate parts combined into one whole. It&apos;s how we work.</dd>
-              </div>
-            </dl>
-          </div>
-          <div className="lg:col-span-6">
-            <Wordmark className="h-auto w-full text-star" />
-          </div>
-        </div>
-      </section>
-
-      <section className="day py-20 lg:py-28" aria-label="Mirasynt at a glance">
+      <section className="bg-plum py-20 text-white lg:py-32" aria-labelledby="name-title">
         <div className="shell">
-          <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            {facts.map((f) => (
-              <div key={f.label} className="flex flex-col-reverse rounded-[24px] bg-white/70 p-8">
-                <dt className="mt-3 text-night-muted">{f.label}</dt>
-                <dd className="font-display text-d-2">{f.value}</dd>
-              </div>
-            ))}
+          <h2 id="name-title" className="text-d-2">What the name means</h2>
+          <Wordmark className="mt-12 h-auto w-full max-w-5xl lg:mt-16" title="" />
+          <dl className="mt-12 grid gap-x-10 gap-y-9 md:grid-cols-3 lg:mt-16">
+            <div>
+              <dt className="text-d-3 font-bold text-pista">mira</dt>
+              <dd className="mt-2 max-w-sm text-lg">From the Latin <i>mirari</i>, to look at with wonder. The words mirror and miracle grew from the same root.</dd>
+            </div>
+            <div>
+              <dt className="text-d-3 font-bold text-rose">synt</dt>
+              <dd className="mt-2 max-w-sm text-lg">From the Greek <i>syntithenai</i>, to put together. It is the start of the word synthesis.</dd>
+            </div>
+            <div>
+              <dt className="text-d-3 font-bold text-marigold">Eight letters, eight pieces</dt>
+              <dd className="mt-2 max-w-sm text-lg">So the m is made of eight simple shapes. Every picture on this site is those same eight, put together another way.</dd>
+            </div>
           </dl>
+          <ul className="mt-14 grid max-w-3xl grid-cols-8 gap-2 sm:gap-5" aria-hidden="true">
+            {PIECE_IDS.map((id, i) => (
+              <li key={id} className="text-center">
+                <Piece id={id} className="mx-auto h-auto w-full max-w-16" />
+                <span className="mt-1 block text-xl font-bold text-lilac">{letters[i]}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <PrinciplesReveal />
-
-      <section className="day py-24 lg:py-32" aria-labelledby="where-title">
-        <div className="shell grid gap-10 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <h2 id="where-title" className="text-d-2">
-              Based in India, working worldwide
-            </h2>
-            <p className="mt-6 max-w-xl text-lead text-night-muted">
-              Remote-first by design, with hours of overlap for teams in Europe, the Middle East, Asia-Pacific and the Americas.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
-            <Button href="/contact" variant="night">
-              Work with us
-            </Button>
-            <Button href="/careers" variant="ghost-night">
-              Join the team
-            </Button>
-            <Button href={`mailto:${site.email}`} variant="ghost-night" arrow={false}>
-              {site.email}
-            </Button>
+      <section className="on-light bg-sky py-20 text-plum lg:py-32" aria-labelledby="where-title">
+        <div className="shell">
+          <h2 id="where-title" className="max-w-[16ch] text-d-1">Based in India, working worldwide</h2>
+          <p className="mt-7 max-w-xl text-lead">We work remotely, with hours of overlap for teams in Europe, the Middle East, Asia-Pacific and the Americas.</p>
+          <div className="mt-9 flex flex-wrap items-center gap-7">
+            <Button href="/contact" look="plum">Start a project</Button>
+            <Button href="/careers" look="white">Join the team</Button>
           </div>
         </div>
       </section>
 
-      <CtaFinale />
+      <Principles />
+      <Closing />
     </>
   );
 }

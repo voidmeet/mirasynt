@@ -1,3 +1,5 @@
+import type { PictureId, PieceId } from "@/lib/blocks/pieces";
+
 export interface Role {
   title: string;
   team: TeamId;
@@ -6,21 +8,22 @@ export interface Role {
 
 export type TeamId = "growth" | "engineering" | "mobile" | "platform" | "ai" | "design" | "delivery";
 
-export const teams: { id: TeamId; title: string }[] = [
-  { id: "growth", title: "Growth & Sales" },
-  { id: "engineering", title: "Engineering" },
-  { id: "mobile", title: "Mobile" },
-  { id: "platform", title: "Cloud, Data & Security" },
-  { id: "ai", title: "AI & Automation" },
-  { id: "design", title: "Design & Content" },
-  { id: "delivery", title: "Delivery & Quality" },
+/** Each team is a picture with one piece missing. */
+export const teams: { id: TeamId; title: string; picture: PictureId; missing: PieceId }[] = [
+  { id: "growth", title: "Growth & Sales", picture: "chart", missing: "dome2" },
+  { id: "engineering", title: "Engineering", picture: "key", missing: "tall" },
+  { id: "mobile", title: "Mobile", picture: "phone", missing: "sq1" },
+  { id: "platform", title: "Cloud, Data & Security", picture: "cloud", missing: "ball" },
+  { id: "ai", title: "AI & Automation", picture: "robot", missing: "dome1" },
+  { id: "design", title: "Design & Content", picture: "eye", missing: "ball" },
+  { id: "delivery", title: "Delivery & Quality", picture: "rocket", missing: "dome1" },
 ];
 
 /** Business Development Executive is the anchor hire. */
 export const featuredRole = {
   title: "Business Development Executive",
   summary:
-    "Own project acquisition across Upwork, Fiverr, LinkedIn and cold email — turning conversations into signed work from day one.",
+    "Own project acquisition across Upwork, Fiverr, LinkedIn and cold email, and turn conversations into signed work.",
   requirements: [
     "Proven track record winning projects on Upwork and Fiverr",
     "Strong LinkedIn and cold-email outreach experience",
@@ -78,8 +81,8 @@ export const roles: Role[] = [
 
 export const perks = [
   { title: "Remote-first", body: "Work from wherever you do your best thinking." },
-  { title: "Flexible engagement", body: "Full-time, part-time or project-based — your call." },
-  { title: "Modern stack", body: "No legacy drag. Build with tools you'd choose yourself." },
+  { title: "Flexible engagement", body: "Full-time, part-time or project-based. Your call." },
+  { title: "Modern stack", body: "Build with tools you would choose yourself." },
   { title: "Direct client contact", body: "Talk to the people who use what you build." },
   { title: "Real ownership", body: "You ship it, you own it, you get the credit." },
   { title: "Global projects", body: "Work for clients well beyond one local market." },
@@ -90,6 +93,6 @@ export const perks = [
 export const hiringSteps = [
   { title: "Send your profile", body: "Email your CV, portfolio or GitHub and the role you want." },
   { title: "Intro call", body: "A 30-minute conversation about your work and what you're looking for." },
-  { title: "Practical task", body: "A short, relevant exercise — or a walkthrough of work you've already done." },
+  { title: "Practical task", body: "A short, relevant exercise, or a walkthrough of work you have already done." },
   { title: "Offer", body: "A clear offer covering scope, pay and how we'll work together." },
 ];

@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
+import { Piece } from "@/components/blocks/picture";
+import { TableTop } from "@/components/blocks/table-top";
+import { Closing, Process, ServiceTiles } from "@/components/sections/shared";
 import { Button } from "@/components/ui/button";
 import { JsonLd } from "@/components/ui/json-ld";
-import { ProcessTrack } from "@/components/home/scenes";
-import { CtaFinale, PageHero } from "@/components/sections/shared";
-import { getService, practices, services } from "@/data/services";
+import { getService, services } from "@/data/services";
 import { site } from "@/data/site";
-import { mailto } from "@/lib/utils";
+
+/** Tops alternate between the three table colours, by practice. */
+const surface = { product: "surface-indigo", platform: "surface-forest", intelligence: "surface-plum", strategy: "surface-forest" } as const;
 
 type Params = { slug: string };
 
@@ -25,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     title: s.title,
     description: `${s.short} ${s.intro}`,
     alternates: { canonical: `/services/${s.slug}` },
-    openGraph: { title: `${s.title} · ${site.name}`, description: s.short },
+    openGraph: { title: `${s.title} by ${site.name}`, description: s.short },
   };
 }
 
@@ -34,7 +36,6 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
   const service = getService(slug);
   if (!service) notFound();
 
-  const practice = practices.find((p) => p.id === service.practice)!;
   const same = services.filter((s) => s.slug !== service.slug && s.practice === service.practice);
   const related = [...same, ...services.filter((s) => s.practice !== service.practice)].slice(0, 3);
 
@@ -62,94 +63,57 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
     <>
       <JsonLd data={serviceLd} />
       <JsonLd data={breadcrumbLd} />
-      <PageHero
-        kicker={
-          <Link href="/services" className="inline-flex items-center gap-2 hover:text-star">
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            {practice.title}
-          </Link>
-        }
+      <TableTop
         title={service.title}
         intro={service.intro}
+        picture={service.picture}
+        surface={surface[service.practice]}
+        back={<Link href="/services" className="text-link mb-5 inline-block py-1.5">All services</Link>}
       >
         <Button href={`/contact?service=${service.slug}`}>Start a project</Button>
-      </PageHero>
+      </TableTop>
 
-      <section className="day py-20 lg:py-28">
-        <div className="shell grid gap-12 lg:grid-cols-12">
+      <section className="on-light bg-white py-20 lg:py-32">
+        <div className="shell grid gap-x-16 gap-y-16 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <h2 className="text-d-3">What you get</h2>
-            <ul className="mt-10 border-t border-night">
+            <h2 className="text-d-2">What you get</h2>
+            <ul className="mt-9 lg:mt-12">
               {service.deliverables.map((d) => (
-                <li key={d} className="flex items-start gap-4 border-b border-night/15 py-5 text-lg">
-                  <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-mira" aria-hidden="true" />
-                  {d}
-                </li>
+                <li key={d} className="border-t-2 border-plum py-5 text-xl font-bold leading-snug last:border-b-2 lg:text-2xl">{d}</li>
               ))}
             </ul>
           </div>
-          <aside className="space-y-5 lg:col-span-4 lg:col-start-9">
-            <div className="rounded-[24px] bg-white/70 p-8">
-              <h3 className="font-sans text-lg font-medium">A good fit when</h3>
-              <ul className="mt-5 space-y-4">
-                {service.fits.map((f) => (
-                  <li key={f} className="flex gap-3 text-night-muted">
-                    <Check className="mt-0.5 h-5 w-5 shrink-0 text-mira" aria-hidden="true" />
+          <div className="space-y-12 lg:col-span-5">
+            <div>
+              <h2 className="text-d-3">Where it helps most</h2>
+              <ul className="mt-6 space-y-4">
+                {service.fits.map((f, i) => (
+                  <li key={f} className="flex gap-4 text-lg">
+                    <Piece id={service.pieces[i % service.pieces.length]} tone="light" className="mt-0.5 h-6 w-6 shrink-0" />
                     {f}
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="relative overflow-hidden rounded-[24px] bg-midnight p-8 text-star">
-              <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-star-glow opacity-60 blur-2xl" aria-hidden="true" />
-              <h3 className="relative font-sans text-lg font-medium">Where we usually start</h3>
-              <ul className="relative mt-5 flex flex-wrap gap-2">
-                {service.stack.map((t) => (
-                  <li key={t} className="rounded-full border border-star/20 px-3.5 py-1.5 text-sm">
-                    {t}
-                  </li>
-                ))}
-              </ul>
-              <p className="relative mt-5 text-sm text-star-muted">We choose tools for your context, not out of habit.</p>
+            <div>
+              <h2 className="text-d-3">What we usually work with</h2>
+              <p className="mt-5 text-lg">{service.stack.slice(0, -1).join(", ")} and {service.stack[service.stack.length - 1]}.</p>
+              <p className="mt-2 text-ink-soft">If your team already uses something else, we use that.</p>
             </div>
-            <a href={mailto(site.email, `${service.title} enquiry`)} className="group flex items-center justify-between rounded-[24px] border border-night/15 p-6 transition-colors hover:border-midnight">
-              <span>
-                <span className="block text-sm text-night-muted">Prefer email?</span>
-                <span className="mt-1 block font-medium">{site.email}</span>
-              </span>
-              <ArrowUpRight className="h-5 w-5 text-mira transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-            </a>
-          </aside>
+          </div>
         </div>
       </section>
 
-      <ProcessTrack />
+      <Process />
 
-      <section className="day py-20 lg:py-28" aria-labelledby="related-title">
+      <section className="on-light bg-white py-20 lg:py-32" aria-labelledby="related-title">
         <div className="shell">
-          <h2 id="related-title" className="text-d-3">
-            Often paired with
-          </h2>
-          <ul className="mt-10 grid gap-4 md:grid-cols-3">
-            {related.map((s) => (
-              <li key={s.slug}>
-                <Link
-                  href={`/services/${s.slug}`}
-                  className="group flex h-full flex-col justify-between gap-10 rounded-[24px] bg-white/70 p-7 transition-colors hover:bg-midnight hover:text-white"
-                >
-                  <s.icon className="h-7 w-7 text-mira" strokeWidth={1.5} aria-hidden="true" />
-                  <div>
-                    <p className="text-xl font-medium">{s.title}</p>
-                    <p className="mt-2 text-night-muted group-hover:text-star-muted">{s.short}</p>
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <h2 id="related-title" className="mb-10 text-d-2 lg:mb-14">Often built together</h2>
+          <ServiceTiles list={related} />
         </div>
       </section>
 
-      <CtaFinale title={`Let's scope your ${service.title} project`} />
+      <Closing title="Tell us what you are building" action={{ label: "Build your brief", href: `/contact?service=${service.slug}` }} />
     </>
   );
 }

@@ -1,7 +1,7 @@
-# Mirasynt: company website (v3, "Pulse")
+# Mirasynt: company website (v4, "Eight pieces")
 
-Marketing site for **Mirasynt**, *Built to work as one.* Next.js 15 (App Router, fully static), TypeScript,
-Tailwind CSS, GSAP (ScrollTrigger, SplitText), Lenis and Three.js.
+Marketing site for **Mirasynt**. *Eight pieces, one team.* Next.js 15 (App Router, fully static), TypeScript,
+Tailwind CSS, Three.js for the blocks and Matter.js for how they move.
 
 ```bash
 npm install
@@ -11,46 +11,43 @@ npm run build && npm run start
 
 Every page is pre-rendered; deploys as-is to Vercel or any Node host.
 
-## Brand
+## The idea
 
-The identity is **Pulse**: a wide Michroma wordmark whose i-dot is a pulsing red star, after Mira (Latin for
-"wonderful"), a red giant that brightens and dims, and *synt* from synthesis.
+Mirasynt has eight letters and means "look at in wonder" and "put together". The m in the logo is made of eight
+shapes. On the site those shapes are blocks on a table: visitors put the m together, take a skill out to see what
+breaks, and watch the same eight pieces become a picture for each of the 12 services. On the contact page, the
+blocks they place write the brief.
 
-- `brand/kit/`: the logo kit, with SVG and PNG masters, web icons, guidelines page (`guidelines.html`) and the
-  generator sources (`source/`).
-- `brand/concepts/`: the five round-1 logo concepts, kept for reference.
-- `components/brand/logo-data.ts`: wordmark and monogram geometry generated from the kit masters.
-
-Palette: midnight `#070B24`, space `#121A4A`, Mira `#FF4D2E`, flare `#FFB547`, ice `#E9ECFF`.
-Type: Michroma (display), Schibsted Grotesk (text), both self-hosted under `app/fonts/`.
+- `brand/kit/`: logo files (SVG and PNG) and how to use them. `npm run brand` rebuilds them and the web icons.
+- `brand/concepts/`: earlier logo concepts, kept for reference.
 
 ## Pages
 
 | Route | Purpose |
 | --- | --- |
-| `/` | WebGL star hero, synthesis scene, services rail, process track, engagement picker, principles, FAQ |
+| `/` | Build the m, eight skills, 12 services, process, ways to work, principles, careers, questions |
 | `/services`, `/services/[slug]` | 12 services in 4 practices; one page per service |
-| `/approach` | Process, communication cadence, engineering standards |
-| `/about` | Story, the name, principles |
-| `/careers` | Priority role, 38 roles in 7 teams, perks, hiring steps |
-| `/contact` | Project-brief form (opens the visitor's email app) and direct contact |
+| `/approach` | Process, rhythm of updates, quality standards |
+| `/about` | Story, what the name means, principles |
+| `/careers` | Priority role, open roles by team, perks, hiring steps |
+| `/contact` | Brief builder (opens the visitor's email app) and direct contact |
 
-Plus `sitemap.xml`, `robots.txt`, `llms.txt`, an OG image and JSON-LD.
+Plus `sitemap.xml`, `robots.txt`, `llms.txt`, a share image and JSON-LD.
 
-## Motion
+## How the blocks work
 
-All motion lives in framework-free modules so it can run with or without React:
+- `lib/blocks/pieces.ts`: the eight shapes, their colours and every picture they make.
+- `lib/blocks/table.ts`: the 3D table (drawing, physics, dragging). Loaded only when a page needs it.
+- `lib/client/`: what each page does with the table. No framework code, so it also runs in the static preview.
+- `components/blocks/picture.tsx`: the same pictures as flat SVG.
 
-- `lib/motion/star.ts`: the Three.js red-giant star (shader surface, corona, particle inflow).
-- `lib/motion/scenes.ts`: scroll scenes, smooth scroll, cursor and magnetic buttons.
-
-React components call these from `useEffect`. Everything respects `prefers-reduced-motion`, the star falls
-back to a CSS glow without WebGL, and content stays visible without JavaScript.
+Pages work without 3D, without JavaScript and with reduced motion: the flat pictures show instead. Everything
+a visitor can drag also has a button or checkbox.
 
 ## Static preview
 
-`preview/entry.ts` runs the same motion code on a static export without the Next.js runtime, which is how
-the site is previewed as plain files. Build the bundle with `npm run preview:bundle <outfile>`.
+`preview/entry.ts` runs `lib/client` on a static export without the Next.js runtime. Build it with
+`npm run preview:bundle <outfile>`.
 
 ## Editing content
 

@@ -6,7 +6,7 @@ import { site } from "@/data/site";
 export const dynamic = "force-static";
 
 /**
- * /llms.txt — a plain-text summary for AI assistants and answer engines,
+ * /llms.txt: a plain-text summary for AI assistants and answer engines,
  * which B2B buyers increasingly use to find vendors.
  */
 export function GET() {

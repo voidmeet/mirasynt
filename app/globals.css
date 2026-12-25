@@ -4,153 +4,96 @@
 
 @layer base {
   html {
-    color-scheme: dark;
     -webkit-text-size-adjust: 100%;
-    background: #070b24;
+    background: #1f0423;
+    scroll-padding-top: 6rem;
   }
-  html.lenis,
-  html.lenis body {
-    height: auto;
-  }
-  .lenis.lenis-smooth {
-    scroll-behavior: auto !important;
-  }
-
   body {
-    @apply bg-midnight font-sans text-star antialiased;
-    font-size: 17px;
-    line-height: 1.6;
+    @apply bg-white font-sans text-ink antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.5;
   }
-
-  h1,
-  h2,
-  h3 {
-    @apply font-display font-normal;
+  h1, h2, h3 {
+    @apply font-bold;
     text-wrap: balance;
   }
-  p {
-    text-wrap: pretty;
-  }
-
+  p { text-wrap: pretty; }
   :focus-visible {
-    outline: 2px solid #ffb547;
+    outline: 3px solid #5cc8f2;
     outline-offset: 3px;
-    border-radius: 6px;
   }
-
-  ::selection {
-    background: #ff4d2e;
-    color: #fff;
-  }
-
-  [id] {
-    scroll-margin-top: 6rem;
-  }
+  .on-light :focus-visible { outline-color: #8c1f4b; }
+  ::selection { background: #c9e265; color: #35093a; }
 }
 
 @layer components {
-  .shell {
-    @apply mx-auto w-full max-w-shell px-5 sm:px-8 lg:px-12;
-  }
+  .shell { @apply mx-auto w-full max-w-shell px-5 sm:px-8 lg:px-12; }
 
-  /* Light "day" sections for corporate detail */
-  .day {
-    @apply bg-ice text-night;
+  /* Buttons are blocks: a top, a side, and they go down when pressed. */
+  .block-btn {
+    @apply inline-flex min-h-12 items-center justify-center px-6 pb-3 pt-2.5 text-[1.0625rem] font-bold leading-tight;
+    transition: transform 0.12s, box-shadow 0.12s, background-color 0.2s;
+    box-shadow: 0 6px 0 var(--edge);
   }
-  .day ::selection {
-    background: #070b24;
-    color: #fff;
-  }
+  .block-btn:hover { transform: translateY(2px); box-shadow: 0 4px 0 var(--edge); }
+  .block-btn:active { transform: translateY(6px); box-shadow: 0 0 0 var(--edge); }
+  .btn-pista { @apply bg-pista text-plum; --edge: #94ab35; }
+  .btn-plum { @apply bg-plum text-white; --edge: #9b6aa1; }
+  .btn-white { @apply bg-white text-plum; --edge: #cdb6d1; }
 
-  .link-line {
-    background-image: linear-gradient(currentColor, currentColor);
-    background-size: 0% 1px;
-    background-position: 0 100%;
-    background-repeat: no-repeat;
-    transition: background-size 0.4s cubic-bezier(0.65, 0, 0.35, 1);
-  }
-  .link-line:hover,
-  .link-line:focus-visible {
-    background-size: 100% 1px;
-  }
-
-  .faq summary::-webkit-details-marker {
-    display: none;
-  }
-  .faq[open] .faq-icon {
-    transform: rotate(45deg);
-  }
+  .text-link { @apply font-bold underline decoration-2 underline-offset-[5px]; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: text-decoration-color 0.2s; }
+  .text-link:hover { text-decoration-color: currentColor; }
 }
 
-/* The pulse: the logo's star-dot. Used by the wordmark, cursor and status chips. */
-.pulse-dot {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: pulse 2.4s ease-in-out infinite;
-}
-.pulse-ring {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: ring 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
-}
+/* ---------- Tables ---------- */
 
-/* Grain over dark sections: keeps the midnight from looking flat on big screens. */
-.grain::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.06;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-}
+.surface { background-color: var(--top); background-image: radial-gradient(120% 90% at 18% 0%, color-mix(in srgb, var(--top) 80%, #fff 9%), transparent 62%), radial-gradient(90% 80% at 100% 100%, color-mix(in srgb, var(--top) 62%, #000), transparent 70%); }
+.surface-plum { --top: #430f49; }
+.surface-indigo { --top: #220c42; }
+.surface-forest { --top: #0f5c47; }
 
-/* Starfield used behind inner-page heroes (no WebGL needed). */
-.starfield {
-  background-image:
-    radial-gradient(1px 1px at 12% 22%, rgba(244, 245, 255, 0.7) 50%, transparent 51%),
-    radial-gradient(1px 1px at 38% 68%, rgba(244, 245, 255, 0.5) 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 64% 18%, rgba(255, 181, 71, 0.8) 50%, transparent 51%),
-    radial-gradient(1px 1px at 82% 54%, rgba(244, 245, 255, 0.6) 50%, transparent 51%),
-    radial-gradient(1px 1px at 91% 12%, rgba(244, 245, 255, 0.45) 50%, transparent 51%),
-    radial-gradient(1px 1px at 24% 88%, rgba(244, 245, 255, 0.4) 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 54% 42%, rgba(244, 245, 255, 0.35) 50%, transparent 51%);
-  background-size: 420px 420px;
-}
+.table-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; animation: arrive 0.25s both; }
+@keyframes arrive { from { opacity: 0; } }
+.above-table { position: relative; z-index: 2; }
+.can-grab, .can-grab * { cursor: grab; }
+html.is-holding, html.is-holding * { cursor: grabbing !important; user-select: none; -webkit-user-select: none; }
 
-/* Custom cursor only for fine pointers; native cursor stays for everyone else. */
-@media (hover: hover) and (pointer: fine) {
-  html.has-cursor,
-  html.has-cursor a,
-  html.has-cursor button,
-  html.has-cursor summary,
-  html.has-cursor label {
-    cursor: none;
-  }
-  html.has-cursor input,
-  html.has-cursor textarea {
-    cursor: text;
-  }
-}
+/* With a 3D table running, its flat stand-in steps aside. */
+.has-table .flat, html.live [data-stage] .flat { visibility: hidden; }
+[data-picture] [data-piece] { transition: transform 0.7s cubic-bezier(0.6, 0, 0.2, 1), opacity 0.25s; }
 
-/* Content stays visible without JS; motion hides things only once JS is running. */
-.js [data-split] {
-  visibility: hidden;
-}
-.js [data-split].is-split {
-  visibility: visible;
-}
+/* ---------- Home: three scenes on one table ---------- */
+
+.stage { position: relative; }
+.stage-inner { position: relative; }
+.chapter { position: relative; min-height: 100svh; color: #fff; }
+.stage-text { position: relative; z-index: 2; }
+/* Short phones: keep the answer to a tap on screen. */
+@media (max-width: 1023px) and (max-height: 720px) { html.live .stage-hint { display: none; } }
+.sound { position: absolute; z-index: 3; }
+
+html.live .stage { height: calc(100svh + 170vh); }
+html.live .stage-inner { position: sticky; top: 0; height: 100svh; overflow: hidden; isolation: isolate; }
+html.live .stage-inner::before, html.live .stage-inner::after { content: ""; position: absolute; inset: 0; z-index: -1; transition: opacity 0.6s; }
+html.live .stage-inner::before { --top: #430f49; }
+html.live .stage-inner::after { --top: #220c42; opacity: 0; }
+html.live .stage-inner[data-scene="2"]::after { opacity: 1; }
+html.live .stage-inner::before, html.live .stage-inner::after { background-color: var(--top); background-image: radial-gradient(120% 90% at 18% 0%, color-mix(in srgb, var(--top) 80%, #fff 9%), transparent 62%), radial-gradient(90% 80% at 100% 100%, color-mix(in srgb, var(--top) 62%, #000), transparent 70%); }
+html.live .chapter { position: absolute; inset: 0; min-height: 0; background: none; opacity: 0; pointer-events: none; transition: opacity 0.18s; }
+html.live .chapter.is-on { opacity: 1; pointer-events: auto; transition: opacity 0.3s 0.22s; }
+
+/* ---------- Header ---------- */
+
+.site-header { color: #fff; }
+.site-header::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #35093a; opacity: 0; transition: opacity 0.2s; }
+.site-header.is-solid::before, .site-header.is-open::before { opacity: 1; }
+html.menu-open { overflow: hidden; }
+
+.faq summary { list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq .turn { transition: transform 0.25s; }
+.faq[open] .turn { transform: rotate(180deg); }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
-  }
-  .js [data-split] {
-    visibility: visible;
-  }
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; transition-delay: 0s !important; }
 }

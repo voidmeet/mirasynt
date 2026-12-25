@@ -5,16 +5,16 @@
 export const site = {
   name: "Mirasynt",
   legalName: "Mirasynt",
-  tagline: "Built to work as one.",
+  tagline: "Eight pieces, one team.",
   description:
-    "Mirasynt is a software studio that designs, builds and runs web, mobile, cloud and AI products as one senior team — from first workshop to production.",
+    "Mirasynt is a software studio in India. One senior team designs, builds and runs web, mobile, cloud and AI products for companies worldwide.",
   url: "https://mirasynt.com",
   email: "mirasynt@gmail.com",
   phones: [
     { display: "+91 72288 80828", tel: "+917228880828" },
     { display: "+91 97259 76364", tel: "+919725976364" },
   ],
-  location: "India · working with teams worldwide",
+  location: "India, working worldwide",
   /** Add real profile URLs here; empty entries are not rendered. */
   socials: [
     { label: "LinkedIn", href: "" },

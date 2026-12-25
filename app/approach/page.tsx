@@ -1,76 +1,70 @@
 import type { Metadata } from "next";
+import { TableTop } from "@/components/blocks/table-top";
+import { Closing, Engagement, Faq, Principles, Process } from "@/components/sections/shared";
 import { Button } from "@/components/ui/button";
-import { EngagementPicker, PrinciplesReveal, ProcessTrack } from "@/components/home/scenes";
-import { CtaFinale, FaqSection, PageHero } from "@/components/sections/shared";
 import { qualityStandards } from "@/data/content";
 
 export const metadata: Metadata = {
   title: "Approach",
-  description:
-    "How Mirasynt delivers: discovery, tested design, two-week build sprints with live demos and a clean launch, with quality standards on every project.",
+  description: "How Mirasynt delivers: discovery, tested design, two-week sprints with live demos and a clean launch, with the same quality standards on every project.",
   alternates: { canonical: "/approach" },
 };
 
-const rituals = [
-  { when: "Daily", what: "A short written update in your Slack or Teams: what moved, what's blocked." },
-  { when: "Weekly", what: "A 30-minute check-in with your delivery lead on priorities and risks." },
-  { when: "Every two weeks", what: "A live demo of working software on staging, then planning for the next sprint." },
-  { when: "Monthly", what: "A written summary of progress, spend against estimate and what's next." },
+const rhythm = [
+  { when: "Every day", what: "A short written update in your Slack or Teams: what moved and what is blocked." },
+  { when: "Every week", what: "A 30-minute check-in with your delivery lead on priorities and risks." },
+  { when: "Every two weeks", what: "A live demo of working software, then planning for the next sprint." },
+  { when: "Every month", what: "A written summary: progress, spend against estimate, and what is next." },
 ];
 
 export default function ApproachPage() {
   return (
     <>
-      <PageHero
-        title="Predictable delivery is a design choice"
-        intro="We don't rely on heroics. A fixed rhythm, visible progress and engineering standards that don't bend under deadlines, so you always know where your project stands."
+      <TableTop
+        title="You always know where it stands"
+        intro="A fixed rhythm, progress you can open in a browser, and standards that hold when deadlines get close."
+        picture="clock"
       >
-        <Button href="/contact">Book an intro call</Button>
-      </PageHero>
+        <Button href="/contact">Start a project</Button>
+      </TableTop>
 
-      <ProcessTrack />
+      <Process />
 
-      <section className="day py-24 lg:py-36" aria-labelledby="rituals-title">
-        <div className="shell grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <h2 id="rituals-title" className="text-d-2">
-              You&apos;ll never need to ask how it&apos;s going
-            </h2>
-            <p className="mt-6 max-w-md text-lead text-night-muted">A light, fixed cadence of updates and demos, in the tools your team already uses.</p>
-          </div>
-          <dl className="border-t border-night lg:col-span-7">
-            {rituals.map((r) => (
-              <div key={r.when} className="grid gap-2 border-b border-night/15 py-7 sm:grid-cols-12 sm:gap-6">
-                <dt className="font-display text-lg sm:col-span-4">{r.when}</dt>
-                <dd className="text-lg text-night-muted sm:col-span-8">{r.what}</dd>
+      <section className="on-light bg-white py-20 lg:py-32" aria-labelledby="rhythm-title">
+        <div className="shell">
+          <h2 id="rhythm-title" className="max-w-[18ch] text-d-2">You will never need to ask how it is going</h2>
+          <dl className="mt-12 lg:mt-16">
+            {rhythm.map((r) => (
+              <div key={r.when} className="grid gap-2 border-t-2 border-plum py-7 last:border-b-2 md:grid-cols-12 lg:py-9">
+                <dt className="text-d-3 font-bold md:col-span-5">{r.when}</dt>
+                <dd className="max-w-xl text-lg md:col-span-7 lg:text-xl">{r.what}</dd>
               </div>
             ))}
           </dl>
         </div>
       </section>
 
-      <section className="grain relative overflow-hidden bg-midnight py-24 lg:py-36" aria-labelledby="quality-title">
-        <div className="shell">
-          <h2 id="quality-title" className="max-w-[24ch] text-d-2">
-            Quality isn&apos;t a phase. It&apos;s the default.
-          </h2>
-          <p className="mt-6 max-w-xl text-lead text-star-muted">Non-negotiable on every project, whatever the size or deadline.</p>
-          <ul className="mt-16 grid gap-px overflow-hidden rounded-[28px] border border-star/10 bg-star/10 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="surface-forest surface py-20 text-white lg:py-32" aria-labelledby="quality-title">
+        <div className="shell grid gap-x-10 gap-y-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h2 id="quality-title" className="text-d-2">On every project</h2>
+            <p className="mt-5 max-w-sm text-lead">Whatever the size, and however close the deadline.</p>
+          </div>
+          <dl className="grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:col-span-8">
             {qualityStandards.map((q) => (
-              <li key={q.title} className="bg-midnight p-8 lg:p-10">
-                <span className="block h-3 w-3 rounded-full bg-mira shadow-[0_0_18px_4px_rgba(255,77,46,0.5)]" aria-hidden="true" />
-                <h3 className="mt-8 font-sans text-xl font-medium">{q.title}</h3>
-                <p className="mt-3 text-star-muted">{q.body}</p>
-              </li>
+              <div key={q.title}>
+                <dt className="text-2xl font-bold tracking-tight text-pista">{q.title}</dt>
+                <dd className="mt-1.5 max-w-sm text-lg">{q.body}</dd>
+              </div>
             ))}
-          </ul>
+          </dl>
         </div>
       </section>
 
-      <EngagementPicker />
-      <PrinciplesReveal />
-      <FaqSection />
-      <CtaFinale />
+      <Engagement />
+      <Principles />
+      <Faq />
+      <Closing />
     </>
   );
 }

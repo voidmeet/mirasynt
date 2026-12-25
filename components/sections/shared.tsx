@@ -1,85 +1,103 @@
-import { Plus } from "lucide-react";
+import Link from "next/link";
+import { Picture, Piece } from "@/components/blocks/picture";
 import { Button } from "@/components/ui/button";
-import { faqs } from "@/data/content";
-import { stackMarquee } from "@/data/services";
+import { engagementModels, faqs, principles, processSteps } from "@/data/content";
+import { services } from "@/data/services";
 import { site } from "@/data/site";
-import { cn, mailto } from "@/lib/utils";
+import { mailto } from "@/lib/utils";
 
-/** Inner-page hero: midnight, starfield and a CSS star (no WebGL on inner pages). */
-export function PageHero({
-  title,
-  intro,
-  children,
-  kicker,
-}: {
-  title: React.ReactNode;
-  intro?: React.ReactNode;
-  children?: React.ReactNode;
-  kicker?: React.ReactNode;
-}) {
+/** Four stages, drawn by the pieces: loose, sorted, half built, whole. */
+export function Process() {
   return (
-    <section className="grain relative overflow-hidden pb-20 pt-36 lg:pb-28 lg:pt-48">
-      <div className="starfield absolute inset-0 opacity-70" aria-hidden="true" />
-      <div className="pointer-events-none absolute -right-[12rem] -top-[10rem] h-[44rem] w-[44rem] animate-pulse rounded-full bg-star-glow opacity-70 blur-2xl" aria-hidden="true" />
-      <div className="shell relative">
-        {kicker && <div className="mb-8 text-star-muted">{kicker}</div>}
-        <h1 className="max-w-[20ch] text-d-1">{title}</h1>
-        {intro && <p className="mt-8 max-w-2xl text-lead text-star-muted">{intro}</p>}
-        {children && <div className="mt-10">{children}</div>}
+    <section className="on-light bg-rose py-20 text-plum lg:py-32" aria-labelledby="process-title">
+      <div className="shell">
+        <h2 id="process-title" className="max-w-[16ch] text-d-2">From loose pieces to a working product</h2>
+        <ol className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
+          {processSteps.map((s) => (
+            <li key={s.title}>
+              <div className="flex aspect-[5/4] items-center justify-center bg-plum p-[13%] text-white/50">
+                <Picture name={s.picture} only={s.show} className="h-full w-full" />
+              </div>
+              <h3 className="mt-6 text-d-3">{s.title}</h3>
+              <p className="mt-1 font-bold">{s.duration}</p>
+              <p className="mt-3">{s.body}</p>
+              <p className="mt-3">You get: {s.outputs.map((o) => o.charAt(0).toLowerCase() + o.slice(1)).join(", ")}.</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
 }
 
-/** Tech marquee: plain CSS, pauses on hover, decorative copy hidden from screen readers. */
-export function StackMarquee({ day = false }: { day?: boolean }) {
-  const items = [...stackMarquee, ...stackMarquee];
+/** Three ways to work together, measured in pieces. */
+export function Engagement() {
   return (
-    <div
-      className={cn(
-        "group relative overflow-hidden border-y py-7 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]",
-        day ? "day border-night/10" : "border-star/10 bg-midnight",
-      )}
-    >
-      <p className="sr-only">Technologies we work with: {stackMarquee.join(", ")}.</p>
-      <div className="flex w-max animate-marquee items-center gap-14 group-hover:[animation-play-state:paused]" aria-hidden="true">
-        {items.map((t, i) => (
-          <span key={i} className={cn("flex items-center gap-14 whitespace-nowrap font-display text-xl sm:text-2xl", day ? "text-night/70" : "text-star/70")}>
-            {t}
-            <span className="h-1.5 w-1.5 rounded-full bg-mira" />
-          </span>
-        ))}
+    <section className="on-light bg-white py-20 lg:py-32" aria-labelledby="engagement-title">
+      <div className="shell">
+        <h2 id="engagement-title" className="text-d-2">How much of the set do you need?</h2>
+        <ul className="mt-12 lg:mt-16">
+          {engagementModels.map((m) => (
+            <li key={m.title} className="grid gap-x-10 gap-y-5 border-t-2 border-plum py-9 md:grid-cols-12 lg:py-11">
+              <div className="flex items-start gap-4 md:col-span-4" aria-hidden="true">
+                {Array.from({ length: m.sets }, (_, i) => (
+                  <Picture key={i} name="m" tone="light" only={m.pieces} className="h-16 w-auto text-plum/35 lg:h-20" />
+                ))}
+              </div>
+              <div className="md:col-span-4">
+                <h3 className="text-d-3">{m.title}</h3>
+                <p className="mt-1.5 font-bold text-ink-soft">{m.duration}</p>
+              </div>
+              <div className="md:col-span-4">
+                <p>{m.body}</p>
+                <p className="mt-3"><strong>Choose this if</strong> {m.best.charAt(0).toLowerCase() + m.best.slice(1)}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
-    </div>
+    </section>
   );
 }
 
-export function FaqSection({ items = faqs, day = true }: { items?: typeof faqs; day?: boolean }) {
+export function Principles({ title = "What you can hold us to", intro }: { title?: string; intro?: string }) {
   return (
-    <section className={cn("py-24 lg:py-36", day ? "day" : "bg-midnight")} aria-labelledby="faq-title">
-      <div className="shell grid gap-12 lg:grid-cols-12">
+    <section className="bg-plum py-20 text-white lg:py-32" aria-labelledby="principles-title">
+      <div className="shell">
+        <h2 id="principles-title" className="max-w-[18ch] text-d-2">{title}</h2>
+        {intro && <p className="mt-6 max-w-2xl text-lead text-lilac">{intro}</p>}
+        <ul className="mt-12 grid gap-x-12 gap-y-12 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
+          {principles.map((p) => (
+            <li key={p.title}>
+              <Piece id={p.piece} className="h-14 w-14" />
+              <h3 className="mt-5 text-2xl tracking-tight">{p.title}</h3>
+              <p className="mt-2 max-w-sm text-lilac">{p.body}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+export function Faq() {
+  return (
+    <section className="on-light bg-white py-20 lg:py-32" aria-labelledby="faq-title">
+      <div className="shell grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <h2 id="faq-title" className="text-d-2">
-            Questions we hear first
-          </h2>
-          <p className={cn("mt-6", day ? "text-night-muted" : "text-star-muted")}>
-            Something else on your mind?{" "}
-            <a href={mailto(site.email, "Question for Mirasynt")} className="underline decoration-mira decoration-2 underline-offset-4">
-              Ask us directly
-            </a>
-            .
+          <h2 id="faq-title" className="text-d-2">Questions we hear first</h2>
+          <p className="mt-5 text-ink-soft">
+            Something else? <a href={mailto(site.email, "Question for Mirasynt")} className="text-link text-ink">Ask us by email</a>.
           </p>
         </div>
-        <div className={cn("border-t lg:col-span-8", day ? "border-night" : "border-star/40")}>
-          {items.map((f) => (
-            <details key={f.q} className={cn("faq group border-b", day ? "border-night/15" : "border-star/10")}>
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-xl font-medium transition-colors hover:text-mira">
+        <div className="lg:col-span-8">
+          {faqs.map((f) => (
+            <details key={f.q} className="faq border-t-2 border-plum last:border-b-2">
+              <summary className="flex cursor-pointer items-center justify-between gap-6 py-5 text-xl font-bold leading-snug lg:py-6 lg:text-2xl">
                 {f.q}
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-mira text-white">
-                  <Plus className="faq-icon h-5 w-5 transition-transform duration-300" aria-hidden="true" />
-                </span>
+                <Piece id="dome2" className="turn h-7 w-7 shrink-0" />
               </summary>
-              <p className={cn("max-w-2xl pb-7 text-lg leading-relaxed", day ? "text-night-muted" : "text-star-muted")}>{f.a}</p>
+              <p className="max-w-[42rem] pb-7 text-lg text-ink-soft">{f.a}</p>
             </details>
           ))}
         </div>
@@ -88,30 +106,44 @@ export function FaqSection({ items = faqs, day = true }: { items?: typeof faqs; 
   );
 }
 
-/** Closing call to action: a big star rising over the horizon. */
-export function CtaFinale({
-  title = "Have something to build?",
-  body = "Tell us what you're working on. We reply within one business day with next steps, usually a short call and a written plan.",
-  primary = { label: "Start a project", href: "/contact" },
+export function Closing({
+  title = "Your turn to put it together",
+  body = "Pick the pieces you need and send us the brief. We reply within one business day.",
+  action = { label: "Build your brief", href: "/contact" },
 }: {
-  title?: React.ReactNode;
+  title?: string;
   body?: string;
-  primary?: { label: string; href: string };
+  action?: { label: string; href: string };
 }) {
   return (
-    <section className="grain relative overflow-hidden bg-midnight py-28 lg:py-44">
-      <div className="pointer-events-none absolute left-1/2 top-full h-[64rem] w-[64rem] -translate-x-1/2 -translate-y-[30%] animate-pulse rounded-full bg-star-glow blur-md" aria-hidden="true" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-mira/25 to-transparent" aria-hidden="true" />
-      <div className="shell relative text-center">
-        <h2 className="mx-auto max-w-[18ch] text-d-1">{title}</h2>
-        <p className="mx-auto mt-8 max-w-xl text-lead text-star-muted">{body}</p>
-        <div className="mt-12 flex flex-wrap justify-center gap-3">
-          <Button href={primary.href}>{primary.label}</Button>
-          <Button href={`mailto:${site.email}`} variant="ghost" arrow={false}>
-            {site.email}
-          </Button>
+    <section className="on-light overflow-hidden bg-marigold text-plum">
+      <div className="shell grid items-end gap-10 pt-20 lg:grid-cols-12 lg:pt-28">
+        <div className="pb-4 lg:col-span-7 lg:pb-28">
+          <h2 className="max-w-[12ch] text-d-1">{title}</h2>
+          <p className="mt-9 max-w-md text-lead">{body}</p>
+          <div className="mt-9"><Button href={action.href} look="plum">{action.label}</Button></div>
         </div>
+        <Picture name="sorted" tone="mono" className="-mb-[9%] w-full text-plum lg:col-span-5" />
       </div>
     </section>
+  );
+}
+
+/** Services as pictures, with their names. */
+export function ServiceTiles({ list = services, light = true }: { list?: typeof services; light?: boolean }) {
+  return (
+    <ul className="grid gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+      {list.map((s) => (
+        <li key={s.slug}>
+          <Link href={`/services/${s.slug}`} className="group block">
+            <span className="flex aspect-[16/10] items-center justify-center bg-plum p-8 transition-colors duration-200 group-hover:bg-indigo">
+              <Picture name={s.picture} className="h-full max-h-44 w-full" />
+            </span>
+            <span className="mt-4 block text-2xl font-bold tracking-tight group-hover:underline">{s.title}</span>
+            <span className={light ? "mt-1 block text-ink-soft" : "mt-1 block text-lilac"}>{s.short}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }

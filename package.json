@@ -1,27 +1,25 @@
 {
   "name": "mirasynt-web",
-  "version": "2.0.0",
+  "version": "4.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "brand": "node scripts/build-brand.mjs",
     "preview:bundle": "node scripts/build-preview.mjs"
   },
   "dependencies": {
-    "@gsap/react": "^2.1.2",
     "clsx": "^2.1.1",
-    "gsap": "^3.15.1",
-    "lenis": "^1.3.32",
-    "lucide-react": "^0.469.0",
+    "matter-js": "^0.20.0",
     "next": "^15.1.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "tailwind-merge": "^2.6.0",
     "three": "^0.188.0"
   },
   "devDependencies": {
+    "@types/matter-js": "^0.20.2",
     "@types/node": "^22.10.2",
     "@types/react": "^19.0.2",
     "@types/react-dom": "^19.0.2",
