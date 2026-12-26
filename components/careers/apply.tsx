@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { Render } from "@/components/blocks/render";
-import { CopyButton } from "@/components/ui/copy-button";
 import { field } from "@/components/ui/field";
+import { Send } from "@/components/ui/send";
 import { roles, type teams } from "@/data/roles";
 import { site } from "@/data/site";
+import { CV_TYPES } from "@/lib/mail";
 
 const ways = ["Full-time", "Part-time", "By project"];
 
@@ -22,7 +23,7 @@ export function Apply({ role, team, requirements }: { role?: string; team?: (typ
       </div>
 
       <div className="on-light bg-white lg:pb-40">
-        <form data-to={site.email} data-role={role ?? ""} className="px-5 py-14 sm:px-8 lg:max-w-[46rem] lg:px-14 lg:pt-14">
+        <form data-to={site.email} data-role={role ?? ""} className="relative px-5 py-14 sm:px-8 lg:max-w-[46rem] lg:px-14 lg:pt-14">
           {requirements && (
             <div className="mb-10">
               <h2 className="text-d-3">What you bring</h2>
@@ -54,24 +55,20 @@ export function Apply({ role, team, requirements }: { role?: string; team?: (typ
 
           <div className="mt-10">
             <h2 className="text-d-3">Your work</h2>
-            <label className="mt-4 block font-bold">Link to your CV, portfolio, GitHub or LinkedIn<input name="link" autoComplete="url" inputMode="url" className={`${field} font-normal`} /></label>
+            <label className="mt-4 block font-bold">
+              Your CV, PDF or Word up to 4 MB
+              <input name="cv" type="file" accept={CV_TYPES.join(",")} className={`${field} file-field font-normal`} />
+            </label>
+            <label className="mt-5 block font-bold">Or a link to your CV, portfolio, GitHub or LinkedIn<input name="link" autoComplete="url" inputMode="url" className={`${field} font-normal`} /></label>
             <label className="mt-5 block font-bold">Why you fit this role<textarea name="message" required rows={5} className={`${field} resize-y font-normal`} /></label>
           </div>
 
-          <div className="mt-10">
-            <button type="submit" className="block-btn btn-plum w-full text-xl sm:w-auto sm:px-9">Continue to send</button>
-            <p className="mt-6 text-ink-soft">We write the application for you. You send it from your own email, with your CV attached.</p>
-          </div>
-
-          <div data-ready hidden tabIndex={-1} className="mt-10 bg-pista p-6 text-plum outline-none sm:p-8">
-            <h2 className="text-d-3">Ready to send</h2>
-            <p className="mt-2 text-lg">Open it in your email, attach your CV and press send. It goes to {site.email}.</p>
-            <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-4">
-              <a data-gmail href="https://mail.google.com/" target="_blank" rel="noopener noreferrer" className="block-btn btn-plum">Open in Gmail</a>
-              <a data-mail href={`mailto:${site.email}`} className="block-btn btn-white">Open email app</a>
-              <CopyButton value="" label="the application" />
-            </div>
-          </div>
+          <Send
+            attach
+            label="Send application"
+            note={`It goes straight to ${site.email}, with your CV.`}
+            sent={{ title: "Application sent", body: "It is in our inbox. We reply to the email address you gave us." }}
+          />
         </form>
       </div>
     </section>

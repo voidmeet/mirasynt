@@ -1,8 +1,10 @@
 /** Contact page: build the brief from blocks, or tick the list. Both drive the same form. */
+import { briefMail } from "../mail";
 import { PICTURES, PIECE_IDS, type PieceId } from "../blocks/pieces";
 import { click } from "../blocks/sound";
 import type { Table } from "../blocks/table";
 import { $, $$, loadTable, motionOk, rectIn, type Cleanup, type Spread } from "./dom";
+import { mountSend } from "./send";
 
 const TRAY: Spread = {
   dome1: [0.16, 0.36, -8], sq1: [0.4, 0.3, 12], tall: [0.6, 0.32, -10], dome2: [0.84, 0.36, 9],
@@ -18,7 +20,6 @@ export function mountBrief(root: HTMLElement): Cleanup {
   const form = $<HTMLFormElement>("form", root)!;
   const boxes = $$<HTMLInputElement>('input[name="piece"]', form);
   const fit = $("[data-fit]", form)!;
-  const status = $("[data-status]", form)!;
   const models = JSON.parse(form.dataset.models || "[]") as { title: string; duration: string }[];
   let table: Table | null = null;
 
@@ -85,21 +86,11 @@ export function mountBrief(root: HTMLElement): Cleanup {
   }
   paint();
 
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const d = new FormData(form);
-    const v = (k: string) => String(d.get(k) ?? "").trim();
-    const picked = boxes.filter((b) => b.checked).map((b) => `- ${b.dataset.line}`);
-    const body = [
-      v("message"), "",
-      ...(picked.length ? ["What goes in:", ...picked, ""] : []),
-      `Timing: ${v("timing")}`,
-      `Name: ${v("name")}`,
-      `Email: ${v("email")}`,
-      ...(v("company") ? [`Company: ${v("company")}`] : []),
-    ].join("\n");
-    window.location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(`Project brief from ${v("company") || v("name")}`)}&body=${encodeURIComponent(body)}`;
-    status.textContent = `Your email app should now be open with the brief written out. Press send there. If nothing opened, write to ${form.dataset.to}.`;
+  const unsend = mountSend(form, "brief", (v) => briefMail(v, boxes.filter((b) => b.checked).map((b) => b.dataset.line!)));
+  // Sent: the form is empty again, so the blocks go back to the tray.
+  form.addEventListener("sent", () => {
+    PIECE_IDS.forEach((id) => place(id, false));
+    paint();
   }, { signal });
 
   let size = "";
@@ -154,6 +145,7 @@ export function mountBrief(root: HTMLElement): Cleanup {
 
   return () => {
     off.abort();
+    unsend();
     ro.disconnect();
     panel.classList.remove("has-table");
     table?.dispose();
