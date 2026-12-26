@@ -30,8 +30,8 @@ blocks they place write the brief.
 | `/approach` | Process, rhythm of updates, quality standards |
 | `/about` | Story, what the name means, principles |
 | `/careers` | Priority role, open roles by team, perks, hiring steps |
-| `/careers/[role]` | Application form for one role (`/careers/apply` when the role is not listed); the applicant sends it from their own email |
-| `/contact` | Brief builder (opens the visitor's email app) and direct contact |
+| `/careers/[role]` | Application form for one role (`/careers/apply` when the role is not listed), sent to the company inbox |
+| `/contact` | Brief builder (sent to the company inbox) and direct contact |
 
 Plus `sitemap.xml`, `robots.txt`, `llms.txt`, a share image and JSON-LD.
 
@@ -63,6 +63,19 @@ python scripts/render/pack.py png public/render            # needs `pip install 
 `components/layout/loader.tsx` shows the eight pieces dropping into the m on first open, on refresh and between pages
 (`components/layout/enhancer.tsx` starts it on link clicks and back/forward). It waits for the page, the font and the
 3D table, always lets go by itself, and never appears without JavaScript.
+
+## Forms
+
+Both forms post to `app/api/send/route.ts`, which emails them to `site.email` through [Resend](https://resend.com). Set these
+in the hosting settings and redeploy:
+
+| Variable | |
+| --- | --- |
+| `RESEND_API_KEY` | Required. A key with sending access only |
+| `MAIL_TO` | Optional. Another inbox |
+| `MAIL_FROM` | Optional. A sender on a domain verified in Resend, such as `Mirasynt <hello@mirasynt.com>`. The default, Resend's test sender, only delivers to the address of the Resend account itself |
+
+If the key is missing or sending fails, the form offers the same email ready to send from the visitor's own address.
 
 ## Static preview
 

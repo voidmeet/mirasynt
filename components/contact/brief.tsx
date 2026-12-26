@@ -1,5 +1,6 @@
 import { Outline, Picture, Piece } from "@/components/blocks/picture";
 import { field } from "@/components/ui/field";
+import { Send } from "@/components/ui/send";
 import { engagementModels, skills } from "@/data/content";
 import { services } from "@/data/services";
 import { site } from "@/data/site";
@@ -30,7 +31,7 @@ export function Brief() {
           data-to={site.email}
           data-models={JSON.stringify(engagementModels.map(({ title, duration }) => ({ title, duration })))}
           data-services={JSON.stringify(map)}
-          className="px-5 py-14 sm:px-8 lg:max-w-[46rem] lg:px-14 lg:pb-24 lg:pt-14"
+          className="relative px-5 py-14 sm:px-8 lg:max-w-[46rem] lg:px-14 lg:pb-24 lg:pt-14"
         >
           <fieldset>
             <legend className="text-d-3 font-bold">What goes in</legend>
@@ -71,12 +72,11 @@ export function Brief() {
             <label className="font-bold sm:col-span-2">Company, if you have one<input name="company" autoComplete="organization" className={`${field} font-normal`} /></label>
           </fieldset>
 
-          <div className="mt-10">
-            <button type="submit" className="block-btn btn-plum w-full text-xl sm:w-auto sm:px-9">Send this brief</button>
-            <p data-status aria-live="polite" className="mt-6 text-ink-soft">
-              This opens your email app with the brief written out, ready to send to {site.email}.
-            </p>
-          </div>
+          <Send
+            label="Send this brief"
+            note={`It goes straight to ${site.email}.`}
+            sent={{ title: "Brief sent", body: "It is in our inbox. We reply within one business day, to the email address you gave us." }}
+          />
         </form>
       </div>
     </section>
